@@ -2232,6 +2232,8 @@ body:not(.web-mode) .journal-book .journal-close {
 .cliptok-media video,.cliptok-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#100c20}
 .cliptok-media [hidden],.fb-post-img [hidden]{display:none}
 .tt-watch{position:relative;height:290px;background:#100c20}
+.cliptok-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:44px;padding:8px 16px;border:1px solid #c6eed6;border-radius:999px;color:#0f201a;background:#a5f2c2;font:800 16px var(--font-body);white-space:nowrap;cursor:pointer}
+.cliptok-load-note{position:absolute;left:8px;right:8px;bottom:35px;padding:7px;border-radius:8px;background:#211537;color:#fff;font:600 13px var(--font-body);text-align:center;pointer-events:none}
 .tt-play-label{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:10px;background:#1b1330;color:#fff;font:700 14px var(--font-body)}
 .fb-post-img .sc-img-wrap{background:#161222}
 .fb-post-img .sc-real-img{object-fit:contain}
@@ -13622,15 +13624,40 @@ function clipStoryboard(it){
 function cliptokImage(it, player){
   var fallback=clipStoryboard(it);
   if(!it.videoPath) return fallback;
-  var onError=' onerror="this.hidden=true;this.previousElementSibling.hidden=false;"';
+  var src=escapeHtml(it.videoPath);
+  var webm=escapeHtml(it.videoPath.replace(/\.mp4$/,".webm"));
   var poster=escapeHtml(it.posterPath);
+  var onError=' onerror="this.hidden=true;this.previousElementSibling.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;"';
+  var sources="<source src='"+src+"' type='video/mp4'>"
+    +'<source src="'+webm+'" type="video/webm" onerror="this.parentElement.onerror()">';
   var media=player
-    ? "<video class='cliptok-video' data-clip='"+escapeHtml(it.id)+"' src='"+escapeHtml(it.videoPath)
-      +"' poster='"+poster+"' aria-label='"+escapeHtml(it.title)+"' controls muted playsinline preload='metadata'"+onError+"></video>"
-    : "<video class='cliptok-preview' src='"+escapeHtml(it.videoPath)
-      +"' poster='"+poster+"' aria-hidden='true' muted loop playsinline preload='none'"+onError+"></video>";
+    ? "<video class='cliptok-video' data-clip='"+escapeHtml(it.id)+"' poster='"+poster+"' aria-label='"
+      +escapeHtml(it.title)+"' controls muted playsinline preload='metadata'"+onError+">"+sources+"</video>"
+      +"<button class='cliptok-play' type='button'>▶ Play video</button><p class='cliptok-load-note' role='status' hidden></p>"
+    : "<video class='cliptok-preview' poster='"+poster+"' aria-hidden='true' muted loop playsinline preload='none'"
+      +onError+">"+sources+"</video>";
+  if(player) fallback+="<p class='cliptok-load-note' role='status'>This video could not load. You can still check the clues below.</p>";
   return "<span class='cliptok-media'><span class='cliptok-media-fallback' hidden>"+fallback+"</span>"+media+"</span>";
 }
+function bindClipPlay(screen){
+  var video=screen.querySelector(".cliptok-video"), button=screen.querySelector(".cliptok-play");
+  if(!video || !button) return;
+  var note=button.nextElementSibling;
+  function showPlaying(){
+    button.hidden=true;
+    note.hidden=true;
+  }
+  video.addEventListener("play",showPlaying);
+  video.addEventListener("ended",function(){ button.hidden=false; });
+  button.onclick=function(){
+    video.play().catch(function(){
+      if(video.hidden) return;
+      note.textContent="The clip could not start. Tap the play control to try again.";
+      note.hidden=false;
+    });
+  };
+}
+
 function chatterboxImage(it){
   var fallback=sceneImage(it.scene);
   if(!it.imagePath) return fallback;
@@ -14020,18 +14047,18 @@ var APPS = {
         id: "ct3",
         videoPath: "ClipTokVids/Practice/ct3.mp4",
         posterPath: "ClipTokVids/Practice/ct3.jpg",
-        source: "Draw With Me",
-        handle: "Art idea",
+        source: "Alreen Bueno excerpt",
+        handle: "Outfit idea · silent excerpt",
         category: "context",
-        title: "Draw two kinds of hills",
-        body: "The maker shows two ways to draw hills and says both are drawings.",
+        title: "An outfit in blue and white",
+        body: "The person in the clip shows an outfit they like.",
         verdict: "trust",
         clues: [
-          "The maker shows two ways to draw hills and says both are drawings.",
+          "The person in the clip shows an outfit they like.",
           "Check what the clip shows and who made it."
         ],
-        explain: "Drawings can show an idea. The maker tells you what you are looking at.",
-        frames: [{"scene":"landscape","text":"Draw one hill"},{"scene":"landscape_ai","text":"Try drawing it a different way"}]
+        explain: "A video can show one person’s taste. You can have ideas of your own.",
+        frames: [{"scene":"face","text":"A blue and white outfit"},{"scene":"face","text":"Clothes can show what you like"}]
       },
       {
         id: "ct4",
@@ -15988,7 +16015,7 @@ function renderPhone(){
         html+='<button class="tt-card'+(seen?' seen':'')+'" data-item="'+it.id+'">'
           +'<div class="tt-card-bg">'+cliptokImage(it)+'</div><div class="tt-card-shade"></div>'
           +(seen?'<span class="tt-card-seen-badge">✓ reviewed</span>':'')
-          +'<span class="tt-play-label">▶ Open clip</span>'
+          +'<span class="tt-play-label">▶ Open video</span>'
           +'<div class="tt-card-rail"><span>❤️<small>'+fakeEngagement(it.id)+'</small></span><span>💬<small>'+fakeEngagement(it.id+"c")+'</small></span><span>↗<small>Share</small></span></div>'
           +'<div class="tt-card-info"><div class="tt-card-handle">'+it.source+'</div><div class="tt-card-caption">'+it.title+'</div><div class="tt-card-sound">Pretend clip</div></div>'
           +'</button>';
@@ -16102,6 +16129,7 @@ function renderPhone(){
   }
   scr.innerHTML=html;
   if(phone.screen==="app" && phone.app==="video") startClipPreviews(scr);
+  bindClipPlay(scr);
   var newClip=scr.querySelector(".cliptok-video");
   if(newClip && oldClip && newClip.dataset.clip===oldClip.dataset.clip){
     newClip.addEventListener("loadedmetadata",function(){
@@ -16238,7 +16266,12 @@ function socialItems(){
 // so they all agree on the same subset automatically.
 function appItems(k){
   if(k==="social") return socialItems();
-  if(k==="video") return daySeededSlice(APPS.video.items, 20, 2);
+  if(k==="video"){
+    var clips=daySeededSlice(APPS.video.items,20,2);
+    var first=clips.findIndex(function(item){ return item.id===((S.v4.day||1)%2?"ct2":"ct3"); });
+    if(first>0) clips.unshift(clips.splice(first,1)[0]);
+    return clips;
+  }
   return APPS[k].items||[];
 }
 
