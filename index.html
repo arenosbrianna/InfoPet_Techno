@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InfoPet — AI & MIL Game</title>
+<title>InfoPet</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#171233">
 <link rel="icon" href="icon-192.png">
@@ -24,9 +24,9 @@
 <style>
 :root {
   --bg: #171233;
-  --device: #181929;
-  --device-edge: #0a0b14;
-  --device-rim: #2a2d4a;
+  --device: #201c3d;
+  --device-edge: #35316a;
+  --device-rim: #35316a;
   --screen-bg: #0d2b1e;
   --screen-glow: #12c06c;
   --screen-dark: #08a05a;
@@ -87,7 +87,7 @@ html, body { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
-  background: linear-gradient(180deg, #3a2373 0%, #4b2c92 35%, #2c4a72 70%, #1b5e63 100%);
+  background: linear-gradient(180deg, #3a2373 0%, #4b2c92 50%, #1b5e63 100%);
   transition: background-color .25s ease;
   min-height: 100vh;
   font-family: var(--font-body);
@@ -249,6 +249,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .soap-sweep.show { animation: none; }
 }
+.soap-scrub-board{position:relative;height:188px;margin:10px 0 8px;overflow:hidden;border:2px solid rgba(6,214,160,.28);border-radius:16px;background:linear-gradient(180deg,rgba(6,214,160,.09),rgba(8,9,15,.22));touch-action:none}
+.soap-scrub-pet{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);font-size:62px;line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.24));pointer-events:none}
+.soap-scrub-spot{position:absolute;z-index:1;display:grid;place-items:center;width:34px;height:34px;padding:0;border:2px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.32);cursor:pointer;transition:opacity .3s,transform .3s}
+.soap-scrub-spot.red{left:18%;top:18%;background:#ff4d6d}
+.soap-scrub-spot.gray{left:67%;top:25%;background:#687080}
+.soap-scrub-spot.purple{left:43%;top:58%;background:#a78bfa}
+.soap-scrub-spot.cleaned{opacity:0;transform:scale(.3) rotate(25deg);pointer-events:none}
+.soap-scrub-trail{position:absolute;left:49%;top:72%;width:35%;border-top:3px dotted rgba(255,255,255,.48);transform:rotate(-28deg);transform-origin:left center;pointer-events:none}
+.soap-scrub-handle{position:absolute;z-index:2;left:50%;top:82%;display:flex;align-items:center;gap:4px;padding:5px 9px;border:2px solid #7dd3fc;border-radius:12px;background:#dff4ff;color:#18324a;font-size:24px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.2);transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none}
+.soap-scrub-handle small{font:700 9px var(--font-mono);white-space:nowrap}
+.soap-scrub-handle.dragging{cursor:grabbing;box-shadow:0 7px 12px rgba(0,0,0,.32)}
+.soap-scrub-handle:disabled{opacity:.55;cursor:default}
+.soap-scrub-status{min-height:1.4em;margin:4px 0;text-align:center;color:var(--text-soft);font:600 11px/1.45 var(--font-body)}
+@media (prefers-reduced-motion:reduce){.soap-scrub-spot{transition:none}}
 .page { width: 100%; max-width: 480px; }
 
 /* HEADER */
@@ -404,16 +418,84 @@ body.tutorial-active:not(.sheet-open) .screen-readout { position: relative; z-in
 }
 .confirm-btn.confirm-ok { background: #ff4d6d; border-color: #ff4d6d; color: #fff; }
 .confirm-btn:hover { filter: brightness(1.1); }
+.parent-gate-box, .parent-settings-box { position: relative; }
+.parent-gate-box { animation: parentGatePop .35s ease-out; }
+.parent-dialog-close { position: absolute; top: 8px; right: 8px; padding: 5px 9px; }
+.parent-gate-input {
+  width: 100%; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--card-border); background: rgba(0,0,0,0.2);
+  color: var(--text); font: 700 16px var(--font-mono); text-align: center;
+}
+.parent-gate-feedback { min-height: 1.4em; margin: 0 0 10px; font-size: 12px; color: var(--state-corrupt); }
+.parent-settings-box { max-height: min(80vh, 620px); overflow-y: auto; text-align: left; }
+.parent-settings-title { margin: 0 0 14px; font: 700 15px var(--font-body); }
+.parent-setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-top: 1px solid var(--card-border); color: var(--text);
+  font: 600 13px var(--font-body);
+}
+.parent-setting-row select { max-width: 150px; }
+.parent-setting-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--screen-glow); }
+.parent-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.admin-stage-tools { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--card-border); }
+.admin-stage-title { margin: 0 0 4px; color: var(--text-soft); font: 700 12px var(--font-mono); }
+.admin-stage-status { min-height: 1.4em; margin: 9px 0 0; color: var(--text-soft); font: 500 10px/1.45 var(--font-mono); }
+.admin-stage-tools button:disabled, .admin-stage-tools select:disabled { opacity: .5; cursor: not-allowed; }
+.educator-overlay{position:fixed;inset:0;z-index:6000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,18,.82);box-sizing:border-box}
+.educator-overlay.show{display:flex}
+.educator-frame{width:min(768px,100%);height:min(1024px,calc(100vh - 32px));overflow:auto;border:2px solid var(--device-edge);border-radius:24px;background:var(--bg);color:var(--text);box-shadow:0 20px 70px rgba(0,0,0,.55);padding:clamp(16px,3vw,28px);box-sizing:border-box;text-align:left}
+.educator-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--card-border)}
+.educator-eyebrow{margin:0 0 4px;color:var(--text-muted);font:700 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.educator-title{margin:0;color:var(--text);font:700 clamp(18px,3vw,25px) var(--font-body)}
+.educator-close{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--card-border);border-radius:50%;background:var(--tint);color:var(--text);font-size:20px;cursor:pointer}
+.educator-content{padding-top:18px}
+.educator-card{padding:16px;border:1px solid var(--card-border);border-radius:16px;background:var(--card);box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.educator-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.educator-card h3{margin:0 0 10px;color:var(--text);font:700 13px var(--font-mono);letter-spacing:.03em}
+.educator-card p{color:var(--text-soft);font:500 13px/1.45 var(--font-body)}
+.educator-progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--card-border);font:600 13px var(--font-body)}
+.educator-progress-row strong{color:var(--screen-glow);font:700 16px var(--font-mono)}
+.educator-pet-card{text-align:center;background:linear-gradient(145deg,rgba(18,192,108,.14),var(--card))}
+.educator-pet-art{font-size:60px;line-height:1.15;filter:drop-shadow(0 5px 8px rgba(18,192,108,.25))}
+.educator-bars{display:grid;gap:12px}
+.educator-bar-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font:600 12px var(--font-body)}
+.educator-bar-track{grid-column:1/-1;height:9px;overflow:hidden;border-radius:999px;background:var(--tint-2)}
+.educator-bar-fill{height:100%;border-radius:inherit;background:var(--screen-glow)}
+.educator-leader-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--card-border);font:600 13px var(--font-body)}
+.educator-settings{display:grid;gap:10px}
+.educator-setting{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text);font:600 13px var(--font-body)}
+.educator-setting input{width:20px;height:20px;accent-color:var(--screen-glow)}
+.educator-input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--card-border);border-radius:10px;background:var(--tint);color:var(--text);font:600 15px var(--font-body)}
+.educator-form{display:grid;gap:12px;max-width:520px;margin:0 auto}
+.educator-form label{display:grid;gap:5px;color:var(--text-soft);font:600 12px var(--font-body)}
+.educator-feedback{min-height:1.4em;margin:12px 0 0;color:var(--state-corrupt);font:600 12px/1.4 var(--font-body)}
+.educator-note,.educator-footer{margin:14px 0 0;color:var(--text-muted);font:500 11px/1.5 var(--font-body);text-align:center}
+.educator-footer{padding-top:12px;border-top:1px solid var(--card-border)}
+.educator-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.educator-actions .confirm-btn{flex:1}
+.educator-danger{border-color:#ff4d6d;color:#ff8fa3}
+.educator-reset-confirm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:600px){.educator-dashboard-grid{grid-template-columns:1fr}.educator-frame{border-radius:18px;padding:16px}.educator-actions .confirm-btn{flex-basis:100%}}
+@keyframes parentGatePop { 0% { transform: scale(.92); opacity: .5; } 75% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .parent-gate-box { animation: none; } }
+.locked-toast {
+  position: fixed; z-index: 4500; top: max(14px, env(safe-area-inset-top, 0px)); left: 50%;
+  max-width: calc(100vw - 32px); padding: 9px 16px; border-radius: 999px;
+  background: #08090f; border: 1px solid var(--card-border); color: var(--text);
+  font: 600 12px var(--font-mono); text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  opacity: 0; pointer-events: none; transform: translate(-50%,-8px); transition: opacity .2s, transform .2s;
+}
+.locked-toast.show { opacity: 1; transform: translate(-50%,0); }
 
 /* DEVICE — soft glossy plastic shell, rounder than the old toy-gadget look */
 .device {
-  background: linear-gradient(160deg, #21233a 0%, #14162a 100%);
+  background: linear-gradient(160deg, #201c3d 0%, #201c3d 100%);
   border-radius: 46px 46px 72px 72px;
   padding: 22px 22px 30px;
   box-shadow:
     0 0 0 2px var(--device-rim),
     0 0 0 3px var(--device-edge),
-    0 10px 0 0 #0a0b14,
+    0 10px 0 0 #35316a,
     0 16px 45px rgba(0,0,0,0.45),
     inset 0 2px 0 rgba(255,255,255,0.16),
     inset 0 -26px 36px -22px rgba(0,0,0,0.22);
@@ -876,6 +958,14 @@ body.tutorial-active:not(.sheet-open) .screen-readout { position: relative; z-in
 
 .snack-prompt{ font-size:13px; color:var(--text-soft); line-height:1.5; margin:0 0 12px; text-align:center; }
 .snack-prompt strong{ color:var(--feed-col); }
+.junior-feed-check{ display:flex; flex-direction:column; gap:12px; padding:8px 2px; color:var(--text); font-size:16px; line-height:1.5; }
+.junior-feed-prompt{ display:flex; align-items:center; gap:10px; }
+.junior-feed-prompt p,.junior-feed-unsure{ flex:1; margin:0; font-size:16px; line-height:1.5; }
+.junior-read-aloud{ width:44px; height:44px; flex:0 0 44px; border:2px solid var(--clean-col); border-radius:50%; background:var(--tint); color:var(--text); font-size:21px; cursor:pointer; }
+.junior-feed-item{ padding:14px; border:2px solid var(--card-border); border-radius:14px; background:var(--tint); font-size:17px; font-weight:800; text-align:center; }
+.junior-feed-hint,.junior-feed-speech{ margin:0; color:var(--text-soft); font-size:14px; text-align:center; }
+.junior-feed-choices{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.junior-feed-choices .btn{ min-height:50px; font-size:16px; }
 .snack-tray{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
 .snack-card{ background:var(--tint); border:2px solid var(--card-border); border-radius:16px; padding:12px 8px 10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; transition:transform .15s, box-shadow .15s, border-color .15s; text-align:center; color:var(--text); font-family:var(--font-body); }
 .snack-card:hover{ transform:translateY(-4px) scale(1.03); border-color:var(--text-soft); }
@@ -1461,7 +1551,7 @@ body.tutorial-active:not(.sheet-open) .screen-readout { position: relative; z-in
 /* ◀ Back is removed on phone — tapping anywhere outside an open menu/stats
    sheet now closes it (see the document click listener), so a dedicated
    back button is redundant there. ☰ and 💚 stay. */
-.page:not(.landscape) > .device #tamaRight { display: none; }
+.page:not(.landscape) > .device #tamaRight { display: flex; }
 
 /* ── BOTTOM NAV — removed from phone mode. The ☰ button on the device
    itself now covers everything it used to (Care/Clean/Explore/Connect/
@@ -2473,6 +2563,54 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
     </div>
   </div>
 </div>
+<div class="confirm-overlay" id="parentGateOverlay" aria-hidden="true">
+  <form class="confirm-box parent-gate-box" id="parentGateForm" role="dialog" aria-modal="true" aria-labelledby="parentGateTitle">
+    <button class="confirm-btn parent-dialog-close" id="parentGateClose" type="button" aria-label="Close parent check">←</button>
+    <p class="confirm-text" id="parentGateTitle">Parental check: What is 7 + 5?</p>
+    <input class="parent-gate-input" id="parentGateAnswer" type="number" inputmode="numeric" autocomplete="off" aria-label="Answer to seven plus five">
+    <p class="parent-gate-feedback" id="parentGateFeedback" aria-live="polite"></p>
+    <div class="confirm-actions"><button class="confirm-btn confirm-ok" type="submit">Continue</button></div>
+  </form>
+</div>
+<div class="confirm-overlay" id="parentSettingsOverlay" aria-hidden="true">
+  <section class="confirm-box parent-settings-box" role="dialog" aria-modal="true" aria-labelledby="parentSettingsTitle">
+    <button class="confirm-btn parent-dialog-close" id="parentSettingsClose" type="button" aria-label="Close parent settings">✕</button>
+    <p class="parent-settings-title" id="parentSettingsTitle">Parent Settings</p>
+    <label class="parent-setting-row" for="juniorModeToggle">
+      <span>Junior Mode (ages 5–7)</span><input id="juniorModeToggle" type="checkbox">
+    </label>
+    <label class="parent-setting-row" for="parentLanguageSelect">
+      <span>Language</span><select id="parentLanguageSelect" class="confirm-btn"><option value="en">English</option><option value="fil">Filipino</option></select>
+    </label>
+    <div class="parent-setting-row"><span>Theme</span><button class="confirm-btn" id="parentThemeToggle" type="button">Toggle Dark / Light</button></div>
+    <div class="admin-stage-tools">
+      <p class="admin-stage-title">Admin Stage Controls</p>
+      <label class="parent-setting-row" for="adminStageSelect">
+        <span>Skip ahead to</span><select id="adminStageSelect" class="confirm-btn"></select>
+      </label>
+      <div class="parent-settings-actions">
+        <button class="confirm-btn confirm-ok" id="adminStageSkipBtn" type="button">Skip to Stage</button>
+        <button class="confirm-btn" id="adminStageClearBtn" type="button">Clear Override</button>
+      </div>
+      <p class="admin-stage-status" id="adminStageStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="parent-settings-actions">
+      <button class="confirm-btn" id="parentReportCardBtn" type="button">Open Report Card</button>
+      <button class="confirm-btn confirm-ok" id="parentResetBtn" type="button">Reset Progress</button>
+    </div>
+  </section>
+</div>
+<div class="educator-overlay" id="educatorOverlay" aria-hidden="true">
+  <section class="educator-frame" role="dialog" aria-modal="true" aria-labelledby="educatorTitle">
+    <header class="educator-header">
+      <div><p class="educator-eyebrow">InfoPet for Schools</p><h2 class="educator-title" id="educatorTitle">🔒 Educator Mode</h2></div>
+      <button class="educator-close" id="educatorClose" type="button" aria-label="Close Educator Mode">✕</button>
+    </header>
+    <div class="educator-content" id="educatorContent"></div>
+    <p class="educator-feedback" id="educatorFeedback" role="status" aria-live="polite"></p>
+  </section>
+</div>
+<div class="locked-toast" id="lockedToast" role="status" aria-live="polite" aria-hidden="true"></div>
 <button id="topQuestBtn" class="orient-toggle phone-top-btn" style="right:228px" aria-label="Daily quest" title="Daily quest">⭐</button>
 <button id="topHelpBtn" class="orient-toggle phone-top-btn help-btn" style="right:174px" aria-label="Help" title="Help">?</button>
 <button id="themeToggle" class="orient-toggle" style="right:120px" aria-label="Toggle light / dark mode" title="Light / dark mode">🌙</button>
@@ -2486,9 +2624,9 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
     <span class="header-sparkle s3">💫</span>
     <span class="header-sparkle s4">✨</span>
     <h1 class="header-title">InfoPet</h1>
-    <p class="header-sub">A companion that grows as <strong style="color:var(--screen-glow)">you</strong> do.<br>Raise a thoughtful mind — curious, careful, kind.</p>
+    <p class="header-sub">A companion that grows as <strong style="color:var(--screen-glow)">you</strong> do.</p>
     <div class="header-pills" id="headerPills" aria-hidden="true">
-      <span class="header-pill"><span id="headerStageEmblem">🥚</span> <b id="headerStageName">Info Egg</b></span>
+      <span class="header-pill"><span id="headerStageEmblem">🥚</span> <b id="headerStageName">Stage: Egg</b></span>
     </div>
   </header>
 
@@ -2662,6 +2800,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
       <button id="sleepMenuBtn" title="Sleep">🌙</button>
       <button id="btn-trace" title="Trace">🧭</button>
       <button id="btn-perspectives" title="Perspectives">🌐</button>
+      <button id="parentSettingsBtn" title="Parent settings">🔒</button>
     </nav>
   </div>
 
@@ -3172,7 +3311,7 @@ var S = {
   // one array of leftover-pool-indices per feature key. See drawFromBag().
   bags: {},
   explore: { loc:null, i:0, score:0, visited:[], hatchDay:null, hatchLocs:[], investigate:null, trail:null, scene:null, session:null, bag:{}, dirtLog:[] },
-  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet" },
+  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", juniorMode:false, language:"en", adminStageOverride:null },
   v4: { day: 1, lastPlayed: null, asleep: false, pendingMorningReport: null, wakeMem: null },
   life: { stage: "egg", cp: 0, scale: 1, badges: [], correct: 0, stats: {curiosity:0, empathy:0}, diet:{reliable:0,learning:0,creative:0,community:0,fun:0,junk:0},
     // badge-tracking counters — each ties to one real, repeatable MIL habit, not just "played the game"
@@ -4098,7 +4237,7 @@ var PET_SPECIES = {
 // Device shell themes: recolor the physical device via CSS vars.
 // All pastel — soft and light, never deeply saturated or near-black/white.
 var SHELL_THEMES = {
-  midnight: { label:"Midnight",  g1:"#21233a", g2:"#14162a", rim:"#2a2d4a", edge:"#0a0b14", dark:true },
+  midnight: { label:"Midnight",  g1:"#201c3d", g2:"#201c3d", rim:"#35316a", edge:"#35316a", dark:true },
   bubblegum:{ label:"Bubblegum", g1:"#ffc6de", g2:"#f5a3c6", rim:"#ffe2ef", edge:"#d67aa0" },
   mint:     { label:"Mint",      g1:"#bcefd8", g2:"#94d8b8", rim:"#dcf9ec", edge:"#63b28c" },
   sunset:   { label:"Sunset",    g1:"#ffd8ac", g2:"#f5b47c", rim:"#ffeacf", edge:"#d68b4e" },
@@ -4363,37 +4502,43 @@ setInterval(function(){
 // pixel art, which makes small labels look mangled and hard to read.
 // Selecting a menu entry simply clicks its original (now-hidden) button, so
 // all the existing open/init logic for each mode is reused unchanged.
-// Grouped into 5 categories instead of one flat 14-icon grid — a wall of
+// Grouped into 5 categories instead of one flat icon grid — a wall of
 // undifferentiated icons is exactly the "too much competing for attention"
 // problem a living-companion app can't afford.
 var MENU_ITEMS=[
   { icon:"🍽️", label:"Feed",    btn:"btn-feed",      group:"care" },
   { icon:"🧼", label:"Clean",   btn:"btn-clean",     group:"care" },
   { icon:"🌙", label:"Sleep",   btn:"sleepMenuBtn",  group:"care" },
-  { icon:"💊", label:"Rethink", btn:"btn-heal",      group:"care" },
-  { icon:"🧭", label:"Trace",   btn:"btn-trace",     group:"care" },
-  { icon:"🚶", label:"Explore", btn:"btn-explore",   group:"explore" },
-  { icon:"📚", label:"Learn",   btn:"btn-train",     group:"explore" },
-  { icon:"🌐", label:"Perspectives", btn:"btn-perspectives", group:"explore" },
+  { icon:"🚶", label:"Explore", btn:"btn-explore",   group:"learn" },
+  { icon:"📚", label:"Learn",   btn:"btn-train",     group:"learn" },
+  { icon:"🧭", label:"Trace",   btn:"btn-trace",     group:"learn" },
+  { icon:"🕵️", label:"Detective", btn:"btn-phone", app:"play", group:"play" },
+  { icon:"💊", label:"Rethink", btn:"btn-heal",      group:"play" },
+  { icon:"🌐", label:"Perspectives", btn:"btn-perspectives", group:"play" },
   { icon:"📱", label:"Phone",   btn:"btn-phone",     group:"connect" },
-  { icon:"🏅", label:"Badges",  btn:"achBtn",        group:"profile" },
-  { icon:"📔", label:"Journal", btn:"journalBtn",    group:"profile" },
-  { icon:"📋", label:"Report Card", btn:"reportCardBtn", group:"profile" },
+  { icon:"🌐", label:"Searcher", btn:"btn-phone", app:"browser", group:"connect" },
+  { icon:"🎬", label:"ClipTok", btn:"btn-phone", app:"video", group:"connect" },
+  { icon:"🤖", label:"ThinkSync", btn:"btn-phone", app:"soulsync", group:"connect" },
+  { icon:"💬", label:"ChatterBox", btn:"btn-phone", app:"social", group:"connect" },
+  { icon:"👤", label:"Profile", btn:"tamaMid",       group:"more" },
+  { icon:"📋", label:"Report Card", btn:"reportCardBtn", group:"more" },
+  { icon:"🏅", label:"Badges",  btn:"achBtn",        group:"more" },
+  { icon:"📔", label:"Journal", btn:"journalBtn",    group:"more" },
   { icon:"🎨", label:"Style",   btn:"btn-custom",    group:"more" },
   { icon:"⭐", label:"Mission", btn:"questMenuBtn",  group:"more" },
   { icon:"❓", label:"Help",    btn:"helpMenuBtn",   group:"more" },
+  { icon:"🔒", label:"Parent Settings", btn:"parentSettingsBtn", group:"more" },
+  { icon:"🏫", label:"Educator Mode", educatorMode:true, group:"more" },
   { icon:"🔊", label:"Sound",   btn:"soundToggle",   group:"more" },
   { icon:"🌙", label:"Theme",   btn:"themeToggle",   group:"more" },
   { icon:"↺",  label:"Reset",   btn:"resetBtn",      group:"more" }
 ];
-// Groups shown together, each under its own label, in the ☰ menu (see
-// renderDeviceMenu) — Care/Clean/Explore/Connect/Profile/More all reachable
-// from that one menu, no separate nav needed.
+// Groups shown together, each under its own label, in the ☰ menu.
 var MENU_GROUPS=[
   { key:"care",    icon:"🍎", name:"Care" },
-  { key:"explore", icon:"🌍", name:"Explore" },
+  { key:"learn",   icon:"📚", name:"Learn" },
+  { key:"play",    icon:"🎮", name:"Play" },
   { key:"connect", icon:"📱", name:"Connect" },
-  { key:"profile", icon:"👤", name:"Profile" },
   { key:"more",    icon:"⚙️", name:"More" }
 ];
 var deviceMenu={ open:false };
@@ -4410,6 +4555,7 @@ var LOCKED_UNTIL_EXPLORER = ["btn-phone","btn-heal","btn-train","btn-trace","btn
 var LOCKED_UNTIL_GUARDIAN = [];
 function phoneUnlocked(){ return stageIndex()>=2; }
 function stageUnlocked(btn){
+  if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return false;
   if(LOCKED_UNTIL_GUARDIAN.indexOf(btn)>=0) return stageIndex()>=4;
   return LOCKED_UNTIL_EXPLORER.indexOf(btn)<0 || stageIndex()>=2;
 }
@@ -4417,6 +4563,7 @@ function stageUnlocked(btn){
 // yet" — this is the one place that decides the wording, so the menu grid,
 // the quick-actions grid, and the tap-while-locked toast can't drift apart.
 function unlockHint(btn){
+  if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Ask an adult to turn off Junior Mode";
   if(LOCKED_UNTIL_GUARDIAN.indexOf(btn)>=0) return "Unlocks at "+STAGES[4].emblem+" "+STAGES[4].name;
   if(LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Unlocks at "+STAGES[2].emblem+" "+STAGES[2].name;
   return "";
@@ -4439,15 +4586,15 @@ function renderDeviceMenu(onlyGroup){
   var items = landscape ? MENU_ITEMS.filter(function(it){ return it.btn!=="questMenuBtn" && it.btn!=="helpMenuBtn"; }) : MENU_ITEMS;
   var groups = onlyGroup ? MENU_GROUPS.filter(function(g){ return g.key===onlyGroup; }) : MENU_GROUPS;
   var titleEl=document.getElementById("deviceMenuTitle");
-  if(titleEl) titleEl.textContent = (onlyGroup && groups[0]) ? (groups[0].icon+" "+groups[0].name) : "";
+  if(titleEl) titleEl.textContent = (onlyGroup && groups[0]) ? (groups[0].icon+" "+groups[0].name) : "MENU";
   grid.innerHTML = groups.map(function(g){
     var groupItems=items.filter(function(it){ return it.group===g.key; });
     if(!groupItems.length) return "";
     return (onlyGroup ? "" : "<p class='dmi-group-label'>"+g.icon+" "+g.name+"</p>")+"<div class='dmi-group-grid'>"
       + groupItems.map(function(it){
           var i=MENU_ITEMS.indexOf(it);
-          var locked = !stageUnlocked(it.btn);
-          var hint = locked ? unlockHint(it.btn) : "";
+              var locked = !stageUnlocked(it.btn);
+              var hint = locked ? unlockHint(it.btn) : "";
           return "<button class='device-menu-item"+(locked?" locked":"")+"' data-menu-idx='"+i+"'"+(hint?" title='"+hint+"'":"")+"><span class='dmi-icon'>"+(locked?"🔒":it.icon)+"</span><span class='dmi-label'>"+it.label+"</span>"+(locked?"<span class='dmi-lock-hint'>"+hint+"</span>":"")+"</button>";
         }).join("")
       + "</div>";
@@ -4470,7 +4617,6 @@ function updateSheetOpenClass(){
 function showDeviceMenu(onlyGroup){
   if(bedtime.active || (typeof phone!=='undefined' && phone.open)) return;
   if(sleepGuard()) return; // sleep is a real wait, not a free refill — see goToSleep()
-  if(S.life && S.life.stage==="egg"){ setThought("🥚 Still hatching — check back soon!"); return; } // nothing to do yet — still hatching, but say so instead of silently doing nothing
   if(S.mode && S.mode!=="default") showMode("default"); // close whichever activity sheet is open first
   renderDeviceMenu(onlyGroup); // refresh lock state (e.g. phone unlocking at Explorer)
   hideDeviceStats();
@@ -4483,17 +4629,397 @@ function hideDeviceMenu(){
   deviceMenu.open=false;
   updateSheetOpenClass();
   var el=document.getElementById("deviceMenu");
+  if(el && el.contains(document.activeElement) && tamaLeft) tamaLeft.focus();
   if(el){ el.classList.remove("show"); el.setAttribute("aria-hidden","true"); }
 }
 function selectMenuItem(i){
   var item=MENU_ITEMS[i]; if(!item) return;
   if(!stageUnlocked(item.btn)){
-    setThought("🐣 "+unlockHint(item.btn)+"!");
+    showLockedToast(item.label, unlockHint(item.btn));
     return;
   }
   hideDeviceMenu();
+  if(item.btn==="parentSettingsBtn"){ openParentGate(); return; }
+  if(item.educatorMode){ openEducatorMode(); return; }
+  if(item.app){
+    openPhone();
+    openPhoneApp(item.app);
+    return;
+  }
   if(item.btn){ var b=document.getElementById(item.btn); if(b) b.click(); }
 }
+var lockedToastTimer=null;
+function showLockedToast(label,hint){
+  var toast=document.getElementById("lockedToast"); if(!toast) return;
+  toast.textContent=hint ? label+" — "+hint+"." : label+" is locked right now.";
+  toast.classList.add("show");
+  toast.setAttribute("aria-hidden","false");
+  if(lockedToastTimer) clearTimeout(lockedToastTimer);
+  lockedToastTimer=setTimeout(function(){
+    toast.classList.remove("show");
+    toast.setAttribute("aria-hidden","true");
+  },2000);
+}
+
+function openParentGate(){
+  var overlay=document.getElementById("parentGateOverlay");
+  var answer=document.getElementById("parentGateAnswer");
+  var feedback=document.getElementById("parentGateFeedback");
+  if(!overlay || !answer || !feedback) return;
+  answer.value="";
+  feedback.textContent="";
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden","false");
+  answer.focus();
+}
+function closeParentGate(){
+  var overlay=document.getElementById("parentGateOverlay");
+  if(overlay && overlay.contains(document.activeElement) && tamaLeft) tamaLeft.focus();
+  if(overlay){ overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
+}
+function openParentSettings(){
+  var junior=document.getElementById("juniorModeToggle");
+  var language=document.getElementById("parentLanguageSelect");
+  if(junior) junior.checked=!!S.custom.juniorMode;
+  if(language) language.value=S.custom.language==="fil"?"fil":"en";
+  renderAdminStageOptions();
+  var overlay=document.getElementById("parentSettingsOverlay");
+  if(overlay){
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden","false");
+    var closeBtn=document.getElementById("parentSettingsClose"); if(closeBtn) closeBtn.focus();
+  }
+}
+function closeParentSettings(){
+  var overlay=document.getElementById("parentSettingsOverlay");
+  if(overlay && overlay.contains(document.activeElement) && tamaLeft) tamaLeft.focus();
+  if(overlay){ overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
+}
+var parentGateForm=document.getElementById("parentGateForm");
+if(parentGateForm) parentGateForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  var answer=document.getElementById("parentGateAnswer");
+  var feedback=document.getElementById("parentGateFeedback");
+  if(!answer || !feedback) return;
+  if(Number(answer.value)===12){
+    closeParentGate();
+    openParentSettings();
+  } else {
+    feedback.textContent="That's not quite right. Try again.";
+    answer.select();
+  }
+});
+var parentGateClose=document.getElementById("parentGateClose");
+if(parentGateClose) parentGateClose.onclick=closeParentGate;
+var parentSettingsClose=document.getElementById("parentSettingsClose");
+if(parentSettingsClose) parentSettingsClose.onclick=closeParentSettings;
+var parentGateOverlay=document.getElementById("parentGateOverlay");
+if(parentGateOverlay) parentGateOverlay.onclick=function(e){ if(e.target===parentGateOverlay) closeParentGate(); };
+var parentSettingsOverlay=document.getElementById("parentSettingsOverlay");
+if(parentSettingsOverlay) parentSettingsOverlay.onclick=function(e){ if(e.target===parentSettingsOverlay) closeParentSettings(); };
+var juniorModeToggle=document.getElementById("juniorModeToggle");
+if(juniorModeToggle) juniorModeToggle.onchange=function(){
+  S.custom.juniorMode=juniorModeToggle.checked;
+  saveV4();
+  renderDeviceMenu();
+};
+var parentLanguageSelect=document.getElementById("parentLanguageSelect");
+if(parentLanguageSelect) parentLanguageSelect.onchange=function(){
+  S.custom.language=parentLanguageSelect.value==="fil"?"fil":"en";
+  document.documentElement.lang=S.custom.language;
+  saveV4();
+};
+var parentThemeToggle=document.getElementById("parentThemeToggle");
+if(parentThemeToggle) parentThemeToggle.onclick=function(){
+  closeParentSettings();
+  var themeBtn=document.getElementById("themeToggle"); if(themeBtn) themeBtn.click();
+  openParentSettings();
+};
+var parentReportCardBtn=document.getElementById("parentReportCardBtn");
+if(parentReportCardBtn) parentReportCardBtn.onclick=function(){
+  closeParentSettings();
+  var reportBtn=document.getElementById("reportCardBtn"); if(reportBtn) reportBtn.click();
+};
+var parentResetBtn=document.getElementById("parentResetBtn");
+if(parentResetBtn) parentResetBtn.onclick=function(){
+  closeParentSettings();
+  var resetBtn=document.getElementById("resetBtn"); if(resetBtn) resetBtn.click();
+};
+var EDUCATOR_STORAGE_KEY="infopet_educator_v1";
+var educatorData=null;
+var educatorAuthenticated=false;
+function setEducatorFeedback(message){
+  var feedback=document.getElementById("educatorFeedback");
+  if(feedback) feedback.textContent=message||"";
+}
+function loadEducatorData(){
+  try{
+    var raw=localStorage.getItem(EDUCATOR_STORAGE_KEY);
+    var stored=raw?JSON.parse(raw):{};
+    var settings=stored.settings && typeof stored.settings==="object" ? stored.settings : {};
+    var info=stored.classInfo && typeof stored.classInfo==="object" ? stored.classInfo : null;
+    educatorData={
+      passwordHash:typeof stored.passwordHash==="string"?stored.passwordHash:null,
+      classInfo:info?{
+        className:typeof info.className==="string"?info.className:"",
+        section:typeof info.section==="string"?info.section:"",
+        studentCount:Number(info.studentCount)||0
+      }:null,
+      settings:{
+        cooperativeGoals:!!settings.cooperativeGoals,
+        thinkAloudPrompts:settings.thinkAloudPrompts!==false
+      },
+      classPetStage:stored.classPetStage==="egg"?"egg":"guardian"
+    };
+    return true;
+  }catch(error){
+    console.error("Could not read Educator Mode data:",error);
+    setEducatorFeedback("Educator Mode data could not be read. Check this browser's local storage before continuing.");
+    return false;
+  }
+}
+function saveEducatorData(){
+  try{
+    localStorage.setItem(EDUCATOR_STORAGE_KEY,JSON.stringify(educatorData));
+    return true;
+  }catch(error){
+    console.error("Could not save Educator Mode data:",error);
+    setEducatorFeedback("Could not save Educator Mode data on this device.");
+    return false;
+  }
+}
+function closeEducatorMode(){
+  educatorAuthenticated=false;
+  var overlay=document.getElementById("educatorOverlay");
+  if(overlay){ overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
+}
+function openEducatorMode(){
+  var overlay=document.getElementById("educatorOverlay");
+  if(!overlay) return;
+  educatorAuthenticated=false;
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden","false");
+  if(!loadEducatorData()){
+    document.getElementById("educatorContent").innerHTML="<div class='educator-card'><h3>Unable to open Educator Mode</h3><p>Saved settings were not changed.</p></div>";
+    return;
+  }
+  if(educatorData.passwordHash) renderEducatorSignIn();
+  else renderEducatorPasswordSetup();
+}
+async function hashEducatorPassword(password){
+  if(!window.crypto || !window.crypto.subtle || typeof window.TextEncoder!=="function"){
+    throw new Error("Secure password hashing is unavailable in this browser.");
+  }
+  var bytes=new window.TextEncoder().encode(password);
+  var digest=await window.crypto.subtle.digest("SHA-256",bytes);
+  return Array.prototype.map.call(new Uint8Array(digest),function(byte){ return byte.toString(16).padStart(2,"0"); }).join("");
+}
+function renderEducatorPasswordSetup(){
+  var content=document.getElementById("educatorContent");
+  if(!content) return;
+  content.innerHTML="<div class='educator-card educator-form-card'><h3>Set an Educator Password</h3><p>This passcode stays on this device. Choose at least 8 characters.</p>"
+    +"<form class='educator-form' id='educatorPasswordSetupForm'><label>New password<input class='educator-input' id='educatorPassword' type='password' minlength='8' autocomplete='new-password' required></label>"
+    +"<label>Confirm password<input class='educator-input' id='educatorPasswordConfirm' type='password' minlength='8' autocomplete='new-password' required></label>"
+    +"<button class='confirm-btn confirm-ok' type='submit'>Set Password</button></form>"
+    +"<p class='educator-note'>No student names or emails are collected. Educator settings are stored only in this browser.</p></div>";
+  setEducatorFeedback("");
+  document.getElementById("educatorPasswordSetupForm").onsubmit=async function(event){
+    event.preventDefault();
+    var password=document.getElementById("educatorPassword").value;
+    var confirmPassword=document.getElementById("educatorPasswordConfirm").value;
+    if(password.length<8){ setEducatorFeedback("Use a password with at least 8 characters."); return; }
+    if(password!==confirmPassword){ setEducatorFeedback("Those passwords do not match."); return; }
+    setEducatorFeedback("Setting password…");
+    try{
+      educatorData.passwordHash=await hashEducatorPassword(password);
+      if(!saveEducatorData()) return;
+      educatorAuthenticated=true;
+      renderEducatorDashboard();
+    }catch(error){
+      console.error("Could not set Educator Mode password:",error);
+      setEducatorFeedback(error.message||"Could not set the password in this browser.");
+    }
+  };
+}
+function renderEducatorSignIn(){
+  var content=document.getElementById("educatorContent");
+  if(!content) return;
+  content.innerHTML="<div class='educator-card educator-form-card'><h3>Educator Password</h3><p>Enter the password set for this device.</p>"
+    +"<form class='educator-form' id='educatorPasswordForm'><label>Password<input class='educator-input' id='educatorPassword' type='password' autocomplete='current-password' required></label>"
+    +"<button class='confirm-btn confirm-ok' type='submit'>Open Dashboard</button></form>"
+    +"<p class='educator-note'>This local passcode is not sent anywhere.</p></div>";
+  setEducatorFeedback("");
+  document.getElementById("educatorPasswordForm").onsubmit=async function(event){
+    event.preventDefault();
+    setEducatorFeedback("Checking password…");
+    try{
+      var enteredHash=await hashEducatorPassword(document.getElementById("educatorPassword").value);
+      if(enteredHash!==educatorData.passwordHash){ setEducatorFeedback("That password didn't match."); return; }
+      educatorAuthenticated=true;
+      renderEducatorDashboard();
+    }catch(error){
+      console.error("Could not check Educator Mode password:",error);
+      setEducatorFeedback(error.message||"Could not check the password in this browser.");
+    }
+  };
+}
+function renderEducatorDashboard(){
+  if(!educatorAuthenticated) return;
+  var content=document.getElementById("educatorContent");
+  if(!content) return;
+  var classInfo=educatorData.classInfo;
+  var classLabel=classInfo
+    ? escapeHtml(classInfo.className)+" · "+escapeHtml(classInfo.section)+" · "+classInfo.studentCount+" students"
+    : "No class setup yet";
+  var petIsReset=educatorData.classPetStage==="egg";
+  content.innerHTML="<div class='educator-card' style='margin-bottom:14px'><h3>CLASSROOM</h3><p>"+classLabel+"</p>"
+    +"<div class='educator-actions'><button class='confirm-btn confirm-ok' id='educatorSetupClass'>"+(classInfo?"Edit Class Setup":"Create Class Pet")+"</button></div></div>"
+    +"<div class='educator-dashboard-grid'>"
+    +"<section class='educator-card'><h3>1 · CLASS PROGRESS</h3>"
+    +"<div class='educator-progress-row'><span>Grade 3 – Narra<br><small>Fact-checks completed</small></span><strong>145</strong></div>"
+    +"<div class='educator-progress-row'><span>Grade 3 – Molave<br><small>Fact-checks completed</small></span><strong>132</strong></div>"
+    +"<p>Sample dashboard figures, not live student records.</p></section>"
+    +"<section class='educator-card educator-pet-card'><h3>SHARED CLASS PET</h3><div class='educator-pet-art' role='img' aria-label='Shared class pet'>"+(petIsReset?"🥚":"🛡️🐦")+"</div>"
+    +"<p>"+(petIsReset?"Info Egg · reset":"Class Guardian Pet · Guardian")+"</p></section>"
+    +"<section class='educator-card'><h3>2 · HABIT SNAPSHOT</h3><div class='educator-bars'>"
+    +"<div class='educator-bar-line'><span>Mastered Ad vs. News</span><strong>72%</strong><div class='educator-bar-track'><div class='educator-bar-fill' style='width:72%'></div></div></div>"
+    +"<div class='educator-bar-line'><span>Need help spotting AI-altered clips</span><strong>40%</strong><div class='educator-bar-track'><div class='educator-bar-fill' style='width:40%;background:#a78bfa'></div></div></div>"
+    +"</div><p>Illustrative, anonymised aggregate snapshot.</p></section>"
+    +"<section class='educator-card'><h3>3 · LEADERBOARD</h3>"
+    +"<div class='educator-leader-row'><span>🥇 Grade 3 – Narra</span><strong>145</strong></div>"
+    +"<div class='educator-leader-row'><span>🥈 Grade 3 – Molave</span><strong>132</strong></div>"
+    +"<p>Class totals only—no individual learner ranking.</p></section>"
+    +"<section class='educator-card'><h3>4 · CLASSROOM SETTINGS</h3><div class='educator-settings'>"
+    +"<label class='educator-setting' for='educatorCooperativeGoals'>Cooperative Class Goals<input id='educatorCooperativeGoals' type='checkbox'"+(educatorData.settings.cooperativeGoals?" checked":"")+"></label>"
+    +"<label class='educator-setting' for='educatorThinkAloud'>Think-Aloud Prompts<input id='educatorThinkAloud' type='checkbox'"+(educatorData.settings.thinkAloudPrompts?" checked":"")+"></label>"
+    +"</div><div class='educator-actions'><button class='confirm-btn educator-danger' id='educatorResetPet'>Reset Class Pet</button></div>"
+    +"<div id='educatorResetConfirm' class='educator-reset-confirm'></div></section></div>"
+    +"<p class='educator-footer'>Zero-PII. Stored on this device only. RA 10173 compliant.</p>";
+  setEducatorFeedback("");
+  document.getElementById("educatorSetupClass").onclick=renderEducatorClassSetup;
+  document.getElementById("educatorCooperativeGoals").onchange=function(){
+    educatorData.settings.cooperativeGoals=this.checked;
+    saveEducatorData();
+  };
+  document.getElementById("educatorThinkAloud").onchange=function(){
+    educatorData.settings.thinkAloudPrompts=this.checked;
+    saveEducatorData();
+  };
+  document.getElementById("educatorResetPet").onclick=function(){
+    var confirm=document.getElementById("educatorResetConfirm");
+    confirm.innerHTML="<button class='confirm-btn educator-danger' id='educatorResetConfirmYes' type='button'>Confirm reset</button><button class='confirm-btn' id='educatorResetConfirmNo' type='button'>Cancel</button>";
+    document.getElementById("educatorResetConfirmYes").onclick=function(){
+      educatorData.classPetStage="egg";
+      if(saveEducatorData()) renderEducatorDashboard();
+    };
+    document.getElementById("educatorResetConfirmNo").onclick=function(){ confirm.innerHTML=""; };
+  };
+}
+function renderEducatorClassSetup(){
+  if(!educatorAuthenticated) return;
+  var content=document.getElementById("educatorContent");
+  if(!content) return;
+  var info=educatorData.classInfo||{className:"",section:"",studentCount:""};
+  content.innerHTML="<div class='educator-card'><h3>CLASS SETUP</h3><form class='educator-form' id='educatorClassForm'>"
+    +"<label>Class Name<input class='educator-input' id='educatorClassName' type='text' maxlength='60' required value='"+escapeHtml(info.className)+"'></label>"
+    +"<label>Section<input class='educator-input' id='educatorSection' type='text' maxlength='60' required value='"+escapeHtml(info.section)+"'></label>"
+    +"<label>Number of Students<input class='educator-input' id='educatorStudentCount' type='number' min='1' step='1' required value='"+(info.studentCount||"")+"'></label>"
+    +"<div class='educator-actions'><button class='confirm-btn confirm-ok' type='submit'>"+(educatorData.classInfo?"Save Class Setup":"Create Class Pet")+"</button><button class='confirm-btn' id='educatorSetupCancel' type='button'>Back to Dashboard</button></div>"
+    +"</form><p class='educator-note'>No student names or emails are collected. Class information stays on this device.</p></div>";
+  setEducatorFeedback("");
+  document.getElementById("educatorSetupCancel").onclick=renderEducatorDashboard;
+  document.getElementById("educatorClassForm").onsubmit=function(event){
+    event.preventDefault();
+    var className=document.getElementById("educatorClassName").value.trim();
+    var section=document.getElementById("educatorSection").value.trim();
+    var studentCount=Number(document.getElementById("educatorStudentCount").value);
+    if(!className || !section || !Number.isInteger(studentCount) || studentCount<1){
+      setEducatorFeedback("Enter a class name, section, and whole student count greater than zero.");
+      return;
+    }
+    educatorData.classInfo={className:className,section:section,studentCount:studentCount};
+    if(saveEducatorData()) renderEducatorDashboard();
+  };
+}
+var educatorClose=document.getElementById("educatorClose");
+if(educatorClose) educatorClose.onclick=closeEducatorMode;
+var educatorOverlay=document.getElementById("educatorOverlay");
+if(educatorOverlay) educatorOverlay.onclick=function(event){ if(event.target===educatorOverlay) closeEducatorMode(); };
+function renderAdminStageOptions(){
+  var select=document.getElementById("adminStageSelect");
+  var skipBtn=document.getElementById("adminStageSkipBtn");
+  var clearBtn=document.getElementById("adminStageClearBtn");
+  var status=document.getElementById("adminStageStatus");
+  var current=stageIndex();
+  if(select){
+    select.innerHTML="";
+    var placeholder=document.createElement("option");
+    placeholder.value="";
+    placeholder.textContent=current<STAGES.length-1?"Choose a later stage…":"All stages reached";
+    select.appendChild(placeholder);
+    for(var i=current+1;i<STAGES.length;i++){
+      var option=document.createElement("option");
+      option.value=String(i);
+      option.textContent=STAGES[i].name;
+      select.appendChild(option);
+    }
+    select.disabled=current>=STAGES.length-1;
+  }
+  if(skipBtn) skipBtn.disabled=current>=STAGES.length-1;
+  if(clearBtn) clearBtn.disabled=typeof S.custom.adminStageOverride!=="number";
+  if(status){
+    status.textContent=typeof S.custom.adminStageOverride==="number"
+      ? "Admin override active through "+STAGES[S.custom.adminStageOverride].name+"."
+      : "Normal earned progression is active.";
+  }
+}
+function refreshAdminStageView(){
+  var index=stageIndex(), stage=STAGES[index];
+  S.life.stage=stage.key;
+  S.life.scale=stage.scale;
+  S.feed.tray=null;
+  S.feed.stage=null;
+  if(S.mode && S.mode!=="default") showMode("default");
+  setBackdrop("home");
+  renderGrowth();
+  renderTrust();
+  renderCT();
+  renderStatsExtra();
+  renderQuest();
+  renderDashCard();
+  renderDeviceMenu();
+  updateReadout();
+  saveV4();
+  renderAdminStageOptions();
+}
+var adminStageSkipBtn=document.getElementById("adminStageSkipBtn");
+if(adminStageSkipBtn) adminStageSkipBtn.onclick=function(){
+  var select=document.getElementById("adminStageSelect");
+  var status=document.getElementById("adminStageStatus");
+  var targetIndex=select && select.value!=="" ? parseInt(select.value,10) : -1;
+  var current=stageIndex();
+  if(targetIndex<=current || targetIndex>=STAGES.length){
+    if(status) status.textContent="Choose a stage ahead of the current one.";
+    return;
+  }
+  var target=STAGES[targetIndex];
+  S.custom.adminStageOverride=targetIndex;
+  S.life.cp=Math.max(S.life.cp||0,target.cp);
+  S.life.stage=target.key;
+  S.life.scale=target.scale;
+  refreshAdminStageView();
+  if(status) status.textContent="Admin preview set to "+target.name+".";
+  setThought("🛠️ Admin preview: "+target.name+".");
+};
+var adminStageClearBtn=document.getElementById("adminStageClearBtn");
+if(adminStageClearBtn) adminStageClearBtn.onclick=function(){
+  if(typeof S.custom.adminStageOverride!=="number") return;
+  S.custom.adminStageOverride=null;
+  refreshAdminStageView();
+  var status=document.getElementById("adminStageStatus");
+  if(status) status.textContent="Returned to earned progression at "+STAGES[stageIndex()].name+".";
+  setThought("🌱 Back to earned stage progression.");
+};
 // NOTE: the initial renderDeviceMenu() call is deferred to the boot sequence
 // at the bottom of this script — it now depends on STAGES (for the phone
 // lock state), which isn't defined yet this early.
@@ -4520,6 +5046,7 @@ function hideDeviceStats(){
   deviceStats.open=false;
   updateSheetOpenClass();
   var el=document.getElementById("deviceStats");
+  if(el && el.contains(document.activeElement) && tamaMid) tamaMid.focus();
   if(el){ el.classList.remove("show"); el.setAttribute("aria-hidden","true"); }
 }
 function deviceBack(){
@@ -4805,6 +5332,10 @@ function stageIndex(){
     if(S.life.cp>=STAGES[i].cp && stageReady(STAGES[i].key)) idx=i;
     else break;
   }
+  var override=S.custom && S.custom.adminStageOverride;
+  if(typeof override==="number" && Math.floor(override)===override && override>=0 && override<STAGES.length){
+    idx=Math.max(idx,override);
+  }
   return idx;
 }
 
@@ -4968,7 +5499,7 @@ function renderGrowth(){
   document.getElementById("stageName").textContent = stg.name;
   document.getElementById("stageLine").textContent = "\u201C"+stg.line+"\u201D";
   var hse=document.getElementById("headerStageEmblem"); if(hse) hse.innerHTML = stageEmblemHtml(stg, 13);
-  var hsn=document.getElementById("headerStageName"); if(hsn) hsn.textContent = stg.name;
+  var hsn=document.getElementById("headerStageName");   if(hsn) hsn.textContent = "Stage: "+stg.name.replace(/^Info /,"").replace(/^Curious /,"");
   var gn=document.getElementById("growthNote");
   if(gn) gn.innerHTML = stg.key==="egg"
     ? "An egg hasn't entered the information world yet — it just needs <strong>warmth, not lessons</strong>. Tap it gently to show it some care."
@@ -6905,7 +7436,15 @@ function loadV4(){
       if(d.exploreHatchDay!==undefined){ S.explore.hatchDay = d.exploreHatchDay; }
       if(d.exploreHatchLocs){ S.explore.hatchLocs = d.exploreHatchLocs; }
       else if(d.exploreHatchLoc){ S.explore.hatchLocs = [d.exploreHatchLoc]; } // legacy single-place saves
-      if(d.custom){ S.custom = d.custom; if(!S.custom.pattern) S.custom.pattern="plain"; if(!PET_SPECIES[S.custom.species]) S.custom.species="bird"; }
+      if(d.custom){
+        S.custom = d.custom;
+        if(!S.custom.pattern) S.custom.pattern="plain";
+        if(!PET_SPECIES[S.custom.species]) S.custom.species="bird";
+        if(typeof S.custom.juniorMode!=="boolean") S.custom.juniorMode=false;
+        if(S.custom.language!=="en" && S.custom.language!=="fil") S.custom.language="en";
+        if(typeof S.custom.adminStageOverride!=="number" || Math.floor(S.custom.adminStageOverride)!==S.custom.adminStageOverride || S.custom.adminStageOverride<0 || S.custom.adminStageOverride>=STAGES.length) S.custom.adminStageOverride=null;
+        document.documentElement.lang=S.custom.language;
+      }
       if(d.bags){ S.bags = d.bags; }
       if(!S.quest || S.quest.day!==S.v4.day) newQuest();
     }
@@ -7822,7 +8361,7 @@ function isHatchling(){ return stageIndex()===1; }
 // memes, everyday news); Thinker introduces content built to actively
 // fool you (AI fakes, fabricated quotes, misleading charts); Guardian
 // reframes it around having a following of your own to be responsible
-// with. Egg never reaches Feed at all, so it isn't a case here.
+// with. Egg and Hatchling both use the same gentle, age-appropriate pool.
 function feedTier(){
   var i=stageIndex();
   if(i<=1) return "hatchling";
@@ -7844,25 +8383,37 @@ function buildSnackTray(){
   var domain=S.feed.domain;
   if(domain && FEED_DOMAIN_POOLS[domain]){
     var dp=FEED_DOMAIN_POOLS[domain];
-    var dTray=[pickNoRepeat(dp.healthy,"feed:"+domain+":h"), pickNoRepeat(dp.treat,"feed:"+domain+":t"), pickNoRepeat(dp.junk,"feed:"+domain+":j")];
+    var dTray=[
+      pickNoRepeat(dp.healthy,"feed:"+domain+":h"), pickNoRepeat(dp.healthy,"feed:"+domain+":h"),
+      pickNoRepeat(dp.treat,"feed:"+domain+":t"), pickNoRepeat(dp.treat,"feed:"+domain+":t"),
+      pickNoRepeat(dp.junk,"feed:"+domain+":j"), pickNoRepeat(dp.junk,"feed:"+domain+":j")
+    ];
     for(var k=dTray.length-1;k>0;k--){ var m=Math.floor(Math.random()*(k+1)); var tmp2=dTray[k]; dTray[k]=dTray[m]; dTray[m]=tmp2; }
     return dTray;
   }
   var tier=feedTier();
   var healthy, treat, junk;
   if(tier==="hatchling"){
-    healthy=pickNoRepeat(BABY_HEALTHY_SNACKS,"feed:baby:h"); treat=pickNoRepeat(BABY_TREAT_SNACKS,"feed:baby:t"); junk=pickNoRepeat(BABY_JUNK_SNACKS,"feed:baby:j");
+    healthy=[pickNoRepeat(BABY_HEALTHY_SNACKS,"feed:baby:h"), pickNoRepeat(BABY_HEALTHY_SNACKS,"feed:baby:h")];
+    treat=[pickNoRepeat(BABY_TREAT_SNACKS,"feed:baby:t"), pickNoRepeat(BABY_TREAT_SNACKS,"feed:baby:t")];
+    junk=[pickNoRepeat(BABY_JUNK_SNACKS,"feed:baby:j"), pickNoRepeat(BABY_JUNK_SNACKS,"feed:baby:j")];
   } else if(tier==="thinker"){
-    healthy=pickNoRepeat(THINKER_HEALTHY_SNACKS,"feed:thinker:h"); treat=pickNoRepeat(TREAT_SNACKS,"feed:treat"); junk=pickNoRepeat(THINKER_JUNK_SNACKS,"feed:thinker:j");
+    healthy=[pickNoRepeat(THINKER_HEALTHY_SNACKS,"feed:thinker:h"), pickNoRepeat(THINKER_HEALTHY_SNACKS,"feed:thinker:h")];
+    treat=[pickNoRepeat(TREAT_SNACKS,"feed:treat"), pickNoRepeat(TREAT_SNACKS,"feed:treat")];
+    junk=[pickNoRepeat(THINKER_JUNK_SNACKS,"feed:thinker:j"), pickNoRepeat(THINKER_JUNK_SNACKS,"feed:thinker:j")];
   } else if(tier==="guardian"){
-    healthy=pickNoRepeat(GUARDIAN_HEALTHY_SNACKS,"feed:guardian:h"); treat=pickNoRepeat(GUARDIAN_TREAT_SNACKS,"feed:guardian:t"); junk=pickNoRepeat(GUARDIAN_JUNK_SNACKS,"feed:guardian:j");
+    healthy=[pickNoRepeat(GUARDIAN_HEALTHY_SNACKS,"feed:guardian:h"), pickNoRepeat(GUARDIAN_HEALTHY_SNACKS,"feed:guardian:h")];
+    treat=[pickNoRepeat(GUARDIAN_TREAT_SNACKS,"feed:guardian:t"), pickNoRepeat(GUARDIAN_TREAT_SNACKS,"feed:guardian:t")];
+    junk=[pickNoRepeat(GUARDIAN_JUNK_SNACKS,"feed:guardian:j"), pickNoRepeat(GUARDIAN_JUNK_SNACKS,"feed:guardian:j")];
   } else {
     var isRare = Math.random() < 0.12;
-    healthy = isRare ? pickNoRepeat(RARE_SNACKS,"feed:rare") : pickNoRepeat(HEALTHY_SNACKS,"feed:healthy");
-    treat = pickNoRepeat(TREAT_SNACKS,"feed:treat");
-    junk = pickNoRepeat(JUNK_SNACKS,"feed:junk");
+    healthy = isRare
+      ? [pickNoRepeat(RARE_SNACKS,"feed:rare"), pickNoRepeat(HEALTHY_SNACKS,"feed:healthy")]
+      : [pickNoRepeat(HEALTHY_SNACKS,"feed:healthy"), pickNoRepeat(HEALTHY_SNACKS,"feed:healthy")];
+    treat = [pickNoRepeat(TREAT_SNACKS,"feed:treat"), pickNoRepeat(TREAT_SNACKS,"feed:treat")];
+    junk = [pickNoRepeat(JUNK_SNACKS,"feed:junk"), pickNoRepeat(JUNK_SNACKS,"feed:junk")];
   }
-  var tray = [healthy, treat, junk];
+  var tray = healthy.concat(treat,junk);
   for(var i=tray.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=tray[i]; tray[i]=tray[j]; tray[j]=tmp; }
   return tray;
 }
@@ -7973,6 +8524,48 @@ function renderSnackTray(){
 
 function feedSnack(idx){
   var item=S.feed.tray[idx];
+  if(S.custom.juniorMode){ renderJuniorFeedCheck(item); return; }
+  startFeedSnack(item);
+}
+function renderJuniorFeedCheck(item){
+  S.feed.stage="junior-check";
+  var body=document.getElementById("feedBody");
+  body.innerHTML="";
+  var check=document.createElement("div"); check.className="junior-feed-check";
+  check.innerHTML="<div class='junior-feed-prompt'><p>Would you like to feed this to "+escapeHtml(petName())+"?</p><button class='junior-read-aloud' type='button' aria-label='Read the feed prompt aloud' title='Read aloud'>🔊</button></div>"
+    +"<div class='junior-feed-item'>"+escapeHtml(item.label)+"</div>"
+    +"<p class='junior-feed-hint'>It's okay to choose or say you're not sure.</p>"
+    +"<div class='junior-feed-choices'><button class='btn btn-primary' id='juniorFeedIt'>🍎 Feed it</button><button class='btn' id='juniorNotSure'>🤔 Not sure</button></div>"
+    +"<p class='junior-feed-speech' id='juniorFeedSpeechStatus' role='status' aria-live='polite'></p>";
+  body.appendChild(check);
+  check.querySelector(".junior-read-aloud").onclick=function(){ speakJuniorFeedPrompt(item); };
+  check.querySelector("#juniorFeedIt").onclick=function(){ startFeedSnack(item); };
+  check.querySelector("#juniorNotSure").onclick=function(){ showJuniorNotSure(); };
+}
+function speakJuniorFeedPrompt(item){
+  var status=document.getElementById("juniorFeedSpeechStatus");
+  if(!window.speechSynthesis || typeof window.SpeechSynthesisUtterance!=="function"){
+    if(status) status.textContent="Read-aloud isn't available in this browser.";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var utterance=new window.SpeechSynthesisUtterance("Would you like to feed "+item.label+" to "+petName()+"? You can choose Feed it, or Not sure.");
+  utterance.lang=S.custom.language==="fil"?"fil-PH":"en-US";
+  utterance.onerror=function(){ if(status) status.textContent="Read-aloud couldn't start. You can still read the prompt above."; };
+  window.speechSynthesis.speak(utterance);
+  if(status) status.textContent="Reading the prompt aloud.";
+}
+function showJuniorNotSure(){
+  S.feed.stage="junior-unsure";
+  var body=document.getElementById("feedBody");
+  body.innerHTML="<div class='junior-feed-check'><p class='junior-feed-unsure'>That's okay — you don't have to be sure. Ask a grown-up or pick something else.</p>"
+    +"<button class='btn btn-primary' id='juniorChooseAnother'>Choose another snack</button></div>";
+  document.getElementById("juniorChooseAnother").onclick=function(){
+    S.feed.stage="tray";
+    renderSnackTray();
+  };
+}
+function startFeedSnack(item){
   S.feed.stage="eating";
   var body=document.getElementById("feedBody");
   body.innerHTML="<div class='snack-eating'><span class='se-icon'>"+item.icon+"</span><div class='se-txt'>nom nom nom...</div></div>";
@@ -7999,7 +8592,12 @@ function showSnackReaction(item){
   // villain and screen. Folded in here instead: junk snacks (Explorer+,
   // once the pet is old enough to be asking "is this true?") get a real
   // pause-and-check choice, not just a single "continue" button.
-  if(item.tag==="junk" && feedTier()!=="hatchling"){
+  if(S.custom.juniorMode){
+    var juniorContinue=document.createElement("button"); juniorContinue.className="btn btn-primary"; juniorContinue.style.cssText="width:100%;background:var(--feed-col);color:#0d0e1a;";
+    juniorContinue.textContent="Continue ▸";
+    juniorContinue.onclick=function(){ applySnackEffects(item); };
+    body.appendChild(juniorContinue);
+  } else if(item.tag==="junk" && feedTier()!=="hatchling"){
     var pb=document.createElement("button"); pb.className="btn btn-primary"; pb.style.cssText="width:100%;background:#4dabf7;color:#0d0e1a;margin-bottom:8px;";
     pb.textContent="⏸️ Pause & check first";
     pb.onclick=function(){ pauseAndCheckSnack(item); };
@@ -8249,6 +8847,13 @@ function feedBiasLabel(){
 }
 function initClean(){
   var tier=cleanTier();
+  var alreadyDone=tier==="hatchling"?S.clean.nestDone:tier==="explorer"?S.clean.stickersDone:tier==="thinker"?S.clean.residueDone:S.clean.done;
+  if(!alreadyDone && cleanScrubState!=="complete"){
+    cleanScrubState="active";
+    initSoapScrub();
+    return;
+  }
+  cleanScrubState="idle";
   if(tier==="hatchling"){ initNest(); return; }
   if(tier==="explorer"){ initStickers(); return; }
   if(tier==="thinker"){ initResidue(); return; }
@@ -8296,6 +8901,93 @@ function initClean(){
   var restBtn=document.getElementById("cleanRestBtn");
   if(restBtn) restBtn.onclick=function(){ restInsteadOfClean(prac); };
   renderCleanCard(prac);
+}
+var cleanScrubState="idle";
+function initSoapScrub(){
+  setCleanHeader("Clean up "+petName(),"🧼 Drag the soap","<strong style='color:var(--clean-col)'>Drag the soap across all three spots.</strong> Clean the clickbait, unverified claim, and sensational post to help "+petName()+".");
+  var body=document.getElementById("cleanBody");
+  var spots=[
+    {key:"red",label:"Clickbait spot",icon:"!"},
+    {key:"gray",label:"Unverified claim spot",icon:"?"},
+    {key:"purple",label:"Sensational post spot",icon:"!"}
+  ];
+  body.innerHTML="<p class='explain' style='font-size:16px;text-align:center'>Drag the soap over each spot. Drag me!</p>"
+    +"<div class='soap-scrub-board' id='soapScrubBoard' aria-label='Clean InfoPet by dragging soap over three dirt spots'>"
+    +"<div class='soap-scrub-trail' aria-hidden='true'></div><div class='soap-scrub-pet' aria-hidden='true'>"+STAGES[stageIndex()].emblem+"</div>"
+    +spots.map(function(spot){ return "<button class='soap-scrub-spot "+spot.key+"' type='button' data-soap-spot='"+spot.key+"' aria-label='"+spot.label+"'>"+spot.icon+"</button>"; }).join("")
+    +"<button class='soap-scrub-handle' id='soapScrubHandle' type='button' aria-label='Drag soap onto a dirt spot'>🧼<small>Drag me!</small></button></div>"
+    +"<p class='soap-scrub-status' id='soapScrubStatus' role='status' aria-live='polite'>0 of 3 spots cleaned.</p>"
+    +"<div class='clean-meter'><div class='clean-meter-label'><span>🧼 Cleanliness</span><span id='soapScrubCount'>0 / 3</span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='soapScrubFill' style='width:0%'></div></div></div>";
+  var board=document.getElementById("soapScrubBoard");
+  var handle=document.getElementById("soapScrubHandle");
+  var status=document.getElementById("soapScrubStatus");
+  var cleaned=0, dragging=false, offsetX=0, offsetY=0;
+  function resetHandle(){
+    handle.classList.remove("dragging");
+    handle.style.left="50%";
+    handle.style.top="82%";
+    handle.style.transform="translate(-50%,-50%)";
+  }
+  function scrubSpot(spot){
+    if(!spot || spot.classList.contains("cleaned")) return;
+    spot.classList.add("cleaned");
+    cleaned++;
+    document.getElementById("soapScrubCount").textContent=cleaned+" / 3";
+    document.getElementById("soapScrubFill").style.width=Math.round(cleaned/3*100)+"%";
+    if(cleaned===3){
+      handle.disabled=true;
+      status.textContent="All three spots are clean!";
+      cleanScrubState="complete";
+      setTimeout(function(){ initClean(); },450);
+    }else{
+      status.textContent=cleaned+" of 3 spots cleaned. Drag the soap over another one.";
+    }
+  }
+  function overlappingSpot(){
+    var soapRect=handle.getBoundingClientRect();
+    var targets=board.querySelectorAll("[data-soap-spot]");
+    for(var i=0;i<targets.length;i++){
+      var spot=targets[i];
+      if(spot.classList.contains("cleaned")) continue;
+      var r=spot.getBoundingClientRect();
+      if(soapRect.right>=r.left && soapRect.left<=r.right && soapRect.bottom>=r.top && soapRect.top<=r.bottom) return spot;
+    }
+    return null;
+  }
+  handle.addEventListener("pointerdown",function(event){
+    dragging=true;
+    var r=handle.getBoundingClientRect();
+    offsetX=event.clientX-r.left;
+    offsetY=event.clientY-r.top;
+    handle.classList.add("dragging");
+    if(handle.setPointerCapture) handle.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  handle.addEventListener("pointermove",function(event){
+    if(!dragging) return;
+    var r=board.getBoundingClientRect();
+    var x=Math.max(0,Math.min(r.width-handle.offsetWidth,event.clientX-r.left-offsetX));
+    var y=Math.max(0,Math.min(r.height-handle.offsetHeight,event.clientY-r.top-offsetY));
+    handle.style.left=x+"px";
+    handle.style.top=y+"px";
+    handle.style.transform="none";
+  });
+  handle.addEventListener("pointerup",function(){
+    if(!dragging) return;
+    dragging=false;
+    var spot=overlappingSpot();
+    resetHandle();
+    if(spot) scrubSpot(spot);
+    else status.textContent="Keep dragging until the soap touches a spot.";
+  });
+  handle.addEventListener("pointercancel",function(){
+    dragging=false;
+    resetHandle();
+    status.textContent="Drag the soap over a dirt spot.";
+  });
+  board.querySelectorAll("[data-soap-spot]").forEach(function(spot){
+    spot.onclick=function(){ scrubSpot(spot); };
+  });
 }
 // Clearing every single card isn't itself the lesson — knowing what
 // actually deserves your attention is. Opting out of the full sweep is a
@@ -12456,6 +13148,7 @@ function initCustom(){
 // custom #resetConfirmOverlay dialog below always works instead.
 function doInfoPetReset(){
   S.mood=100; S.mode=null; S.journal=[]; S.journalNotes={}; S.journalDates={}; journalUI.day=null;
+  S.custom.adminStageOverride=null;
   S.feed={doneIds:[],active:null,checks:0,tray:null,stage:null,domain:null};
   S.clean={cleaned:0,total:0,done:false,nestDone:false,stickersDone:false,residueDone:false};
   S.play={q:0,score:0,timer:null,timerLeft:0,done:false};
@@ -14681,6 +15374,13 @@ function openPhone(){
   phone.open=true; phone.screen="home"; S.mode="feed"; document.getElementById("phone").classList.add("show"); renderPhone();
 }
 function closePhone(){ phone.open=false; document.getElementById("phone").classList.remove("show"); showMode("default"); }
+function openPhoneApp(appId){
+  phone.app=appId;
+  phone.screen="app";
+  if(appId==="browser") phone.browser={view:"start",topic:null,resultIndex:null,dropOpen:false,mode:null,caseId:null,queryPicked:null,resultsOpened:[],verdictPicked:null};
+  if(appId==="messages") phone.msgForceId=null;
+  renderPhone();
+}
 
 // Used to be hardcoded to Apple's classic demo-screenshot time (9:41) —
 // shows the player's own actual current time now. Date's getHours()/
@@ -15321,10 +16021,7 @@ function bindPhone(){
     var t=e.target.closest("[data-app],[data-nav],[data-item],[data-verify],[data-decide],[data-close],[data-reply],[data-bback],[data-drop],[data-topic],[data-result],[data-judge],[data-friend],[data-friendnext],[data-friendagain],[data-friendstart],[data-friendpredict],[data-friendshowsources],[data-friendsourcepick],[data-soulsyncmode],[data-compose],[data-caption],[data-msgtrace],[data-debate],[data-debatereply],[data-cliptok-cat],[data-whyseen],[data-whyseenpick],[data-bridge],[data-searchmode],[data-caseid],[data-query],[data-searchresult],[data-verdict],[data-confidence],[data-toprimary],[data-toresults],[data-toverdict],[data-soulsyncask],[data-soulsyncchoice],[data-realsearch],[data-rspick]");
     if(!t) return;
     if(t.dataset.close){ closePhone(); return; }
-    if(t.dataset.app){ phone.app=t.dataset.app; phone.screen="app";
-      if(t.dataset.app==="browser") phone.browser={view:"start",topic:null,resultIndex:null,dropOpen:false,mode:null,caseId:null,queryPicked:null,resultsOpened:[],verdictPicked:null};
-      if(t.dataset.app==="messages") phone.msgForceId=null;
-      renderPhone(); return; }
+    if(t.dataset.app){ openPhoneApp(t.dataset.app); return; }
     if(t.dataset.nav){ phone.screen=t.dataset.nav; phone.verified=false; phone._friendAnswered=false; phone._friendPredicted=false; phone._friendPredictionIdx=null; phone._friendSourcesShown=false; phone._friendPickedText=null; phone.msgTrace=false; phone.whySeen=false; phone.whySeenPicked=null; phone.soulsyncAsk=false; phone.soulsyncChoice=null; if(t.dataset.nav==="home"){phone.app=null;} renderPhone(); return; }
     if(t.dataset.item){ phone.item=t.dataset.item; phone.screen="item"; phone.verified=false; phone.whySeen=false; phone.whySeenPicked=null; phone.soulsyncAsk=false; phone.soulsyncChoice=null; renderPhone(); return; }
     if(t.dataset.verify){ phone.verified=true; earnBadge("curious"); renderPhone(); return; }
@@ -15621,7 +16318,7 @@ var bnCare=document.getElementById("bottomNavCare"), bnClean=document.getElement
     bnProfile=document.getElementById("bottomNavProfile");
 if(bnCare) bnCare.onclick=function(){ showDeviceMenu("care"); };
 if(bnClean) bnClean.onclick=function(){ var b=document.getElementById("btn-clean"); if(b) b.click(); };
-if(bnExplore) bnExplore.onclick=function(){ showDeviceMenu("explore"); };
+if(bnExplore) bnExplore.onclick=function(){ showDeviceMenu("learn"); };
 if(bnConnect) bnConnect.onclick=function(){ showDeviceMenu("connect"); };
 if(bnProfile) bnProfile.onclick=function(){ showDeviceStats(); switchStatsTab("profile"); };
 var deviceMenuCloseBtn=document.getElementById("deviceMenuClose"), deviceStatsCloseBtn=document.getElementById("deviceStatsClose"),
@@ -15910,7 +16607,7 @@ var TUTORIAL_STEPS = [
     boxPosition: "top"
   },
   { // Step 6 — exit the Status panel, back to the main page, then the menu button
-    text: [{text:"Right beside it is the menu button. It'll unlock once your pet hatches — that's where you'll Feed, Sleep, and Clean to take care of it.", brand:false}],
+    text: [{text:"Right beside it is the menu button. Open it any time to Feed, Sleep, and Clean while your pet grows.", brand:false}],
     before: function(){ hideDeviceStats(); },
     target: function(){ return document.getElementById("tamaLeft"); }
   },

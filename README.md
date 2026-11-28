@@ -2,7 +2,7 @@
 
 A digital companion that grows as you do. InfoPet is a Tamagotchi-style pet game about AI and Media & Information Literacy (MIL) — raise a thoughtful, careful, curious mind by feeding your pet good information and completing daily quests.
 
-🔗 **Play it here:** https://ethandavid31.github.io/InfoPet/
+🔗 **Play it here:** https://arenosbrianna.github.io/InfoPet_Techno/
 
 ## Features
 - 🥚 Hatch and raise your own InfoPet from an egg
