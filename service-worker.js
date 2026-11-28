@@ -1,7 +1,7 @@
 // InfoPet service worker — caches the app shell so it still loads (and keeps
 // working) if wifi drops mid-demo. Bump CACHE_NAME whenever you deploy an
 // update, so returning visitors pick up the new version instead of a stale one.
-const CACHE_NAME = "infopet-cache-v74";
+const CACHE_NAME = "infopet-cache-v75";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
   );
   self.skipWaiting();
 });
@@ -26,10 +26,14 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Cache-first for app shell files, falling back to network (and caching
-// the response) for anything else, e.g. the Google Fonts stylesheet.
+// Check for current game content when opening the page. Use the app shell offline.
+// Other requests can reuse their cached assets.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (event.request.mode === "navigate") {
+    event.respondWith(loadPage(event.request));
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
@@ -45,3 +49,12 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
+async function loadPage(request) {
+  try {
+    return await fetch(request, { cache: "no-cache" });
+  } catch {
+    const cache = await caches.open(CACHE_NAME);
+    return (await cache.match(request)) || (await cache.match("./index.html")) || Response.error();
+  }
+}
