@@ -13627,7 +13627,8 @@ function cliptokImage(it, player){
   var media=player
     ? "<video class='cliptok-video' data-clip='"+escapeHtml(it.id)+"' src='"+escapeHtml(it.videoPath)
       +"' poster='"+poster+"' aria-label='"+escapeHtml(it.title)+"' controls muted playsinline preload='metadata'"+onError+"></video>"
-    : "<img src='"+poster+"' alt='' loading='lazy'"+onError+">";
+    : "<video class='cliptok-preview' src='"+escapeHtml(it.videoPath)
+      +"' poster='"+poster+"' aria-hidden='true' muted loop playsinline preload='none'"+onError+"></video>";
   return "<span class='cliptok-media'><span class='cliptok-media-fallback' hidden>"+fallback+"</span>"+media+"</span>";
 }
 function chatterboxImage(it){
@@ -15852,7 +15853,15 @@ function openPhone(){
   if(!phoneUnlocked()) return;
   phone.open=true; phone.screen="home"; S.mode="feed"; document.getElementById("phone").classList.add("show"); renderPhone();
 }
-function closePhone(){ phone.open=false; document.getElementById("phone").classList.remove("show"); showMode("default"); }
+function closePhone(){
+  var screen=document.getElementById("phoneScreen");
+  stopClipPreviews(screen);
+  var player=screen.querySelector(".cliptok-video");
+  if(player) player.pause();
+  phone.open=false;
+  document.getElementById("phone").classList.remove("show");
+  showMode("default");
+}
 function openPhoneApp(appId){
   phone.app=appId;
   phone.screen="app";
@@ -15874,8 +15883,36 @@ function phoneClock(){
   return h12+":"+(m<10?"0":"")+m+" "+ampm;
 }
 
+var clipPreviewObserver=null;
+function stopClipPreviews(screen){
+  if(clipPreviewObserver){ clipPreviewObserver.disconnect(); clipPreviewObserver=null; }
+  screen.querySelectorAll(".cliptok-preview").forEach(function(video){ video.pause(); });
+}
+function startClipPreviews(screen){
+  var videos=Array.from(screen.querySelectorAll(".cliptok-preview"));
+  if(RM || !videos.length || typeof IntersectionObserver!=="function") return;
+  var ratios=new Map();
+  var playing=null;
+  clipPreviewObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){ ratios.set(entry.target,entry.intersectionRatio); });
+    var next=null, bestRatio=.35;
+    videos.forEach(function(video){
+      var ratio=ratios.get(video)||0;
+      if(!video.hidden && ratio>bestRatio){ next=video; bestRatio=ratio; }
+    });
+    if(next===playing) return;
+    if(playing) playing.pause();
+    playing=next;
+    if(playing){
+      playing.muted=true;
+      playing.play().catch(function(){});
+    }
+  },{root:screen,threshold:[0,.35,.5,.65,.8,1]});
+  videos.forEach(function(video){ clipPreviewObserver.observe(video); });
+}
 function renderPhone(){
   var scr=document.getElementById("phoneScreen"); if(!scr) return;
+  stopClipPreviews(scr);
   var oldClip=scr.querySelector(".cliptok-video");
   var clipTime=oldClip?oldClip.currentTime:0, clipWasPlaying=oldClip && !oldClip.paused;
   var html="";
@@ -16064,6 +16101,7 @@ function renderPhone(){
     html+=renderChatterboxDebate();
   }
   scr.innerHTML=html;
+  if(phone.screen==="app" && phone.app==="video") startClipPreviews(scr);
   var newClip=scr.querySelector(".cliptok-video");
   if(newClip && oldClip && newClip.dataset.clip===oldClip.dataset.clip){
     newClip.addEventListener("loadedmetadata",function(){
@@ -16188,6 +16226,8 @@ function socialItems(){
   // up short — top it back up from the front instead of showing fewer
   // posts than every other day.
   if(slice.length < SOCIAL_FEED_SIZE) slice = slice.concat(pool.slice(0, SOCIAL_FEED_SIZE - slice.length));
+  var photoIndex=slice.findIndex(function(item){ return !!item.imagePath; });
+  if(photoIndex>0) slice.unshift(slice.splice(photoIndex,1)[0]);
   return slice;
 }
 // "video" (ClipTok) used to always show its entire 95-item pool, every day,
