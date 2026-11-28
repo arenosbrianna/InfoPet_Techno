@@ -930,9 +930,8 @@ body.tutorial-active:not(.sheet-open) .screen-readout { position: relative; z-in
 .junior-feed-check{ display:flex; flex-direction:column; gap:12px; padding:8px 2px; color:var(--text); font-size:16px; line-height:1.5; }
 .junior-feed-prompt{ display:flex; align-items:center; gap:10px; }
 .junior-feed-prompt p,.junior-feed-unsure{ flex:1; margin:0; font-size:16px; line-height:1.5; }
-.junior-read-aloud{ width:44px; height:44px; flex:0 0 44px; border:2px solid var(--clean-col); border-radius:50%; background:var(--tint); color:var(--text); font-size:21px; cursor:pointer; }
 .junior-feed-item{ padding:14px; border:2px solid var(--card-border); border-radius:14px; background:var(--tint); font-size:17px; font-weight:800; text-align:center; }
-.junior-feed-hint,.junior-feed-speech{ margin:0; color:var(--text-soft); font-size:14px; text-align:center; }
+.junior-feed-hint{ margin:0; color:var(--text-soft); font-size:14px; text-align:center; }
 .junior-feed-choices{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .junior-feed-choices .btn{ min-height:50px; font-size:16px; }
 .snack-tray{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
@@ -2485,6 +2484,22 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
 }
 .prac-note{ font-size:10px; opacity:0.7; margin-left:4px; }
 
+.reading-band-box{width:min(100%,390px);text-align:left}
+.reading-band-box h2{margin:0 0 8px;font-size:24px}
+.reading-band-choices{display:grid;gap:10px;margin-top:16px}
+.reading-band-choices button{min-height:54px;text-align:left;font-size:16px}
+.reading-band-choices span{display:block;font-size:14px;font-weight:500}
+#readingBandOverlay{z-index:6100}
+body:has(#parentGateOverlay.show,#parentSettingsOverlay.show,#educatorOverlay.show,#resetConfirmOverlay.show) .reading-help{display:none}
+.reading-help{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));z-index:6200;text-align:right;max-width:min(270px,85vw)}
+.reading-help[hidden]{display:none}
+.reading-help button{min-height:44px;padding:7px 13px;border:2px solid var(--clean-col);border-radius:999px;background:var(--bg);color:var(--text);font:700 15px var(--font-body);cursor:pointer}
+.reading-help p:not(:empty){margin:5px 0;padding:7px;background:var(--bg);color:var(--text);border-radius:8px;font-size:14px}
+.reading-help p:empty{margin:0}
+body.junior-reading .activity-concept,body.junior-reading .explain,body.junior-reading .snack-tip,body.junior-reading .soap-scrub-status{font-size:16px;line-height:1.45}
+body.junior-reading .activity-body button{min-height:44px}
+body.junior-reading .soap-scrub-spot{min-height:0}
+.activity-concept,.explain,.snack-tip,.ph-detail-body,.br-hint{font-size:clamp(14px,2.4vw,16px);line-height:1.5}
 </style>
 </head>
 <body>
@@ -2509,6 +2524,21 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
 })();
 </script>
 <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
+<div class="confirm-overlay" id="readingBandOverlay" aria-hidden="true">
+  <section class="confirm-box reading-band-box" role="dialog" aria-modal="true" aria-labelledby="readingBandTitle">
+    <h2 id="readingBandTitle">How would you like to read?</h2>
+    <p>Ask a grown-up to help you choose.</p>
+    <div class="reading-band-choices">
+      <button class="confirm-btn" type="button" data-reading-band="5-7">Ages 5–7 <span>Listen and read along</span></button>
+      <button class="confirm-btn" type="button" data-reading-band="8-10">Ages 8–10 <span>Read on my own</span></button>
+    </div>
+  </section>
+</div>
+<div class="reading-help" id="readingHelp" hidden>
+  <button id="readScreenButton" type="button" aria-pressed="false">🔊 Read aloud</button>
+  <p id="readingStatus" role="status"></p>
+</div>
+
 <!-- FIRST-TIME INTRO TUTORIAL (Step 1) — only shown once, ever, on a
      visitor's very first load. Gated by a localStorage flag so closing
      and reopening the app later never shows it again. -->
@@ -2545,8 +2575,8 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
   <section class="confirm-box parent-settings-box" role="dialog" aria-modal="true" aria-labelledby="parentSettingsTitle">
     <button class="confirm-btn parent-dialog-close" id="parentSettingsClose" type="button" aria-label="Close parent settings">✕</button>
     <p class="parent-settings-title" id="parentSettingsTitle">Parent Settings</p>
-    <label class="parent-setting-row" for="juniorModeToggle">
-      <span>Junior Mode (ages 5–7)</span><input id="juniorModeToggle" type="checkbox">
+    <label class="parent-setting-row" for="readingBandSelect">
+      <span>Reading mode</span><select id="readingBandSelect" class="confirm-btn"><option value="5-7">Ages 5–7 · Read aloud</option><option value="8-10">Ages 8–10 · Read on my own</option></select>
     </label>
     <label class="parent-setting-row" for="parentLanguageSelect">
       <span>Language</span><select id="parentLanguageSelect" class="confirm-btn"><option value="en">English</option><option value="fil">Filipino</option></select>
@@ -2797,7 +2827,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
         <span class="activity-icon">🧼</span>
         <div class="activity-titles">
           <p class="activity-name"><span id="cleanTitleText">Bathe Your Pet</span> <span class="villain-tag" id="cleanVillainTag"></span></p>
-          <p class="activity-concept" id="cleanConcept">Drag the soap across the spots to wash away information residue.</p>
+          <p class="activity-concept" id="cleanConcept">Drag the soap over each spot. Misleading posts can leave spots on your pet.</p>
         </div>
       </div>
       <div class="activity-body" id="cleanBody"></div>
@@ -3277,7 +3307,7 @@ var S = {
   // one array of leftover-pool-indices per feature key. See drawFromBag().
   bags: {},
   explore: { loc:null, i:0, score:0, visited:[], hatchDay:null, hatchLocs:[], investigate:null, trail:null, scene:null, session:null, bag:{} },
-  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", juniorMode:false, language:"en", adminStageOverride:null },
+  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", juniorMode:true, readingBand:null, language:"en", adminStageOverride:null },
   v4: { day: 1, lastPlayed: null, asleep: false, pendingMorningReport: null, wakeMem: null },
   life: { stage: "egg", cp: 0, scale: 1, badges: [], correct: 0, stats: {curiosity:0, empathy:0}, diet:{reliable:0,learning:0,creative:0,community:0,fun:0,junk:0},
     // badge-tracking counters — each ties to one real, repeatable MIL habit, not just "played the game"
@@ -4315,7 +4345,7 @@ var LOCKED_UNTIL_EXPLORER = ["btn-phone","btn-heal","btn-train","btn-trace","btn
 // Guardian-exclusive content (e.g. Clean's report-a-hoax pool) is gated by
 // stage directly in its own init function rather than a whole locked mode.
 var LOCKED_UNTIL_GUARDIAN = [];
-function phoneUnlocked(){ return stageIndex()>=2; }
+function phoneUnlocked(){ return !S.custom.juniorMode && stageIndex()>=2; }
 function stageUnlocked(btn){
   if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return false;
   if(LOCKED_UNTIL_GUARDIAN.indexOf(btn)>=0) return stageIndex()>=4;
@@ -4325,7 +4355,7 @@ function stageUnlocked(btn){
 // yet" — this is the one place that decides the wording, so the menu grid,
 // the quick-actions grid, and the tap-while-locked toast can't drift apart.
 function unlockHint(btn){
-  if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Ask an adult to turn off Junior Mode";
+  if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Available in the ages 8–10 reading mode";
   if(LOCKED_UNTIL_GUARDIAN.indexOf(btn)>=0) return "Unlocks at "+STAGES[4].emblem+" "+STAGES[4].name;
   if(LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Unlocks at "+STAGES[2].emblem+" "+STAGES[2].name;
   return "";
@@ -4440,9 +4470,9 @@ function closeParentGate(){
   if(overlay){ overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
 }
 function openParentSettings(){
-  var junior=document.getElementById("juniorModeToggle");
+  var band=document.getElementById("readingBandSelect");
   var language=document.getElementById("parentLanguageSelect");
-  if(junior) junior.checked=!!S.custom.juniorMode;
+  if(band) band.value=S.custom.readingBand||"5-7";
   if(language) language.value=S.custom.language==="fil"?"fil":"en";
   renderAdminStageOptions();
   var overlay=document.getElementById("parentSettingsOverlay");
@@ -4479,12 +4509,126 @@ var parentGateOverlay=document.getElementById("parentGateOverlay");
 if(parentGateOverlay) parentGateOverlay.onclick=function(e){ if(e.target===parentGateOverlay) closeParentGate(); };
 var parentSettingsOverlay=document.getElementById("parentSettingsOverlay");
 if(parentSettingsOverlay) parentSettingsOverlay.onclick=function(e){ if(e.target===parentSettingsOverlay) closeParentSettings(); };
-var juniorModeToggle=document.getElementById("juniorModeToggle");
-if(juniorModeToggle) juniorModeToggle.onchange=function(){
-  S.custom.juniorMode=juniorModeToggle.checked;
-  saveV4();
+var readingBandSelect=document.getElementById("readingBandSelect");
+readingBandSelect.onchange=function(){ setReadingBand(readingBandSelect.value); };
+var readingHelp=document.getElementById("readingHelp");
+var readingButton=document.getElementById("readScreenButton");
+var readingStatus=document.getElementById("readingStatus");
+var readingUtterance=null;
+
+function stopReading(){
+  if(readingUtterance && window.speechSynthesis) window.speechSynthesis.cancel();
+  readingUtterance=null;
+  readingButton.textContent="🔊 Read aloud";
+  readingButton.setAttribute("aria-pressed","false");
+  readingStatus.textContent="";
+}
+
+function setReadingBand(band){
+  stopReading();
+  S.custom.readingBand=band;
+  S.custom.juniorMode=band==="5-7";
+  document.body.classList.toggle("junior-reading",S.custom.juniorMode);
+  readingHelp.hidden=!S.custom.juniorMode;
+  S.feed.tray=null;
+  S.feed.stage=null;
+  S.feed.domain=null;
+  if(S.custom.juniorMode && typeof phone!=="undefined" && phone.open) closePhone();
+  if(S.mode==="feed") initFeed();
+  if(S.mode==="explore") initExplore();
+  renderQuest();
   renderDeviceMenu();
-};
+  saveV4();
+}
+
+function readingText(){
+  if(document.querySelector("#readingBandOverlay.show")){
+    return "How would you like to read? Ages five to seven can listen and read along. Ages eight to ten can read on their own. Ask a grown-up to help you choose.";
+  }
+  if(document.querySelector("#introOverlay.show")){
+    return document.getElementById("introText").dataset.readingText||"";
+  }
+  var selectors=[
+    "#ceremony.show .cer-card","#questModal.show .quest","#helpModal.show #helpModalBody",
+    "#growthStagesModal.show #growthStagesBody","#phone.show #phoneScreen",
+    "[id^='mode-']:not(.hidden)"
+  ];
+  var root=selectors.map(function(selector){ return document.querySelector(selector); }).find(function(element){
+    return element && element.getClientRects().length && getComputedStyle(element).visibility!=="hidden";
+  });
+  if(!root) return "Look after your pet. Open the menu to Feed, Clean, or Explore.";
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var parts=[];
+  while(walker.nextNode()){
+    var node=walker.currentNode, element=node.parentElement;
+    if(!element || !element.getClientRects().length || getComputedStyle(element).visibility==="hidden" ||
+       element.closest("[hidden],[aria-hidden='true'],script,style,textarea,input,select,.close-btn,.ach-close")) continue;
+    var text=node.textContent.trim();
+    if(text && /[a-z]/i.test(text)) parts.push(text);
+  }
+  return parts.join(". ").replace(/([.!?])\. /g,"$1 ");
+}
+
+readingButton.addEventListener("click",function(event){
+  event.stopPropagation();
+  if(readingUtterance){ stopReading(); return; }
+  if(!window.speechSynthesis || typeof window.SpeechSynthesisUtterance!=="function"){
+    readingStatus.textContent="This browser cannot read aloud. Ask a grown-up to read with you.";
+    return;
+  }
+  var text=readingText();
+  if(!text) return;
+  var speech=new window.SpeechSynthesisUtterance(text);
+  speech.lang="en-US";
+  speech.rate=.85;
+  var voices=window.speechSynthesis.getVoices();
+  var voice=voices.find(function(candidate){ return candidate.localService && /^en/i.test(candidate.lang); });
+  if(voice) speech.voice=voice;
+  speech.onend=function(){ if(readingUtterance===speech) stopReading(); };
+  speech.onerror=function(){
+    if(readingUtterance!==speech) return;
+    stopReading();
+    readingStatus.textContent="Read-aloud could not start. Ask a grown-up to read with you.";
+  };
+  readingUtterance=speech;
+  readingButton.textContent="■ Stop reading";
+  readingButton.setAttribute("aria-pressed","true");
+  window.speechSynthesis.speak(speech);
+});
+document.addEventListener("click",function(event){
+  if(!readingHelp.contains(event.target) && readingUtterance) stopReading();
+},true);
+
+function startReadingSession(){
+  var hasSave=false;
+  try { hasSave=!!localStorage.getItem("infopet_v5"); } catch(e){}
+  function begin(){
+    if(hasSave) initEggStage();
+    else playIntroTutorial();
+  }
+  var band=S.custom.readingBand;
+  if(band==="5-7" || band==="8-10"){
+    document.body.classList.toggle("junior-reading",band==="5-7");
+    readingHelp.hidden=band!=="5-7";
+    begin();
+    return;
+  }
+  var overlay=document.getElementById("readingBandOverlay");
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden","false");
+  readingHelp.hidden=false;
+  var choices=overlay.querySelectorAll("[data-reading-band]");
+  choices[0].focus();
+  choices.forEach(function(choice){
+    choice.onclick=function(){
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden","true");
+      setReadingBand(choice.dataset.readingBand);
+      begin();
+    };
+  });
+}
+
 var parentLanguageSelect=document.getElementById("parentLanguageSelect");
 if(parentLanguageSelect) parentLanguageSelect.onchange=function(){
   S.custom.language=parentLanguageSelect.value==="fil"?"fil":"en";
@@ -7201,7 +7345,8 @@ function loadV4(){
         S.custom = d.custom;
         if(!S.custom.pattern) S.custom.pattern="plain";
         if(!PET_SPECIES[S.custom.species]) S.custom.species="bird";
-        if(typeof S.custom.juniorMode!=="boolean") S.custom.juniorMode=false;
+        if(S.custom.readingBand!=="5-7" && S.custom.readingBand!=="8-10") S.custom.readingBand=null;
+        S.custom.juniorMode=S.custom.readingBand!=="8-10";
         if(S.custom.language!=="en" && S.custom.language!=="fil") S.custom.language="en";
         if(typeof S.custom.adminStageOverride!=="number" || Math.floor(S.custom.adminStageOverride)!==S.custom.adminStageOverride || S.custom.adminStageOverride<0 || S.custom.adminStageOverride>=STAGES.length) S.custom.adminStageOverride=null;
         document.documentElement.lang=S.custom.language;
@@ -7354,7 +7499,7 @@ function withCat(entry, cat, bonus){
   return e;
 }
 function activeQuest(){
-  var stage=S.life.stage, Q=[];
+  var stage=S.custom.juniorMode?"hatchling":S.life.stage, Q=[];
   if(stage==="explorer"||stage==="thinker"||stage==="guardian"){
     var discoverPool = stage==="guardian"?GUARDIAN_DISCOVER_POOL : stage==="thinker"?THINKER_DISCOVER_POOL : EXPLORER_DISCOVER_POOL;
     var milPool = stage==="guardian"?GUARDIAN_MIL_POOL : stage==="thinker"?THINKER_MIL_POOL : EXPLORER_MIL_POOL;
@@ -8037,6 +8182,7 @@ function isHatchling(){ return stageIndex()===1; }
 // reframes it around having a following of your own to be responsible
 // with. Egg and Hatchling both use the same gentle, age-appropriate pool.
 function feedTier(){
+  if(S.custom.juniorMode) return "hatchling";
   var i=stageIndex();
   if(i<=1) return "hatchling";
   if(i===2) return "explorer";
@@ -8113,7 +8259,7 @@ function setFeedHeader(){
 function initFeed(){
   setFeedHeader();
   if(S.feed.tray && S.feed.stage==="tray"){ renderSnackTray(); return; }
-  if(stageIndex()>=2 && !S.feed.domain){
+  if(!S.custom.juniorMode && stageIndex()>=2 && !S.feed.domain){
     S.feed.stage="domain";
     renderDomainPicker();
     return;
@@ -8206,28 +8352,13 @@ function renderJuniorFeedCheck(item){
   var body=document.getElementById("feedBody");
   body.innerHTML="";
   var check=document.createElement("div"); check.className="junior-feed-check";
-  check.innerHTML="<div class='junior-feed-prompt'><p>Would you like to feed this to "+escapeHtml(petName())+"?</p><button class='junior-read-aloud' type='button' aria-label='Read the feed prompt aloud' title='Read aloud'>🔊</button></div>"
+  check.innerHTML="<div class='junior-feed-prompt'><p>Would you like to feed this to "+escapeHtml(petName())+"?</p></div>"
     +"<div class='junior-feed-item'>"+escapeHtml(item.label)+"</div>"
     +"<p class='junior-feed-hint'>It's okay to choose or say you're not sure.</p>"
-    +"<div class='junior-feed-choices'><button class='btn btn-primary' id='juniorFeedIt'>🍎 Feed it</button><button class='btn' id='juniorNotSure'>🤔 Not sure</button></div>"
-    +"<p class='junior-feed-speech' id='juniorFeedSpeechStatus' role='status' aria-live='polite'></p>";
+    +"<div class='junior-feed-choices'><button class='btn btn-primary' id='juniorFeedIt'>🍎 Feed it</button><button class='btn' id='juniorNotSure'>🤔 Not sure</button></div>";
   body.appendChild(check);
-  check.querySelector(".junior-read-aloud").onclick=function(){ speakJuniorFeedPrompt(item); };
   check.querySelector("#juniorFeedIt").onclick=function(){ startFeedSnack(item); };
   check.querySelector("#juniorNotSure").onclick=function(){ showJuniorNotSure(); };
-}
-function speakJuniorFeedPrompt(item){
-  var status=document.getElementById("juniorFeedSpeechStatus");
-  if(!window.speechSynthesis || typeof window.SpeechSynthesisUtterance!=="function"){
-    if(status) status.textContent="Read-aloud isn't available in this browser.";
-    return;
-  }
-  window.speechSynthesis.cancel();
-  var utterance=new window.SpeechSynthesisUtterance("Would you like to feed "+item.label+" to "+petName()+"? You can choose Feed it, or Not sure.");
-  utterance.lang=S.custom.language==="fil"?"fil-PH":"en-US";
-  utterance.onerror=function(){ if(status) status.textContent="Read-aloud couldn't start. You can still read the prompt above."; };
-  window.speechSynthesis.speak(utterance);
-  if(status) status.textContent="Reading the prompt aloud.";
 }
 function showJuniorNotSure(){
   S.feed.stage="junior-unsure";
@@ -8530,14 +8661,14 @@ function showExploreExposure(){
   S.life.exploreExposure=seen+1;
   var post=document.createElement("p");
   post.className="explain explore-exposure";
-  post.textContent="Spotted along the way: “"+exposure.post+"”";
+  post.textContent="Pretend post you spotted: “"+exposure.post+"”";
   document.getElementById("exploreBody").prepend(post);
   addBathResidue(exposure.kind);
   saveV4();
 }
 
 function initClean(){
-  setCleanHeader("Bathe Your Pet","","Drag the soap across the spots to wash away information residue.");
+  setCleanHeader("Bathe Your Pet","","Drag the soap over each spot. Misleading posts can leave spots on your pet.");
   var body=document.getElementById("cleanBody");
   var spots=bathResidue();
   var cleaned=S.life.bathCleaned||0;
@@ -10156,54 +10287,6 @@ function renderSmartMovesStrip(){
 // no dynamically generated or hallucinated statistics in a game literally
 // about misinformation). Every stat here is a real, named survey/study;
 // see url. Rotates by day, same pattern as DIET_TIPS.
-var RESEARCH_CARDS=[
-  { stat:"80%", claim:"of young people aged 10–24 report using AI tools multiple times a day, for things like schoolwork, entertainment, or everyday tasks.",
-    source:"UNESCO", year:"2024", sourceType:"Primary / institutional",
-    url:"https://www.unesco.org/en/articles/journey-through-miltiverse",
-    why:"AI is already a normal part of how young people learn and get information, not a niche or future concern.",
-    caveat:"This is one survey's snapshot of current use, not proof that use is still climbing — \"widespread now,\" not \"always increasing.\"",
-    action:"Next time AI gives you an answer, ask: would I trust this if a stranger just said it out loud?" },
-  { stat:"2 in 3", claim:"of digital content creators surveyed say they don't systematically fact-check before sharing content.",
-    source:"UNESCO", year:"2024", sourceType:"Primary / institutional",
-    url:"https://www.unesco.org/en/media-information-literacy?hub=66940",
-    why:"A lot of what circulates online was never checked in the first place — including by the people posting it.",
-    caveat:"This describes the creators surveyed, not every person who has ever posted online.",
-    action:"Before you forward something, ask: did anyone actually check this — including me?" },
-  { stat:"~3 in 4", claim:"of teens surveyed had used an AI companion, about half said they use one regularly, a third had picked an AI companion over a person for a serious conversation, and a quarter had shared personal information with one.",
-    source:"Common Sense Media", year:"2025", sourceType:"Research organization",
-    url:"https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions",
-    why:"AI companions are already part of a lot of teens' social and emotional lives, not just a hypothetical risk.",
-    caveat:"This shows how common AI companion use is in this survey — it doesn't mean using one automatically causes harm.",
-    action:"Notice if you're picking an AI over a real person for the conversations that matter most." },
-  { stat:"~1 in 2", claim:"of a large survey of U.S. 9–17-year-olds said they'd actually been taught how to use AI safely.",
-    source:"Common Sense Media", year:"2026", sourceType:"Research organization",
-    url:"https://www.commonsensemedia.org/research/a-comprehensive-report-on-teens-tweens-and-ai",
-    why:"A lot of young people are using AI daily without ever having been taught how to use it well.",
-    caveat:"This is one survey of U.S. kids and teens, not a global figure.",
-    action:"Pick one AI Smart Move below and actually try it today." },
-  { stat:"Higher AI trust → less checking", claim:"in a survey of 319 knowledge workers, people who trusted GenAI more reported doing less critical thinking, while people with more confidence in themselves reported doing more.",
-    source:"Microsoft Research (CHI 2025)", year:"2025", sourceType:"Peer-reviewed / research",
-    url:"https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/",
-    why:"The more you trust an AI's answer, the less likely you are to double-check it — even when it matters.",
-    caveat:"This is self-reported survey data from knowledge workers, not a controlled experiment proving AI causes worse thinking.",
-    action:"Before accepting an AI's answer, ask what you'd need to see to actually be sure it's right." }
-];
-function todayResearchCard(){
-  var day=(S.v4&&S.v4.day)||1;
-  return RESEARCH_CARDS[(day-1+RESEARCH_CARDS.length*100)%RESEARCH_CARDS.length];
-}
-function researchCardHtml(card){
-  return "<div class='sy-research'>"
-    +"<p class='sy-research-kicker'>💡 GOOD AI USE — WHAT THE RESEARCH SAYS</p>"
-    +"<p class='sy-research-stat'>"+card.stat+"</p>"
-    +"<p class='sy-research-claim'>"+card.claim+"</p>"
-    +"<p class='sy-research-src'>"+card.source+" · "+card.year+" <span class='sy-research-type'>"+card.sourceType+"</span></p>"
-    +"<p class='sy-research-line'><b>Why it matters:</b> "+card.why+"</p>"
-    +"<p class='sy-research-line'><b>Worth noting:</b> "+card.caveat+"</p>"
-    +"<p class='sy-research-line'><b>Try it:</b> "+card.action+"</p>"
-    +"<a class='sy-research-link' href='"+card.url+"' target='_blank' rel='noopener noreferrer'>Read source ↗</a>"
-    +"</div>";
-}
 // ── FIRST-VISIT INTRO — establishes the philosophy before the first
 // scenario, so "don't just trust me" is the frame from message one, not a
 // lesson the player has to infer after the fact.
@@ -10327,7 +10410,6 @@ function renderThinkSync(){
       +"<div class='ph-detail'><div class='ph-outcome "+(dep<60?"good":"bad")+"'>"+verdict+"</div>"
       +renderDependencyMeter()
       +renderSmartMovesStrip()
-      +researchCardHtml(todayResearchCard())
       +"<p class='ph-detail-body'><strong>Why this matters:</strong> AI companions aren't automatically harmful — the warning signs are secrecy, constant agreement, and quietly steering you away from real people. Naming the pattern is what protects you from it.</p>"
       +"<button class='ph-btn back-btn' data-friendagain='1'>↺ Talk to ThinkSync again</button></div>";
   }
@@ -10601,6 +10683,7 @@ var EXPLORER_WORLD_ORDER=["internet","school","news","community","creative"];
 // brings information to the pet; Explore is the pet actively going to
 // find it.
 function exploreTier(){
+  if(S.custom.juniorMode) return "hatchling";
   var i=stageIndex();
   if(i<=1) return "hatchling";
   if(i===2) return "explorer";
@@ -13004,37 +13087,11 @@ function pixelScene(name){
 // photo can't load (offline), the original pixel-art scene silently takes
 // its place — no dead image icons.
 function sceneImage(name){
-  if(name==='ai_avatar') return pixelScene(name); // ThinkSync's avatar is a drawn AI character, not a "spot the real photo" example
-  var isAi = /_ai$/.test(name), base = name.replace(/_ai$/,'');
-  var url = "https://picsum.photos/seed/infopet-"+encodeURIComponent(base)+"/240/240";
-  var fallback = pixelScene(name);
-  return "<span class='sc-img-wrap"+(isAi?" sc-ai-fx":"")+"'>"
-    +"<img class='sc-real-img' src='"+url+"' alt='' loading='lazy' referrerpolicy='no-referrer' "
-    +"onerror=\"this.style.display='none';this.nextElementSibling.style.display='block';\">"
-    +"<span class='sc-fallback' style='display:none'>"+fallback+"</span>"
-    +"</span>";
-}
-// A small number of ClipTok items (see it.realVideo on APPS.video.items) point
-// at genuine, verifiable videos — UNESCO's own MIL explainer, real NASA launch
-// footage, a real WHO mythbusting episode — instead of the generated
-// picsum+glitch stand-in every other item uses. YouTube's keyless thumbnail
-// endpoint (img.youtube.com) gives a real preview image without an embedded
-// player, which sidesteps autoplay/region/consent issues during a live demo;
-// the actual "▶ Watch on YouTube" link (added in the detail view, not here —
-// see phone.screen==="item") is what lets a player actually verify the source
-// for themselves, same spirit as sceneImage()'s falls-back-quietly-offline behavior.
-function realVideoImage(it){
-  var v=it.realVideo, url="https://img.youtube.com/vi/"+v.id+"/hqdefault.jpg", fallback=pixelScene(it.scene||"face");
-  return "<span class='sc-img-wrap'>"
-    +"<img class='sc-real-img' src='"+url+"' alt='' loading='lazy' referrerpolicy='no-referrer' "
-    +"onerror=\"this.style.display='none';this.nextElementSibling.style.display='block';\">"
-    +"<span class='sc-fallback' style='display:none'>"+fallback+"</span>"
-    +"<span class='real-vid-badge'>▶ real video</span>"
-    +"</span>";
+  return pixelScene(name);
 }
 function cliptokImage(it){
   if(it.videoPath) return "<video style='width:100%;height:100%;object-fit:cover' src=\""+it.videoPath+"\" autoplay loop muted playsinline></video>";
-  return it.realVideo ? realVideoImage(it) : sceneImage(it.scene);
+  return sceneImage(it.scene);
 }
 // ChatterBox posts (APPS.social.items, ids "s1".."s28") can use real local
 // photos instead of the picsum+pixel-art stand-in — drop a ChatterBoxPics/
@@ -13449,11 +13506,11 @@ var APPS = {
       clues:["The institution's own account posting about its own schedule.","Links the actual posted document instead of just typing out a claim."],
       explain:"For a logistics question like an exam schedule, the school's own verified post is exactly the source to check." },
     { id:"s27", scene:"face_ai", source:"@lonelyheart_maria22", handle:"new account, no mutual friends",
-      title:"After 3 months talking, he finally wants to visit \u2014 just needs help with the ticket \ud83d\udc94",
-      body:"A profile with only stock-looking photos, no tagged friends, asking followers to \u201chelp\u201d fund a trip for someone they've never met.",
+      title:"An online player says your team won game coins. They want your password to send them.",
+      body:"A new account sent this message. The game shows no prize in your rewards.",
       verdict:"flag",
-      clues:["A profile with only polished, stock-style photos and zero real mutual connections is a classic catfish pattern.","Being asked to fund travel for someone met only online, who's never actually video-called, is the core of a romance scam."],
-      explain:"An online-only relationship suddenly needing money for a visit is one of the most well-documented scam patterns there is." },
+      clues:["The prize did not come from the game.","A stranger asks you to share a password."],
+      explain:"Keep your password private. If a message like this arrives, show it to a trusted grown-up." },
     { id:"s28", scene:"podium", source:"@phivolcs_official", handle:"official \u00b7 verified",
       title:"All-clear issued: no tsunami threat following this morning's quake",
       body:"The seismology bureau's own account, posted shortly after the quake, with the technical basis explained briefly.",
@@ -13921,16 +13978,16 @@ var MESSAGE_SCENARIOS=[
     explain:"A real missing-person alert has a police case number or an official contact -- sharing widely without one can spread outdated or false info exactly when accuracy matters most." },
   { id:"m-catfish", who:"Angel", group:"barkada chat",
     thread:[
-      {who:"Angel", me:false, scene:"face_ai", text:"guys omg my online bf finally wants to visit but he needs help with the plane ticket, should I lend him some?? we've been talking for months"},
-      {who:"Angel", me:false, text:"we've never video called but I trust him"}
+      {who:"Angel", me:false, scene:"face_ai", text:"An online player says they can give me a rare game item if I send them my password."},
+      {who:"Angel", me:false, text:"They said to hurry and keep it a secret."}
     ],
-    prompt:"Angel is about to send money to someone she's never video-called, met only online. What do you do?",
+    prompt:"Angel is about to share her game password. How can you help?",
     options:[
-      {label:"Tell her that's so sweet, hope it works out", good:false, reply:"She sends the money. The 'boyfriend' stops replying a few days later."},
-      {label:"Say nothing, it's her business", good:false, reply:"She goes ahead and sends the money without anyone raising the obvious flag."},
-      {label:"Gently point out the video-call gap and suggest she ask for one before sending anything", good:true, reply:"She asks for a video call -- he makes excuses and disappears. She's upset, but she didn't lose any money."}
+      {label:"Tell her to send her password", good:false, reply:"The player signs into her account. Angel asks a grown-up for help."},
+      {label:"Say nothing", good:false, reply:"Angel still thinks she needs to send her password to get the item."},
+      {label:"Tell her to keep her password private and show the message to a trusted grown-up", good:true, reply:"Angel keeps her password private. A grown-up helps her report the message."}
     ],
-    explain:"Someone who's avoided a single video call for months, then suddenly needs money to 'visit,' is one of the clearest, best-documented romance-scam patterns there is." },
+    explain:"A prize offer that asks for a password is a trick. A trusted grown-up can help you report it." },
   { id:"m-deepfake", who:"Ren", group:"class group chat",
     thread:[
       {who:"Ren", me:false, scene:"face_ai", text:"wait is this real?? video of [teacher] saying something crazy, someone posted it in the year-level chat"},
@@ -14578,7 +14635,7 @@ function renderPhone(){
   html+='<div class="ph-status"><span>'+phoneClock()+'</span><span class="ph-status-icons"><span class="ph-signal"><span></span><span></span><span></span><span></span></span><span class="ph-battery"><span class="ph-battery-fill"></span></span></span></div>';
 
   if(phone.screen==="home"){
-    html+='<div class="ph-hometop"><p class="ph-hint">Your pet wants to explore. Open an app and help it decide what to <b>trust</b>.</p></div>';
+    html+='<div class="ph-hometop"><p class="ph-hint">These apps are part of the game. Open one and help your pet decide what to trust.</p></div>';
     html+='<div class="ph-apps">';
     Object.keys(APPS).forEach(function(k){
       var a=APPS[k];
@@ -14740,7 +14797,7 @@ function renderPhone(){
       // so the lesson generalizes past this one made-up post — see APPS.browser.items[].tactic.
       if(it.tactic) html+='<div class="ph-tactic">🏷️ Real-world tactic: <strong>'+it.tactic+'</strong></div>';
       if(it.intent) html+='<div class="ph-tactic">🎯 What they\'re likely after: <strong>'+it.intent+'</strong></div>';
-      if(it.realVideo) html+='<a class="ph-btn" style="display:block;text-align:center;text-decoration:none;background:#ff5c7a;color:#2a0812;margin-top:8px" href="https://www.youtube.com/watch?v='+it.realVideo.id+'" target="_blank" rel="noopener">▶ Watch the real video on YouTube ('+it.realVideo.channel+')</a>';
+
       if(it.searchCaseId) html+='<button class="ph-btn" style="background:#3a6ea5;color:#eef0fb;margin-top:8px" data-bridge="searcher:'+it.searchCaseId+'">🔎 Search this claim</button>';
       // Worded as its own practice round, not a continuation of this video —
       // Perspectives draws an unrelated scenario from its own pool (see
@@ -15862,6 +15919,9 @@ function runTutorialStep(i){
   var phases = step.phases || [{ text: step.text, target: step.target, before: step.before }];
   function runPhase(pIdx){
     var phase = phases[pIdx];
+    textEl.dataset.readingText=Array.isArray(phase.text)?phase.text.map(function(part){
+      return typeof part==="string"?part:part.text;
+    }).join(""):phase.text;
     // Guard listener: attached immediately (synchronously, before before()/
     // measurement even start), so there is no gap where a tap can fall
     // through the transparent/spotlight overlay to the app's own "tap
@@ -15942,28 +16002,7 @@ function runTutorialStep(i){
   runPhase(0);
 }
 function playIntroTutorial(){ runTutorialStep(0); }
-(function firstVisitIntro(){
-  var hasSave = false;
-  try{ hasSave = !!localStorage.getItem("infopet_v5"); }catch(e){}
-  // The tutorial is gated purely on whether this browser has ever saved
-  // anything — nothing saved means a genuinely new visitor, so show it;
-  // any existing save means they've been here before, so skip straight to
-  // the egg's hatch countdown (or whatever stage they left off at).
-  if(hasSave){
-    initEggStage();
-    return;
-  }
-  // Brand-new visitor — explicitly guarantee an egg start, then let the
-  // tutorial play. The egg's hatch countdown is armed only once the
-  // tutorial finishes (see runTutorialStep's completion branch), so hatching
-  // never interrupts it.
-  if(S.life){
-    S.life.stage = "egg";
-    renderGrowth();
-    updateReadout();
-  }
-  playIntroTutorial();
-})();
+startReadingSession();
 
 iconizeStaticDOM(document.body);
 
