@@ -215,54 +215,23 @@ body {
   .face-reaction.show { animation: none; opacity: 0.95; }
 }
 
-/* ── PET DIRT (Clean mode: the actual spot sitting on InfoPet, drawn) ── */
-.pet-dirt {
-  position: absolute; z-index: 4; width: 26px; height: 26px;
-  transform: translate(-50%, -50%); opacity: 0;
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-.pet-dirt.show { opacity: 1; }
-.pet-dirt.wiping { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(20deg); }
-@media (prefers-reduced-motion: reduce) {
-  .pet-dirt { transition: opacity 0.2s linear; }
-}
-
-/* ── SOAP SWEEP (Clean mode: a bar of soap, aimed right at the dirt) ──
-   --dirt-left/--dirt-top are set from JS to the current spot's actual
-   position, so the sweep detours to scrub exactly where the dirt is
-   instead of just crossing the screen on a fixed line. */
-.soap-sweep {
-  position: absolute; z-index: 6;
-  width: 30px; height: 30px; opacity: 0; pointer-events: none;
-  --dirt-left: 50%; --dirt-top: 40%;
-}
-.soap-sweep.show { animation: soapScrub 1s ease-in-out; }
-@keyframes soapScrub {
-  0%   { left: -10%; top: var(--dirt-top); opacity: 0; transform: translate(-50%, -50%) rotate(-18deg); }
-  14%  { opacity: 1; }
-  45%  { left: var(--dirt-left); top: var(--dirt-top); transform: translate(-50%, -50%) rotate(14deg) scale(1.3); }
-  60%  { left: var(--dirt-left); top: var(--dirt-top); transform: translate(-50%, -50%) rotate(-6deg) scale(1.3); }
-  86%  { opacity: 1; }
-  100% { left: 110%; top: var(--dirt-top); opacity: 0; transform: translate(-50%, -50%) rotate(-18deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .soap-sweep.show { animation: none; }
-}
-.soap-scrub-board{position:relative;height:188px;margin:10px 0 8px;overflow:hidden;border:2px solid rgba(6,214,160,.28);border-radius:16px;background:linear-gradient(180deg,rgba(6,214,160,.09),rgba(8,9,15,.22));touch-action:none}
-.soap-scrub-pet{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);font-size:62px;line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.24));pointer-events:none}
-.soap-scrub-spot{position:absolute;z-index:1;display:grid;place-items:center;width:34px;height:34px;padding:0;border:2px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.32);cursor:pointer;transition:opacity .3s,transform .3s}
-.soap-scrub-spot.red{left:18%;top:18%;background:#ff4d6d}
-.soap-scrub-spot.gray{left:67%;top:25%;background:#687080}
-.soap-scrub-spot.purple{left:43%;top:58%;background:#a78bfa}
-.soap-scrub-spot.cleaned{opacity:0;transform:scale(.3) rotate(25deg);pointer-events:none}
-.soap-scrub-trail{position:absolute;left:49%;top:72%;width:35%;border-top:3px dotted rgba(255,255,255,.48);transform:rotate(-28deg);transform-origin:left center;pointer-events:none}
-.soap-scrub-handle{position:absolute;z-index:2;left:50%;top:82%;display:flex;align-items:center;gap:4px;padding:5px 9px;border:2px solid #7dd3fc;border-radius:12px;background:#dff4ff;color:#18324a;font-size:24px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.2);transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none}
-.soap-scrub-handle small{font:700 9px var(--font-mono);white-space:nowrap}
-.soap-scrub-handle.dragging{cursor:grabbing;box-shadow:0 7px 12px rgba(0,0,0,.32)}
+.soap-scrub-board{position:relative;height:236px;margin:10px 0;overflow:hidden;border:2px solid rgba(6,214,160,.28);border-radius:16px;background:radial-gradient(ellipse at center,rgba(6,214,160,.14),rgba(8,9,15,.22))}
+.soap-scrub-stage{position:absolute;width:min(100%,280px);aspect-ratio:28/18;left:50%;top:0;transform:translateX(-50%);pointer-events:none}
+.soap-scrub-pet{display:block;width:100%;height:100%;image-rendering:pixelated;transition:filter .35s}
+.bath-complete .soap-scrub-pet{filter:drop-shadow(0 0 12px #b6ffe3) drop-shadow(0 0 6px #fff)}
+.soap-scrub-spot{position:absolute;display:grid;place-items:center;width:17px;height:17px;border:1px solid rgba(255,255,255,.65);border-radius:41% 56% 39% 52%;color:#fff;font:700 10px/1 var(--font-body);box-shadow:2px 2px 0 rgba(0,0,0,.24);transform:translate(-50%,-50%) rotate(-12deg);transition:opacity .3s,transform .3s}
+.soap-scrub-spot.red{background:#9e3552}
+.soap-scrub-spot.gray{background:#505563}
+.soap-scrub-spot.purple{background:#6f4999}
+.soap-scrub-spot.cleaned{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(25deg)}
+.soap-scrub-handle{position:absolute;z-index:2;left:50%;top:88%;display:flex;align-items:center;gap:4px;width:44px;min-height:44px;justify-content:center;padding:0;border:2px solid #7dd3fc;border-radius:12px;background:#dff4ff;color:#18324a;font-size:24px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.2);transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none}
+.soap-scrub-handle small{font:700 11px var(--font-body);white-space:nowrap}
+.soap-scrub-handle.dragging{cursor:grabbing}
 .soap-scrub-handle:disabled{opacity:.55;cursor:default}
-.soap-scrub-status{min-height:1.4em;margin:4px 0;text-align:center;color:var(--text-soft);font:600 11px/1.45 var(--font-body)}
-@media (prefers-reduced-motion:reduce){.soap-scrub-spot{transition:none}}
+.soap-scrub-status,.soap-scrub-result{margin:4px 0;text-align:center;color:var(--text-soft);font:600 13px/1.45 var(--font-body)}
+.soap-scrub-result{color:var(--clean-col)}
+.explore-exposure{padding:8px 10px;border-left:3px solid var(--tint-2);margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.soap-scrub-spot,.soap-scrub-pet{transition:none}}
 .page { width: 100%; max-width: 480px; }
 
 /* HEADER */
@@ -2686,8 +2655,6 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
         <div class="scanlines" aria-hidden="true"></div>
         <div class="screen-glow-overlay" aria-hidden="true"></div>
         <div class="face-reaction" id="faceReaction" aria-hidden="true"></div>
-        <div class="pet-dirt" id="petDirt" aria-hidden="true"></div>
-        <div class="soap-sweep" id="soapSweep" aria-hidden="true"><svg viewBox="0 0 28 28" width="100%" height="100%"><rect x="3" y="9" width="22" height="12" rx="6" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/><line x1="8" y1="12" x2="11" y2="18" stroke="#7dd3fc" stroke-width="1.5"/><line x1="14" y1="11" x2="17" y2="19" stroke="#7dd3fc" stroke-width="1.5"/><circle cx="22" cy="7" r="2" fill="#ffffff" opacity="0.85"/><circle cx="25" cy="12" r="1.3" fill="#ffffff" opacity="0.85"/></svg></div>
         <div class="device-menu" id="deviceMenu" aria-hidden="true">
           <button class="sheet-close" id="deviceMenuClose" aria-label="Close menu">✕</button>
           <p class="device-menu-title" id="deviceMenuTitle"></p>
@@ -2788,7 +2755,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
       <button id="btn-feed" title="Feed Your Mind">🍽️</button>
       <button id="btn-phone" title="Phone">📱</button>
       <button id="journalBtn" title="Reflection Journal">📔</button>
-      <button id="btn-clean" title="Clean Your Feed">🧼</button>
+      <button id="btn-clean" title="Bathe Your Pet">🧼</button>
       <button id="btn-heal" title="Rethink">💊</button>
       <button id="btn-train" title="Learn & Discover">📚</button>
       <button id="btn-explore" title="Explore">🚶</button>
@@ -2829,8 +2796,8 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
       <div class="activity-header">
         <span class="activity-icon">🧼</span>
         <div class="activity-titles">
-          <p class="activity-name"><span id="cleanTitleText">Clean Your Feed</span> <span class="villain-tag" id="cleanVillainTag">⚔️ vs Ragebait Parasite</span></p>
-          <p class="activity-concept" id="cleanConcept"><strong style="color:var(--clean-col)">Clear out the junk.</strong> Clickbait, ragebait, scams, AI spam and manipulated images — the stuff that clutters your day.</p>
+          <p class="activity-name"><span id="cleanTitleText">Bathe Your Pet</span> <span class="villain-tag" id="cleanVillainTag"></span></p>
+          <p class="activity-concept" id="cleanConcept">Drag the soap across the spots to wash away information residue.</p>
         </div>
       </div>
       <div class="activity-body" id="cleanBody"></div>
@@ -2931,7 +2898,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
             <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">⏸️</span><div><strong style="color:var(--text)">Pause</strong><span style="color:var(--text-muted)"> — don't react to urgency on reflex. </span><span style="color:var(--text-soft)">Feed's "pause &amp; check first" choice, Explore's Pause challenges.</span></div></div>
             <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🔍</span><div><strong style="color:var(--text)">Verify</strong><span style="color:var(--text-muted)"> — check before believing. </span><span style="color:var(--text-soft)">Detective, Searcher, Trace, Perspectives.</span></div></div>
             <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🧵</span><div><strong style="color:var(--text)">Trace</strong><span style="color:var(--text-muted)"> — follow it back to where it came from. </span><span style="color:var(--text-soft)">Explore's Investigate &amp; Source Trail, Rethink's Socratic questions.</span></div></div>
-            <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🛡️</span><div><strong style="color:var(--text)">Act</strong><span style="color:var(--text-muted)"> — decide what to actually do about it. </span><span style="color:var(--text-soft)">Clean's mute/block/report, Guardian's help-someone moments, ThinkSync's boundaries.</span></div></div>
+            <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🛡️</span><div><strong style="color:var(--text)">Act</strong><span style="color:var(--text-muted)"> — decide what to actually do about it. </span><span style="color:var(--text-soft)">Clean's information hygiene, Guardian's help-someone moments, ThinkSync's boundaries.</span></div></div>
           </div>
         </div>
 
@@ -2985,7 +2952,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
           <div style="font-size:24px">🧼</div>
           <div>
             <div style="font-family:var(--font-mono);font-size:10px;color:var(--clean-col);margin-bottom:4px">CLEAN · information hygiene</div>
-            <div style="font-size:12px;color:var(--text-soft)">Clear the clutter your pet's picked up. What counts as clutter grows up with it too — a messy nest at first, notifications and attention-traps as an Explorer, misleading residue as a Thinker, real misinformation and harassment by Guardian. By Guardian there's also a real option to just rest instead of sweeping everything — not everything needs your attention, and knowing that is its own media-literacy skill.</div>
+            <div style="font-size:12px;color:var(--text-soft)">Bathe your pet to wash away information residue from clickbait, unverified claims, and sensational posts. Drag the soap over each spot to see what caused it.</div>
           </div>
         </div>
 
@@ -3062,7 +3029,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
           </div>
           <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
             <span style="font-size:16px">🧠</span>
-            <div><strong style="font-size:12px;color:var(--text)">Critical Thinking</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Built by correct calls in Detective, Clean, Learn, Trace, and Explore's School &amp; News Stand — and by comparing sources instead of accepting the first answer in Investigate.</div></div>
+            <div><strong style="font-size:12px;color:var(--text)">Critical Thinking</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Built by correct calls in Detective, Learn, Trace, and Explore's School &amp; News Stand — and by comparing sources instead of accepting the first answer in Investigate.</div></div>
           </div>
           <div style="background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
             <span style="font-size:16px">🛡️</span>
@@ -3070,7 +3037,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
           </div>
           <div style="background:rgba(255,159,67,0.06);border:1px solid rgba(255,159,67,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
             <span style="font-size:16px">🤝</span>
-            <div><strong style="font-size:12px;color:var(--text)">Empathy</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Built by clearing a false belief in Rethink, Perspectives, meeting friends as a Hatchling, keeping a healthy ThinkSync boundary, replying kindly in Messages, and reporting real harm while cleaning your feed as a Guardian.</div></div>
+            <div><strong style="font-size:12px;color:var(--text)">Empathy</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Built by clearing a false belief in Rethink, Perspectives, meeting friends as a Hatchling, keeping a healthy ThinkSync boundary, and replying kindly in Messages.</div></div>
           </div>
           <div style="background:rgba(77,216,240,0.06);border:1px solid rgba(77,216,240,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
             <span style="font-size:16px">🤖</span>
@@ -3301,7 +3268,6 @@ var S = {
   journalNotes: {},
   journalDates: {},
   feed: { doneIds: [], active: null, checks: 0, tray: null, stage: null, domain: null },
-  clean: { cleaned: 0, total: 0, done: false, nestDone: false, stickersDone: false, residueDone: false },
   play: { q: 0, score: 0, timer: null, timerLeft: 0, done: false },
   heal: { i:0, score:0, done:false },
   train: { learned: [], open: null, cat: "ai", _prac: false },
@@ -3310,7 +3276,7 @@ var S = {
   // Cross-session "no repeat until you've seen them all" shuffle bags —
   // one array of leftover-pool-indices per feature key. See drawFromBag().
   bags: {},
-  explore: { loc:null, i:0, score:0, visited:[], hatchDay:null, hatchLocs:[], investigate:null, trail:null, scene:null, session:null, bag:{}, dirtLog:[] },
+  explore: { loc:null, i:0, score:0, visited:[], hatchDay:null, hatchLocs:[], investigate:null, trail:null, scene:null, session:null, bag:{} },
   custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", juniorMode:false, language:"en", adminStageOverride:null },
   v4: { day: 1, lastPlayed: null, asleep: false, pendingMorningReport: null, wakeMem: null },
   life: { stage: "egg", cp: 0, scale: 1, badges: [], correct: 0, stats: {curiosity:0, empathy:0}, diet:{reliable:0,learning:0,creative:0,community:0,fun:0,junk:0},
@@ -3338,7 +3304,7 @@ var S = {
     // real judgment calls, used only to gate the top tier label — see
     // JUDGMENT_SAMPLE_FLOOR in recordJudgment()/calibrationPct().
     calibHits: 0, calibTotal: 0, calibCount: 0,
-    feedBias: 0, // Clean's algorithmic feedback loop — see initClean()/resolveCleanCard()
+    feedBias: 0, // junk engagement makes sensational posts more likely to leave residue
     triedModes: [], curiosityToday: 0, curiosityDay: null, nestDirty: false,
     streakDays: 1, // total distinct real calendar days played, never resets — see loadV4()
     // CARE METERS — hunger/cleanliness/energy, restored by Feed/Clean/Sleep,
@@ -3720,218 +3686,6 @@ var COMMUNITY_JUNK_SNACKS=[
   { id:"cmj3", icon:"🗯️", label:"Unproven Rumor About a Local Business", tag:"junk",
     reaction:{emoji:"😕", line:"That's a serious claim to make with no evidence attached..."},
     tip:"Rumors about real people and real businesses cause real harm — they deserve more scrutiny, not less, before spreading." }
-];
-
-// By Guardian, these aren't just unwanted posts — they're stains actually
-// stuck to InfoPet, and (per the design brief) certain stains require
-// different responses. `kind` labels the four named stain types
-// (misinformation / disinformation / cyber-harassment / deepfake) where a
-// clear example applies; items without a `kind` are ordinary moderation
-// calls (spam, undisclosed ads, or — several on purpose — perfectly fine
-// content that doesn't need touching at all).
-// `diag` is the correct answer to the FIRST question Guardian Clean now asks
-// ("what's actually happening here?"), separate from `ok` (the correct
-// answer to the SECOND question, "what's the proportional response?"). Two
-// questions instead of one because "villain type -> predefined button" taught
-// diagnosis and response as the same skill; they aren't — the same
-// diagnosis (misinformation) can call for a mute, a block, or a report
-// depending on context (a one-off ragebait post vs. a repeat-offender
-// account vs. a recontextualized photo), and getting the diagnosis right is
-// itself a real, separate MIL skill worth practicing on its own.
-var GUARDIAN_CLEAN_ITEMS = [
-  { text:"CLICK HERE: SHOCKING!! You won't believe what happened next!!!", ok:["report"], diag:"manipulation", why:"Pure clickbait with no real content — reporting tells the algorithm this format shouldn't exist, not just that you personally don't want it." },
-  { text:"Scientists HATE this one trick — doctors are FURIOUS", kind:"misinformation", ok:["mute","report"], diag:"misinformation", why:"Classic ragebait phrasing designed to provoke outrage before you've even read a claim. Muting or reporting both quietly starve it of engagement." },
-  { text:"Share before they DELETE this!! 🙏🙏🙏", kind:"disinformation", ok:["mute","report"], diag:"disinformation", why:"Manufactured urgency + secrecy is a manipulation pattern, not a real deadline. Nothing legitimate needs to be forwarded before it 'disappears.'" },
-  { text:"100% PROVEN — no study needed, just trust me bro", kind:"misinformation", ok:["mute","report"], diag:"misinformation", why:"Certainty with zero evidence is a red flag by itself. A real finding cites a source; this only cites confidence." },
-  { text:"Anonymous account, posted 3 days ago, 40k shares already", kind:"disinformation", ok:["block"], diag:"disinformation", why:"Brand-new anonymous accounts that go viral instantly are often bot-boosted or coordinated spam — blocking is more appropriate than a one-off mute." },
-  { text:"URGENT: forward to 10 people or you'll miss out!!", kind:"disinformation", ok:["report"], diag:"disinformation", why:"Chain-message pressure tactics exist purely to spread, not to inform. Reporting is the right call — this format itself is the problem." },
-  { text:"AI-generated 'leaked photo' with warped hands and eyes", kind:"deepfake", ok:["report"], diag:"deepfake", why:"Manipulated or AI-generated imagery presented as real is exactly what reporting exists for — it's not just unwanted, it's misleading by design." },
-  { text:"A deepfake video of a public figure 'announcing' something they never said — the voice is just slightly off", kind:"deepfake", ok:["report"], diag:"deepfake", why:"A synthetic video putting words in a real person's mouth isn't just misleading — it's fabricating something that never happened. Report it, don't just scroll past." },
-  { text:"A coordinated pile-on of comments telling one classmate to 'just disappear'", kind:"cyberharassment", ok:["report"], diag:"harassment", why:"This is targeted abuse at a real person, not a difference of opinion — reporting protects them, and staying quiet lets it keep going." },
-  { text:"Sponsored post disguised as a 'genuine review', no #ad label", ok:["report"], diag:"manipulation", why:"Undisclosed advertising is against most platforms' rules — this is a reportable violation, not just personal taste." },
-  { text:"An account that only ever reposts outrage clips with no sources", kind:"misinformation", ok:["block"], diag:"misinformation", why:"A repeat pattern (not a one-off post) is what blocking is for — it stops the whole account, not just this one piece of content." },
-  { text:"'Guess who's REALLY behind this' — vague conspiracy bait, no names", kind:"disinformation", ok:["mute","report"], diag:"disinformation", why:"Deliberately vague insinuation is designed to make you fill in the blank with whatever you already fear. Nothing here can even be checked." },
-  { text:"A calm, sourced explainer post you don't personally care about today", ok:["mute","ignore","save"], diag:"fine", why:"Not everything unwanted is malicious — muting a topic that's just not for you, scrolling past, or saving it in case you're curious later are all proportionate, non-punitive choices." },
-  { text:"An account you disagree with, but which posts real, sourced info", ok:["mute","ignore"], diag:"legitimate", why:"Disagreeing with someone isn't the same as them being harmful. Muting or just scrolling on respects your feed without falsely reporting honest content." },
-  { text:"A relative's cousin's post ranting about a minor inconvenience, tagging 50 people for no reason", ok:["ignore"], diag:"fine", why:"Not everything annoying deserves an account-level action. Some posts are just worth scrolling past — that's a real skill, not laziness." },
-  { text:"'10 THINGS you didn't know about pigeons!!' — over-punctuated but genuinely harmless", ok:["ignore","save"], diag:"fine", why:"Exaggerated formatting isn't automatically dangerous. Low-stakes fluff like this doesn't need muting or reporting — keep scrolling, or save it if you're actually curious." },
-  { text:"'They don't want you to know THIS' — no 'they', no 'this', just vibes", kind:"disinformation", ok:["mute","report"], diag:"disinformation", why:"Vague pronouns standing in for evidence is a manipulation shortcut. There's nothing here to verify because nothing concrete was actually claimed." },
-  { text:"A phishing link disguised as a prize notification", ok:["report","block"], diag:"manipulation", why:"This isn't just annoying — it's actively trying to steal information. Reporting protects other people who might see it too." },
-  { text:"Old photo reposted with a new, unrelated scary caption", kind:"misinformation", ok:["report"], diag:"misinformation", why:"Recycling real images with false context is a specific, nameable manipulation tactic — worth reporting so the platform can flag the mismatch." },
-  { text:"A cute video of a cat knocking things off a table", ok:["interested"], diag:"fine", why:"Not everything needs scrutiny — wholesome, low-stakes content is fine to just enjoy. A healthy feed isn't an empty one." },
-  { text:"A local news post about a new park opening, with photos and a named reporter", ok:["interested"], diag:"fine", why:"A named source, verifiable details, low stakes — exactly the kind of everyday info worth keeping in your feed." },
-  { text:"A gameplay clip from a game you actually enjoy, with no exaggerated claims", ok:["interested"], diag:"fine", why:"Fun content is part of a balanced feed too. Curating isn't the same as removing everything — that just leaves your pet uninformed." },
-  { text:"An artist sharing their new painting and a bit about how they made it", ok:["interested"], diag:"fine", why:"Creative work with no hidden agenda doesn't need to be muted or reported — engaging with it is the right call." },
-  { text:"A dramatic headline — but it links straight to a real, named research institution", ok:["interested","save"], diag:"fine", why:"It's tempting to report anything that sounds dramatic. But check the source first, not just the tone — this one's legitimate. Engaging now or saving it to actually read the linked study later both respect that; reporting it would be the actual mistake." },
-  // The next 6 are about protecting someone else, not just your own feed —
-  // the "help a friend or family member" lesson an old standalone Community
-  // Hero mode used to teach separately, folded in here since it's the same
-  // report/mute/block skill applied to content that's about to reach
-  // somebody specific, not a stranger's random post.
-  { text:"A miracle-cure health post lands in the family group chat, already forwarded once by your grandmother, asking if it's true.", kind:"misinformation", ok:["report"], diag:"misinformation", why:"Reporting it — not just replying to her — stops it from reaching the next relative who assumes it's true because she shared it." },
-  { text:"Your younger cousin's account reposts an AI-generated 'photo' with warped hands and details, captioned like real news.", kind:"deepfake", ok:["report"], diag:"deepfake", why:"Reporting flags it for what it actually is instead of letting it keep circulating under a family member's name." },
-  { text:"A neighbor in the community group keeps reposting a 'you won a free prize' link, not realizing it's a scam.", kind:"disinformation", ok:["report","block"], diag:"disinformation", why:"This one's actively trying to steal information, not just annoying — reporting protects everyone else in the group who trusts your neighbor's posts." },
-  { text:"A rumor about a classmate is spreading through a group chat, and you know it isn't true.", kind:"cyberharassment", ok:["report"], diag:"harassment", why:"This is targeted at a real person, not a harmless rumor — reporting protects them, and staying quiet just lets it keep spreading." },
-  { text:"A years-old post keeps getting recirculated in the community group as if it just happened, no date attached.", kind:"misinformation", ok:["report","mute"], diag:"misinformation", why:"Recycling old content with no date is a specific, nameable manipulation tactic — worth flagging so the group stops treating it as current." },
-  { text:"A message claiming a friend of yours won a prize they never entered for is circulating, asking for a 'processing fee' to claim it.", kind:"disinformation", ok:["report","block"], diag:"disinformation", why:"This one has real stakes — reporting and blocking it protects whoever's about to fall for it next, not just you." }
-];
-var GUARDIAN_STAIN_KIND={
-  misinformation:{icon:"👹", label:"Misinformation"},
-  disinformation:{icon:"👹", label:"Disinformation"},
-  cyberharassment:{icon:"👹", label:"Cyber-harassment"},
-  deepfake:{icon:"👹", label:"Deepfake fragment"}
-};
-// Question 1's answer set. "malinformation" is included as a real option a
-// player can pick even though no current item's correct diag is it — it's
-// still worth being able to name and rule out, since it's easy to confuse
-// with disinformation (the difference is whether the underlying info is
-// genuine, not whether it's shared to cause harm — see the Messages
-// "m-harmshare" scenario and the malinformation glossary entry for the one
-// place that distinction is actually tested).
-var DIAG_TYPES=[
-  {key:"misinformation", icon:"👹", label:"Misinformation"},
-  {key:"disinformation", icon:"👹", label:"Disinformation"},
-  {key:"malinformation", icon:"🧩", label:"Malinformation"},
-  {key:"deepfake",       icon:"👹", label:"Deepfake"},
-  {key:"harassment",     icon:"🎯", label:"Harassment"},
-  {key:"manipulation",   icon:"🪤", label:"Manipulation tactic"},
-  {key:"legitimate",     icon:"🗣️", label:"Legitimate disagreement"},
-  {key:"fine",           icon:"✅", label:"Nothing wrong here"}
-];
-
-// A hatchling isn't ready for misinformation moderation — it's just a messy
-// little baby. "Clean" at this stage means literal dirt on the pet itself
-// (crumbs, mud, little messes), the classic Tamagotchi loop — not digital
-// clutter, and definitely not a judgment call. No MIL forced into this one.
-// Each item is tagged with the Hatchling-world place it actually comes
-// from (loc) — initNest() uses that tag to put dirt on the pet that
-// matches wherever it *actually* wandered that day (see
-// S.explore.dirtLog / finishHatchlingVisit), falling back to this whole
-// pool at random only when there's nothing logged yet to draw from.
-var NEST_ITEMS = [
-  { icon:"🍞", label:"A few crumbs stuck to its cheek", tidyLine:"Wiped the crumbs away — all clean!", loc:"home" },
-  { icon:"🍯", label:"A sticky honey handprint", tidyLine:"Wiped off the sticky handprint.", loc:"home" },
-  { icon:"💧", label:"A drippy little spill", tidyLine:"Dabbed up the spill.", loc:"home" },
-  { icon:"🟤", label:"A little smudge of mud on its foot", tidyLine:"Wiped off the muddy footprint.", loc:"park" },
-  { icon:"🌿", label:"A leaf caught in its fuzz", tidyLine:"Plucked out the little leaf.", loc:"park" },
-  { icon:"💨", label:"A dusty smudge from old books", tidyLine:"Wiped away the dusty smudge.", loc:"library" },
-  { icon:"🖋️", label:"A little ink smudge", tidyLine:"Wiped off the ink smudge.", loc:"library" }
-];
-
-// An Explorer is out and about online now, so the mess evolves from literal
-// mud to actual information clutter — notifications, ads, arguments piling
-// up. Still no right/wrong judgment call here (that starts at Thinker), but
-// it's no longer one generic "clear" tap either: three real, differently-
-// flavored responses (mute the source, discard this one, save it for later)
-// so the habit of asking "what do I actually do with this?" starts building
-// here, even before there's a correct answer to grade. See EXPLORER_STICKER_ITEMS.
-var EXPLORER_STICKER_ITEMS = [
-  { icon:"🔔", label:"A pile of notifications you haven't opened",
-    reactions:{ mute:"Muted that app's notifications — no more pile-ups from it.", discard:"Cleared the pile. It'll build back up, but it's gone for now.", save:"Left a couple starred to actually check later, instead of just burying them." } },
-  { icon:"📢", label:"A sponsored ad: \"You won't believe this ONE trick!\"",
-    warnOnSave:"Headlines that promise a big reveal but give zero real details (\"ONE trick\") are written to get the click, not to inform you. Saving it doesn't change that — you'll most likely just find another ad when you open it later.",
-    reactions:{ mute:"Muted ads like this one going forward.", discard:"Dismissed it.", save:"Saved it anyway. Worth remembering the tip next time you actually open it." } },
-  { icon:"💬", label:"An argument spiraling in the comments",
-    reactions:{ mute:"Muted the thread — it's still going, just not in your face anymore.", discard:"Cleared the comment pile-up.", save:"Bookmarked it — sometimes it's worth seeing how these actually resolve." } },
-  { icon:"😡", label:"A toxic reply calling someone names",
-    reactions:{ mute:"Muted that account's replies.", discard:"Cleared the comment.", save:"Saved a screenshot, in case it's worth reporting properly once that's an option." } },
-  { icon:"📢", label:"Another flashy \"BUY NOW!\" ad in the feed",
-    warnOnSave:"\"BUY NOW\" urgency is a pressure tactic, not a real deadline — it's built to get you to decide before you've actually thought it over. Worth remembering if you do come back to it.",
-    reactions:{ mute:"Muted this kind of ad.", discard:"Dismissed it.", save:"Saved it anyway. Worth remembering the tip next time you actually open it." } },
-  { icon:"🔔", label:"A notification badge that won't stop climbing",
-    reactions:{ mute:"Turned off the badge for that app entirely.", discard:"Cleared it out.", save:"Left a few starred to look at once there's actual time for it." } },
-  { icon:"🔔", label:"A reminder notification for an app you forgot you installed",
-    reactions:{ mute:"Muted notifications from that app.", discard:"Cleared it.", save:"Left it starred, in case you actually open the app again someday." } },
-  { icon:"📢", label:"\"LIMITED TIME: 90% OFF — ends in 4 minutes!!\"",
-    warnOnSave:"A countdown that keeps resetting itself is designed to rush you into deciding before you've thought about whether you actually need the thing. Saving it doesn't slow that pressure down — it just delays it.",
-    reactions:{ mute:"Muted ads with countdown timers like this.", discard:"Dismissed it.", save:"Saved it anyway — the countdown will probably have quietly reset by the time you look again." } },
-  { icon:"💬", label:"A reply thread where five strangers are piling onto one comment",
-    reactions:{ mute:"Muted the thread.", discard:"Cleared it.", save:"Bookmarked it — sometimes worth seeing how a pile-on actually plays out." } },
-  { icon:"😤", label:"A long, angry rant thread about a genuinely minor inconvenience",
-    reactions:{ mute:"Muted that account's rant threads.", discard:"Cleared it.", save:"Saved it — maybe worth a read later when you're in the mood for drama." } },
-  { icon:"🎁", label:"\"Congrats! You've been RANDOMLY SELECTED for a free gift 🎉\"",
-    warnOnSave:"Nobody gets \"randomly selected\" for anything just by opening an app — this is bait phrasing designed to make you feel lucky enough to click without thinking. Saving it just means you'll fall for the same trick again later.",
-    reactions:{ mute:"Muted this kind of promo notification.", discard:"Dismissed it.", save:"Saved it anyway, on the off chance it's somehow real (it isn't)." } },
-  { icon:"📈", label:"\"I made $4,000 last week doing THIS ONE THING 💸\"",
-    warnOnSave:"Vague income claims with no actual explanation of \"this one thing\" are a classic setup for a paid course or a scam — the vagueness is the point, not an accident.",
-    reactions:{ mute:"Muted get-rich-quick content like this.", discard:"Dismissed it.", save:"Saved it anyway — worth remembering how vague it actually was, if you ever look again." } },
-  { icon:"🎬", label:"An autoplaying video that started blasting sound out of nowhere",
-    reactions:{ mute:"Muted autoplay from that source.", discard:"Closed it.", save:"Saved it to watch properly later, with the sound under your control this time." } },
-  { icon:"🔁", label:"The same post, reposted six times today by six different accounts",
-    reactions:{ mute:"Muted the accounts reposting it.", discard:"Cleared the repeats.", save:"Saved the original one to actually read, instead of scrolling past all six copies." } },
-  { icon:"🧵", label:"A 40-reply thread you never asked to follow, still sitting unread",
-    reactions:{ mute:"Muted the thread.", discard:"Cleared it.", save:"Saved it — some threads are genuinely worth catching up on later." } },
-  { icon:"📸", label:"A blurry, fifth-generation repost of a meme you've already seen four cleaner versions of",
-    reactions:{ mute:"Muted whoever keeps reposting the low-quality copies.", discard:"Cleared it.", save:"Saved it out of loyalty to a classic, blurry as it is." } },
-  { icon:"🎯", label:"An oddly specific ad for the exact thing you searched five minutes ago",
-    reactions:{ mute:"Muted ads based on your recent activity.", discard:"Dismissed it.", save:"Saved it — might actually be useful, just this once." } },
-  { icon:"🗳️", label:"A \"which one are you\" poll from an account that posts nothing but polls",
-    reactions:{ mute:"Muted the poll spam.", discard:"Cleared it.", save:"Saved it — you'll probably vote later, out of morbid curiosity." } },
-  { icon:"🕹️", label:"A game invite from someone you haven't actually spoken to in three years",
-    reactions:{ mute:"Muted invites from that app.", discard:"Dismissed it.", save:"Saved it — maybe worth replying, just to say hi." } },
-  { icon:"📅", label:"A pile of calendar reminders for an event you already decided to skip",
-    reactions:{ mute:"Muted reminders for that event.", discard:"Cleared them out.", save:"Left one, in case you change your mind." } },
-  { icon:"💌", label:"A cold message from a stranger opening with \"Hey beautiful 😍\"",
-    reactions:{ mute:"Muted messages from accounts you don't follow.", discard:"Deleted it.", save:"Saved it, in case it's worth reporting later." } },
-  { icon:"🧟", label:"An account that hasn't posted anything original in years, only reposts",
-    reactions:{ mute:"Muted the account.", discard:"Cleared its latest repost.", save:"Saved this one repost — it was actually decent, credit where it's due." } },
-  { icon:"🚨", label:"An \"URGENT SECURITY ALERT\" push notification you didn't actually trigger",
-    warnOnSave:"A real security alert names the exact device, location, or action involved — a vague \"urgent alert\" with none of that reads closer to a scare tactic than an actual warning. Saving it doesn't make it more real.",
-    reactions:{ mute:"Muted push alerts from that app.", discard:"Dismissed it.", save:"Saved it anyway, just in case it somehow turns out to be real." } },
-  { icon:"🛒", label:"The fourth \"you left something in your cart!\" reminder this week",
-    reactions:{ mute:"Muted cart reminders from that store.", discard:"Dismissed it.", save:"Left it — you might actually want that thing eventually." } },
-  { icon:"🏷️", label:"A \"FLASH SALE — today only!!\" banner that's been up for the last three days",
-    warnOnSave:"A \"today only\" sale that's still running three days later isn't actually urgent — the countdown language is doing the selling, not the deal itself.",
-    reactions:{ mute:"Muted flash-sale banners from that store.", discard:"Dismissed it.", save:"Saved it anyway — the deal might genuinely still be decent, urgency aside." } },
-  { icon:"🤳", label:"Twelve selfies in a row from an account you barely remember following",
-    reactions:{ mute:"Muted that account's posts.", discard:"Cleared them.", save:"Saved one — the lighting was actually good in that shot." } },
-  { icon:"🐦", label:"A pile of quote-posts all dunking on the same person's typo",
-    reactions:{ mute:"Muted the pile-on thread.", discard:"Cleared it.", save:"Saved it — not proud of it, but you're curious how it ends." } },
-  { icon:"🎰", label:"A \"spin the wheel\" popup promising a mystery prize",
-    warnOnSave:"Spin-to-win popups are built to feel like a game so a straightforward ad doesn't feel like one — the \"prize\" is designed to keep you engaged, not to actually reward you.",
-    reactions:{ mute:"Muted popups like this.", discard:"Closed it.", save:"Saved it anyway, just to see what it \"wins\" you (probably nothing)." } },
-  { icon:"📉", label:"\"This stock is about to EXPLODE — buy before Monday!!\"",
-    warnOnSave:"Real financial advice doesn't come with an artificial deadline and three exclamation points — pressure to act \"before Monday\" is the tell, not the tip itself.",
-    reactions:{ mute:"Muted stock-tip content like this.", discard:"Dismissed it.", save:"Saved it anyway, mostly to see if Monday actually changes anything (it won't)." } },
-  { icon:"🧴", label:"\"This ONE cream erased my wrinkles overnight!!\"",
-    warnOnSave:"\"Overnight\" results from a single miracle product are two of the most common tells of a beauty scam ad — real skincare results take weeks, not one night.",
-    reactions:{ mute:"Muted ads like this.", discard:"Dismissed it.", save:"Saved it anyway, mostly out of curiosity about how it's being marketed." } },
-  { icon:"🗨️", label:"Fourteen unread messages from a group chat you already muted months ago (still muted)",
-    reactions:{ mute:"Already muted — just cleared the notification badge.", discard:"Cleared the pile.", save:"Left a couple to actually catch up on later." } },
-  { icon:"🏆", label:"\"You're SO close to Level 99 — come back now!!\" from a game you deleted",
-    reactions:{ mute:"Muted notifications from that app.", discard:"Dismissed it.", save:"Saved it — maybe you'll reinstall it someday." } },
-  { icon:"📎", label:"A screenshot of someone else's private messages, posted without context",
-    reactions:{ mute:"Muted the account sharing it.", discard:"Cleared it.", save:"Saved it, in case it's worth reporting once that's an option." } },
-  { icon:"🧊", label:"A \"we miss you!\" push notification from an app you opened yesterday",
-    reactions:{ mute:"Muted re-engagement notifications from that app.", discard:"Dismissed it.", save:"Left it — sweet, in a slightly clingy way." } },
-  { icon:"🪧", label:"A petition reminder for a cause you already signed weeks ago",
-    reactions:{ mute:"Muted repeat reminders for that petition.", discard:"Cleared it.", save:"Saved it, in case there's an actual update worth reading." } },
-  { icon:"🌀", label:"An algorithm-recommended post with zero connection to anything you actually follow",
-    reactions:{ mute:"Muted recommended content like this.", discard:"Cleared it.", save:"Saved it — sometimes the algorithm gets it right by accident." } }
-];
-
-// A Thinker's residue is more complicated than a sticker — misleading
-// claims, AI-generated text, and suspicious information that don't just
-// wipe off with one tap. Each spot gets a real three-way choice: Investigate
-// it (always the strongest move — for the two flagged "bridge" items above,
-// this hands off to the actual Searcher tool instead of a canned reveal),
-// Save it for later (a genuinely reasonable second-best — not every
-// uncertain thing needs resolving on the spot), or just Clear it (the weak
-// option — discarding something you never actually looked at).
-var THINKER_RESIDUE_ITEMS = [
-  { icon:"❓", label:"A misleading claim mixed into its feed", why:"That claim technically isn't false — it's just missing the context that changes everything." },
-  { icon:"🤖", label:"A patch of AI-generated text in its reading list", why:"AI text can sound confident and polished while still being completely made up — worth a second look before trusting it." },
-  { icon:"⚠️", label:"A streak of suspicious, unsourced information", bridge:true, why:"No named source, no way to check it — that's exactly the kind of residue worth looking closer at instead of just wiping away." },
-  { icon:"❓", label:"Another half-true claim circulating in its feed", why:"Half-true is still not true — the missing half is usually the important part." },
-  { icon:"🤖", label:"More AI text, oddly repetitive in places", why:"Repetitive, oddly generic phrasing is one of the easiest tells that something was AI-generated." },
-  { icon:"⚠️", label:"A suspicious link residue, no real source attached", bridge:true, why:"A link with no named, checkable source behind it is worth pausing on before clicking through." },
-  // The other AI-text spots above are all worth doubting — this one isn't,
-  // on purpose. "Look closer" here confirms the content is actually fine
-  // instead of catching a problem, which is just as important a lesson: the
-  // habit isn't "AI-made = bad," it's "check before you decide either way."
-  // Skipping this one without a look would mean discarding something
-  // legitimate on a hunch, which is its own kind of uncalibrated judgment.
-  { icon:"🏷️", label:"A clearly-labeled AI-assisted summary, disclosed right in the caption", why:"Not everything AI-made is automatically bad — this one openly said an AI helped write it, used as a tool rather than to fool anyone. Looking closer here just confirms it's fine, which matters as much as catching something that isn't." }
 ];
 
 var PLAY_QS = [
@@ -4443,6 +4197,16 @@ function drawPet(cxArg,cyArg,skipBG,forcePet,sleeping){
     ctx.fillStyle="rgba(180,0,40,0.18)";
     ctx.fillRect(Math.floor(Math.random()*GW)*CS,Math.floor(Math.random()*GH)*CS,CS,CS);
   }
+  if(!skipBG && Array.isArray(S.life.bathResidue)){
+    S.life.bathResidue.forEach(function(kind,i){
+      if(!kind) return;
+      var pos=BATH_SPOT_POSITIONS[i];
+      var x=Math.round((cx+pos[0]*rx)*CS), y=Math.round((cy+pos[1]*ry)*CS);
+      ctx.fillStyle={red:"#9e3552",gray:"#505563",purple:"#6f4999"}[kind];
+      ctx.fillRect(x-5,y-3,10,6);
+      ctx.fillRect(x-3,y-5,6,10);
+    });
+  }
   // HELD PHONE — drawn last, on top of the finished body, tucked against
   // one side (no marks added to the pet sprite itself — the phone alone is
   // enough to read as held). See BACKDROP_SCENES.cleanphone for the room.
@@ -4487,9 +4251,11 @@ var LIVE_DECAY_MS=5*60*1000, LIVE_DECAY_FLOOR=40, LIVE_DECAY_AMT=3;
 setInterval(function(){
   if(!S.life || S.life.stage==="egg" || isAsleep() || bedtime.active) return;
   var L=S.life, changed=false;
-  var h=L.hunger==null?100:L.hunger, c=L.cleanliness==null?100:L.cleanliness;
+  var h=L.hunger==null?100:L.hunger;
   if(h>LIVE_DECAY_FLOOR){ L.hunger=Math.max(LIVE_DECAY_FLOOR,h-LIVE_DECAY_AMT); changed=true; }
-  if(c>LIVE_DECAY_FLOOR){ L.cleanliness=Math.max(LIVE_DECAY_FLOOR,c-LIVE_DECAY_AMT); changed=true; }
+  if(S.mode!=="clean" && Math.random()<(L.feedBias||0)/30){
+    changed=addBathResidue("purple")||changed;
+  }
   if(changed){ updateReadout(); saveV4(); }
 }, LIVE_DECAY_MS);
 
@@ -6031,7 +5797,6 @@ function fillBackdrop(){
 function setBackdrop(name){
   S.screenBackdrop=name;
   drawPetOrEgg();
-  if(name==="home" && typeof syncHomeDirt==="function") syncHomeDirt();
 }
 
 // stage-up ceremony overlay
@@ -7096,7 +6861,7 @@ function renderReportCard(){
     { icon:"🎯", label:"Verification Practice", value:trustNow+"%", pct:trustNow,
       note:"Started at "+trustStart+"% → now "+trustNow+"% ("+(trustDiff>=0?"+":"")+trustDiff+" pts) — "+trustLabel+"." },
     { icon:"🧠", label:"Critical Thinking", value:ct.icon+" "+ct.name,
-      note:(S.life.correct||0)+" correct calls made across Detective, Clean, Learn, Trace, and Explore so far." },
+      note:(S.life.correct||0)+" correct calls made across Detective, Learn, Trace, and Explore so far." },
     { icon:"🕵️", label:"Manipulated Content Judgments", value:detectiveCorrect, pct:Math.min(100,Math.round(detectiveCorrect/15*100)),
       note: detectiveCorrect>=15 ? "Cleared the Context Checker badge threshold (15+)." : "Working toward the Context Checker badge — "+detectiveCorrect+"/15 so far." },
     { icon:"🤖", label:"Healthy AI Habits", value:aiValue, note:aiLabel },
@@ -7368,7 +7133,7 @@ function loadV4(){
           S.v4.day += 1;
           phone.done=[]; newQuest();
           S.feed.tray=null; S.feed.stage=null; S.feed.domain=null;
-          S.clean.done=false; S.clean.nestDone=false; S.clean.stickersDone=false; S.clean.residueDone=false; S.clean.cleaned=0; S.clean.total=0;
+
           journalUI.day=S.v4.day; // show today's fresh page, not wherever the journal was left open yesterday
           newDay=true;
           // The player actually put the pet to bed last time (see goToSleep()) and a
@@ -7483,19 +7248,16 @@ function applyNeglectDecay(dayGap){
   if(dayGap==null) return; // brand-new save, nothing to compare against yet
   if(dayGap>=5){
     L.hunger=Math.min(L.hunger,NEGLECT_NEEDS_CARE);
-    L.cleanliness=Math.min(L.cleanliness,NEGLECT_NEEDS_CARE);
     L.energy=Math.min(L.energy,NEGLECT_NEEDS_CARE);
     S.mood=Math.min(S.mood,MOOD_NEEDS_CARE);
     neglectTier="needsCare";
   } else if(dayGap>=3){
     L.hunger=Math.max(NEGLECT_FLOOR,L.hunger-35);
-    L.cleanliness=Math.max(NEGLECT_FLOOR,L.cleanliness-40);
     L.energy=Math.max(NEGLECT_FLOOR,L.energy-30);
     S.mood=Math.max(MOOD_NEGLECT_FLOOR,S.mood-20);
     neglectTier="missedFew";
   } else if(dayGap===2){
     L.hunger=Math.max(NEGLECT_FLOOR,L.hunger-20);
-    L.cleanliness=Math.max(NEGLECT_FLOOR,L.cleanliness-25);
     L.energy=Math.max(NEGLECT_FLOOR,L.energy-15);
     S.mood=Math.max(MOOD_NEGLECT_FLOOR,S.mood-10);
     neglectTier="missedOne";
@@ -7504,7 +7266,6 @@ function applyNeglectDecay(dayGap){
     // No Mood penalty here at all — showing up daily is the opposite of
     // neglect, so only the physical care meters take their small usual dip.
     L.hunger=Math.max(NEGLECT_FLOOR,L.hunger-5);
-    L.cleanliness=Math.max(NEGLECT_FLOOR,L.cleanliness-5);
     L.energy=Math.max(NEGLECT_FLOOR,L.energy-5);
   }
 }
@@ -7514,7 +7275,7 @@ function applyNeglectDecay(dayGap){
 // of zeros.
 function petNeedsCare(){
   var L=S.life; if(!L) return false;
-  return L.hunger<=NEGLECT_NEEDS_CARE && L.cleanliness<=NEGLECT_NEEDS_CARE && L.energy<=NEGLECT_NEEDS_CARE;
+  return L.hunger<=NEGLECT_NEEDS_CARE && L.energy<=NEGLECT_NEEDS_CARE;
 }
 
 // ── DAILY QUEST ───────────────────────────────────────────
@@ -7555,7 +7316,7 @@ var EXPLORER_DISCOVER_POOL=[
 ];
 var EXPLORER_MIL_POOL=[
   {key:"mode",     icon:"🔎", label:"Before You Believe — catch one fake or myth (Detective or Rethink)", target:1},
-  {key:"clean",    icon:"🧼", label:"Clear your notifications and toxic comments (Clean)", target:1},
+  {key:"clean",    icon:"🧼", label:"Wash away information residue (Clean)", target:1},
   {key:"searcher", icon:"🌐", label:"Judge a web address in Searcher before trusting it", target:1}
 ];
 // Thinker Discover = investigate — Explore mode itself becomes claim
@@ -7566,7 +7327,7 @@ var THINKER_DISCOVER_POOL=[
   {key:"trail",        icon:"📖", label:"Go to the Source — trace a claim back to where it started", target:1}
 ];
 var THINKER_MIL_POOL=[
-  {key:"clean",    icon:"🧼", label:"Clear residue in Clean — decide what deserves a closer look first", target:1},
+  {key:"clean",    icon:"🧼", label:"Scrub away misleading information (Clean)", target:1},
   {key:"searcher", icon:"🌐", label:"Judge a web address in Searcher before trusting it", target:1},
   {key:"mode",     icon:"🔀", label:"Compare — catch one fake or myth (Detective or Rethink)", target:1}
 ];
@@ -7578,7 +7339,7 @@ var GUARDIAN_DISCOVER_POOL=[
 ];
 var GUARDIAN_MIL_POOL=[
   {key:"trail",    icon:"🧵", label:"Trace one claim to its original source and decide whether the evidence backs it (Source Trail)", target:1},
-  {key:"clean",    icon:"🚩", label:"Protect the Community — clear something in your feed that doesn't hold up", target:1},
+  {key:"clean",    icon:"🚩", label:"Wash away information residue (Clean)", target:1},
   {key:"searcher", icon:"🌐", label:"Judge a web address in Searcher before trusting it", target:1}
 ];
 function pickFromPool(pool, salt){
@@ -7806,88 +7567,6 @@ function showFaceReaction(emoji){
 // carries for its modal card — a handful of scattered spots on/around
 // InfoPet's body, not just described in a card. Positions are picked at
 // random from a small preset scatter so repeat spots don't stack exactly.
-var DIRT_ICON_SVG={
-  "🍞":'<polygon points="8,14 13,11 15,16 10,18" fill="#a8712f"/><polygon points="16,15 20,13 22,17 18,19" fill="#c68a44"/><polygon points="12,19 15,18 16,22 13,23" fill="#8a5a24"/>',
-  "🟤":'<path d="M6,16 Q4,10 10,8 Q16,4 21,9 Q26,12 22,17 Q24,23 16,22 Q8,25 6,16 Z" fill="#6b4a28"/>',
-  "💧":'<path d="M14,4 C18,12 22,15 22,19 C22,24 18,26 14,26 C10,26 6,24 6,19 C6,15 10,12 14,4 Z" fill="#7fc8ef"/>',
-  "🌿":'<path d="M14,4 C22,8 24,16 14,24 C4,16 6,8 14,4 Z" fill="#4ade80"/><line x1="14" y1="6" x2="14" y2="22" stroke="#1f7a4a" stroke-width="1.5"/>',
-  "🍯":'<path d="M8,14 Q6,8 12,7 Q18,4 22,9 Q25,13 20,17 Q22,22 15,21 Q9,24 8,14 Z" fill="#e0a94a"/><circle cx="10" cy="20" r="2" fill="#e0a94a"/><circle cx="20" cy="21" r="1.6" fill="#e0a94a"/>',
-  "📱":'<path d="M14,4 C10,4 8,7 8,11 L8,15 L6,19 L22,19 L20,15 L20,11 C20,7 18,4 14,4 Z" fill="#3b82f6"/><circle cx="14" cy="22" r="2" fill="#3b82f6"/><circle cx="20" cy="7" r="3" fill="#ff4d6d"/>',
-  "📢":'<path d="M5,11 L13,7 L13,21 L5,17 Z" fill="#f97316"/><path d="M13,7 L23,3 L23,25 L13,21 Z" fill="#fb923c"/>',
-  "💬":'<rect x="4" y="6" width="20" height="13" rx="4" fill="#a78bfa"/><polygon points="9,19 9,24 14,19" fill="#a78bfa"/>',
-  "❓":'<circle cx="14" cy="14" r="11" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/><text x="14" y="19" font-size="14" font-weight="800" text-anchor="middle" fill="#4b5563">?</text>',
-  "🤖":'<rect x="8" y="8" width="12" height="12" rx="2" fill="#38bdf8"/><line x1="11" y1="4" x2="11" y2="8" stroke="#38bdf8" stroke-width="2"/><line x1="17" y1="4" x2="17" y2="8" stroke="#38bdf8" stroke-width="2"/><line x1="11" y1="20" x2="11" y2="24" stroke="#38bdf8" stroke-width="2"/><line x1="17" y1="20" x2="17" y2="24" stroke="#38bdf8" stroke-width="2"/><rect x="11" y="11" width="6" height="6" fill="#0c4a6e"/>',
-  "⚠️":'<polygon points="14,4 25,23 3,23" fill="#fbbf24" stroke="#b45309" stroke-width="1"/><text x="14" y="20" font-size="13" font-weight="800" text-anchor="middle" fill="#7c2d12">!</text>',
-  "💨":'<circle cx="9" cy="15" r="4" fill="#cbd5e1"/><circle cx="16" cy="10" r="3" fill="#e2e8f0"/><circle cx="18" cy="17" r="3.5" fill="#cbd5e1"/>',
-  "🖋️":'<path d="M8,18 Q6,12 12,10 Q17,6 21,11 Q24,15 19,18 Q21,23 13,20 Q9,23 8,18 Z" fill="#3b3b5c"/>'
-};
-var STAIN_COLOR={ misinformation:"#a78bfa", disinformation:"#f87171", cyberharassment:"#fb923c", deepfake:"#2dd4bf" };
-var TRASH_ICON_SVG='<rect x="7" y="9" width="14" height="15" rx="1" fill="#9ca3af"/><rect x="5" y="6" width="18" height="3" rx="1" fill="#6b7280"/><rect x="11" y="3" width="6" height="3" fill="#6b7280"/><line x1="11" y1="12" x2="11" y2="21" stroke="#4b5563" stroke-width="1.5"/><line x1="14" y1="12" x2="14" y2="21" stroke="#4b5563" stroke-width="1.5"/><line x1="17" y1="12" x2="17" y2="21" stroke="#4b5563" stroke-width="1.5"/>';
-function dirtIconMarkup(icon){
-  var inner = DIRT_ICON_SVG[icon] ||
-    (STAIN_COLOR[icon] ? '<path d="M6,15 Q4,8 11,7 Q16,2 21,8 Q27,11 22,16 Q26,22 17,21 Q11,26 8,20 Q2,20 6,15 Z" fill="'+STAIN_COLOR[icon]+'"/>' : TRASH_ICON_SVG);
-  return '<svg viewBox="0 0 28 28" width="100%" height="100%">'+inner+'</svg>';
-}
-var PET_DIRT_SPOTS=[
-  {left:"39%", top:"38%"}, {left:"60%", top:"41%"}, {left:"47%", top:"55%"},
-  {left:"55%", top:"31%"}, {left:"36%", top:"50%"}, {left:"63%", top:"52%"}
-];
-// `icon` is either one of the emoji keys above (used purely as a lookup
-// key here, never rendered as text) or, for Guardian's named stains, the
-// stain-kind key itself (e.g. "deepfake") looked up in STAIN_COLOR.
-var lastDirtPos={left:"50%", top:"40%"};
-function showPetDirt(icon){
-  var el=document.getElementById("petDirt"); if(!el || !icon) return;
-  var pos=PET_DIRT_SPOTS[Math.floor(Math.random()*PET_DIRT_SPOTS.length)];
-  lastDirtPos=pos;
-  el.style.left=pos.left; el.style.top=pos.top;
-  el.innerHTML=dirtIconMarkup(icon);
-  el.classList.remove("wiping");
-  void el.offsetWidth;
-  el.classList.add("show");
-}
-function hidePetDirt(){
-  var el=document.getElementById("petDirt"); if(!el) return;
-  el.classList.remove("show"); el.classList.remove("wiping");
-}
-// Picks one representative dirt icon for the home-screen nudge, from
-// whichever pool the current stage's Clean activity actually uses — mud at
-// Hatchling, stickers at Explorer, and so on. See cleanTier().
-function nestDirtIcon(){
-  var tier=cleanTier();
-  if(tier==="hatchling") return NEST_ITEMS[Math.floor(Math.random()*NEST_ITEMS.length)].icon;
-  if(tier==="explorer") return EXPLORER_STICKER_ITEMS[Math.floor(Math.random()*EXPLORER_STICKER_ITEMS.length)].icon;
-  if(tier==="thinker") return THINKER_RESIDUE_ITEMS[Math.floor(Math.random()*THINKER_RESIDUE_ITEMS.length)].icon;
-  var g=GUARDIAN_CLEAN_ITEMS[Math.floor(Math.random()*GUARDIAN_CLEAN_ITEMS.length)];
-  return (g&&g.kind)||"trash";
-}
-// Used to show a floating dirt icon on the pet in the living room whenever
-// S.life.nestDirty was set, as a nudge toward Clean — removed because it
-// read as visual clutter sitting on the pet outside of Clean itself. The
-// #petDirt element/showPetDirt()/wipePetDirt() are still fully used for the
-// real thing they were built for: the actual spot you wipe away during an
-// active Clean session. S.life.nestDirty is left alone (nothing else reads
-// it) in case the home nudge comes back in a different form later.
-function syncHomeDirt(){
-  hidePetDirt();
-}
-// Swipes the soap bar toward wherever the dirt actually landed (not a fixed
-// line) and wipes the spot away once the soap reaches it.
-function wipePetDirt(){
-  var soap=document.getElementById("soapSweep");
-  if(soap){
-    soap.style.setProperty("--dirt-left", lastDirtPos.left);
-    soap.style.setProperty("--dirt-top", lastDirtPos.top);
-    soap.classList.remove("show");
-    void soap.offsetWidth;
-    soap.classList.add("show");
-  }
-  setTimeout(function(){
-    var dirt=document.getElementById("petDirt"); if(!dirt) return;
-    dirt.classList.add("wiping"); dirt.classList.remove("show");
-  }, 450);
-}
-
 function startBedtime(){
   if(bedtime.active || isAsleep()) return;
   deviceBack();
@@ -8026,7 +7705,7 @@ function wakeUpNow(){
   S.v4.day += 1;
   phone.done=[]; newQuest();
   S.feed.tray=null; S.feed.stage=null; S.feed.domain=null;
-  S.clean.done=false; S.clean.nestDone=false; S.clean.stickersDone=false; S.clean.residueDone=false; S.clean.cleaned=0; S.clean.total=0;
+
   // S.play (Detective) and S.heal (Rethink) live outside saveV4()'s persisted
   // payload — they used to only ever reset because a real day change forced
   // an actual page reload, which threw the whole in-memory S object back to
@@ -8284,12 +7963,11 @@ function showMode(m){
   S.mode=m;
   updateSheetOpenClass();
   if(m!=="explore" && S.explore.scene){ S.explore.scene=null; drawPet(); } // leaving Explore mid-encounter — stop showing that illustration
-  if(m!=="clean"){ hidePetDirt(); } // leaving Clean mid-wipe — don't leave a dirt spot stuck showing
   if(m==="feed"){ setBackdrop("kitchen"); }
   // Bathroom is a Hatchling-era metaphor (scrub your feed like a sink) — from
   // Explorer onward, "clean your feed" is framed as it actually happens: ads/
   // notifications/spam cluttering an actual phone screen. See BACKDROP_SCENES.cleanphone.
-  else if(m==="clean"){ setBackdrop(stageIndex()>=2 ? "cleanphone" : "bathroom"); }
+  else if(m==="clean"){ setBackdrop("bathroom"); }
   // Learn/Rethink/Perspectives/Trace all share the same "sit down and think
   // it through" desk backdrop — see BACKDROP_SCENES.study.
   else if(m==="train" || m==="heal" || m==="trace" || m==="perspectives"){ setBackdrop("study"); }
@@ -8692,6 +8370,8 @@ function applySnackEffects(item){
   S.life.hunger=Math.min(100,(S.life.hunger||100)+15); // any feed fills the pet up a little, junk included — diet quality is a separate axis (mood/CP above)
 
   if(item.tag==="junk"){
+    addBathResidue(snackResidue(item));
+    S.life.feedBias=Math.min(30,(S.life.feedBias||0)+3);
     // No mood penalty — the diet meter and mood/CP on healthier picks already
     // make junk the less rewarding choice without punishing the player for
     // trying it. See delta()'s "care layer only" comment and the Mood
@@ -8808,668 +8488,173 @@ function renderDietMeter(suffix){
 // ──────────────────────────────────────────────────────────
 // MODE: CLEAN
 // ──────────────────────────────────────────────────────────
-var cleanInterval=null;
 function setCleanHeader(title, tag, concept){
   var t=document.getElementById("cleanTitleText"), tg=document.getElementById("cleanVillainTag"), c=document.getElementById("cleanConcept");
   if(t) t.textContent=title;
   if(tg) tg.style.display=tag?"":"none"; if(tg&&tag) tg.textContent=tag;
   if(c) c.innerHTML=concept;
 }
-// Clean tiers with feedTier()/cleanTier() the same way: the dirt itself
-// evolves with the pet, from literal mud at Hatchling all the way up to
-// named misinformation/disinformation/cyber-harassment/deepfake stains at
-// Guardian that each need a different response. Egg never reaches Clean at
-// all (the device menu stays locked), so it isn't a case here.
-function cleanTier(){
-  var i=stageIndex();
-  if(i<=1) return "hatchling";
-  if(i===2) return "explorer";
-  if(i===3) return "thinker";
-  return "guardian";
+var BATH_RESIDUE = {
+  red: { label:"Clickbait", symbol:"!", hint:"That red spot was clickbait. Scrubbing it away feels good, doesn't it?" },
+  gray: { label:"Unverified claim", symbol:"?", hint:"Gray spots come from unverified claims. Checking before believing keeps your pet clean." },
+  purple: { label:"Sensational post", symbol:"★", hint:"Purple spots are from sensational posts. You don't have to share everything you see." }
+};
+var BATH_SPOT_POSITIONS = [[-.64,.16],[.64,.16],[0,.72],[-.48,-.46],[.48,-.46],[0,-.76]];
+
+function bathResidue(){
+  if(!Array.isArray(S.life.bathResidue)) S.life.bathResidue=[];
+  return S.life.bathResidue;
 }
-// "Your choices train the algorithm" used to just be a line of flavor text
-// — nothing in the pool actually responded to what you did. S.life.feedBias
-// (-30..30, persistent across sessions) now genuinely shifts the mix: mark
-// junk "Interested" and the feed leans further into more of it next time;
-// mute/block/report it and the feed actually gets cleaner. It's a small,
-// bounded simulation of the real feedback loop, not a cosmetic number.
-function feedBiasLabel(){
-  var b=S.life.feedBias||0;
-  if(b>=15) return "Your feed's leaning noticeably more sensational lately — recent 'Interested' taps on flagged content are why.";
-  if(b>=6)  return "Your feed's drifting a little more sensational lately.";
-  if(b<=-15) return "Your feed's gotten a lot cleaner lately — reporting and muting junk is working.";
-  if(b<=-6)  return "Your feed's been getting a bit cleaner lately.";
-  return "Your feed's holding fairly steady right now.";
+function addBathResidue(kind){
+  var spots=bathResidue();
+  var slot=BATH_SPOT_POSITIONS.findIndex(function(_, i){ return !spots[i]; });
+  if(slot<0) return false;
+  spots[slot]=kind;
+  S.life.cleanliness=Math.max(15,Math.min(S.life.cleanliness,100-spots.filter(Boolean).length*12));
+  updateReadout();
+  return true;
 }
-function initClean(){
-  var tier=cleanTier();
-  var alreadyDone=tier==="hatchling"?S.clean.nestDone:tier==="explorer"?S.clean.stickersDone:tier==="thinker"?S.clean.residueDone:S.clean.done;
-  if(!alreadyDone && cleanScrubState!=="complete"){
-    cleanScrubState="active";
-    initSoapScrub();
-    return;
-  }
-  cleanScrubState="idle";
-  if(tier==="hatchling"){ initNest(); return; }
-  if(tier==="explorer"){ initStickers(); return; }
-  if(tier==="thinker"){ initResidue(); return; }
-  setCleanHeader("Clear the Clutter","⚔️ vs the Misinfo Swarm","<strong style='color:var(--clean-col)'>These are actually stuck to InfoPet now.</strong> Misinformation, disinformation, cyber-harassment, and deepfake fragments — different stains need different responses.");
-  if(S.clean.done){ renderCleanDone(); return; }
-  var prac=enterMode("clean");
-  var body=document.getElementById("cleanBody");
-  // Difficulty tracks the pet's own information environment (feedBias), not
-  // Judgment Quality — those are different things: accuracy is a MIL
-  // skill measure, feedBias is "how junk-skewed has this feed's algorithm
-  // gotten from what you've engaged with." A worse feed means more to clean,
-  // regardless of how good your judgment calls have been.
-  S.clean.total=Math.max(6, Math.min(12, Math.round(9 + (S.life.feedBias||0)/10))); S.clean.cleaned=0;
-  // Split the pool into "junk" (has a kind tag — misinfo/disinfo/harassment/
-  // deepfake) and "benign" (doesn't), then weight how much junk actually
-  // shows up this session based on feedBias — a feed that's been fed more
-  // engagement on junk serves up more junk, same as a real one would.
-  var junkPool=GUARDIAN_CLEAN_ITEMS.filter(function(it){ return !!it.kind; });
-  var benignPool=GUARDIAN_CLEAN_ITEMS.filter(function(it){ return !it.kind; });
-  var bias=Math.max(-30,Math.min(30,S.life.feedBias||0));
-  var junkRatio=Math.max(0.25,Math.min(0.85, 0.5 + bias/60)); // 0.25..0.85, centered on the pool's natural ~0.5 split
-  var junkCount=Math.round(S.clean.total*junkRatio);
-  var benignCount=S.clean.total-junkCount;
-  function drawFrom(pool,n){
-    var shuffled=pool.slice().sort(function(){return Math.random()-.5;});
-    var out=[];
-    while(out.length<n && pool.length>0) out.push(shuffled[out.length%shuffled.length]);
-    return out;
-  }
-  var pool=drawFrom(junkPool,junkCount).concat(drawFrom(benignPool,benignCount)).sort(function(){return Math.random()-.5;});
-  S.clean.queue=pool.slice(0,S.clean.total);
-  S.clean.idx=0;
-  S.clean.correctCount=0;
-  var envBias=S.life.feedBias||0;
-  var tierNote = envBias>=15 ? "Feed's leaning heavily sensational — this'll take real work." :
-                 envBias>=6  ? "Feed's drifted a bit sensational lately — a bit more to clear." :
-                 envBias<=-15 ? "Feed's in great shape lately — a quick pass." :
-                 envBias<=-6  ? "Feed's fairly clean lately — shouldn't take long." :
-                 "Feed's holding fairly steady right now.";
-  body.innerHTML=(prac?practiceBanner("clean"):"")+"<p class='explain'>These are stuck right to InfoPet. For each one: name what's actually happening, then pick a proportional response — <strong>Ignore</strong>, <strong>Mute</strong>, <strong>Block</strong>, mark <strong>Interested</strong>, <strong>Save</strong> it for later, or <strong>Report</strong>. Your choices train the algorithm. <span style='color:var(--text-muted)'>"+tierNote+"</span></p>"
-    +"<p class='explain' style='margin-top:4px;color:var(--text-muted);font-size:12px'>"+feedBiasLabel()+"</p>"
-    +"<div class='clean-meter'><div class='clean-meter-label'><span>🌐 Community Feed Health</span><span id='cleanPct'>0%</span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='cleanFill' style='width:0%'></div></div></div>"
-    +"<button class='btn' id='cleanRestBtn' style='width:100%;margin:10px 0 4px;background:transparent;border:1px dashed var(--clean-col);color:var(--clean-col)'>🧘 Not everything needs my attention right now — just rest instead</button>"
-    +"<div id='cleanCardZone'></div>";
-  var restBtn=document.getElementById("cleanRestBtn");
-  if(restBtn) restBtn.onclick=function(){ restInsteadOfClean(prac); };
-  renderCleanCard(prac);
+function snackResidue(item){
+  if(/won.t believe|click|tap to|watch until|claim now|free prize/i.test(item.label)) return "red";
+  if(/shock|secret|terrifying|they don.t want|warning|panic|must see/i.test(item.label)) return "purple";
+  return "gray";
 }
-var cleanScrubState="idle";
-function initSoapScrub(){
-  setCleanHeader("Clean up "+petName(),"🧼 Drag the soap","<strong style='color:var(--clean-col)'>Drag the soap across all three spots.</strong> Clean the clickbait, unverified claim, and sensational post to help "+petName()+".");
-  var body=document.getElementById("cleanBody");
-  var spots=[
-    {key:"red",label:"Clickbait spot",icon:"!"},
-    {key:"gray",label:"Unverified claim spot",icon:"?"},
-    {key:"purple",label:"Sensational post spot",icon:"!"}
-  ];
-  body.innerHTML="<p class='explain' style='font-size:16px;text-align:center'>Drag the soap over each spot. Drag me!</p>"
-    +"<div class='soap-scrub-board' id='soapScrubBoard' aria-label='Clean InfoPet by dragging soap over three dirt spots'>"
-    +"<div class='soap-scrub-trail' aria-hidden='true'></div><div class='soap-scrub-pet' aria-hidden='true'>"+STAGES[stageIndex()].emblem+"</div>"
-    +spots.map(function(spot){ return "<button class='soap-scrub-spot "+spot.key+"' type='button' data-soap-spot='"+spot.key+"' aria-label='"+spot.label+"'>"+spot.icon+"</button>"; }).join("")
-    +"<button class='soap-scrub-handle' id='soapScrubHandle' type='button' aria-label='Drag soap onto a dirt spot'>🧼<small>Drag me!</small></button></div>"
-    +"<p class='soap-scrub-status' id='soapScrubStatus' role='status' aria-live='polite'>0 of 3 spots cleaned.</p>"
-    +"<div class='clean-meter'><div class='clean-meter-label'><span>🧼 Cleanliness</span><span id='soapScrubCount'>0 / 3</span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='soapScrubFill' style='width:0%'></div></div></div>";
-  var board=document.getElementById("soapScrubBoard");
-  var handle=document.getElementById("soapScrubHandle");
-  var status=document.getElementById("soapScrubStatus");
-  var cleaned=0, dragging=false, offsetX=0, offsetY=0;
-  function resetHandle(){
-    handle.classList.remove("dragging");
-    handle.style.left="50%";
-    handle.style.top="82%";
-    handle.style.transform="translate(-50%,-50%)";
-  }
-  function scrubSpot(spot){
-    if(!spot || spot.classList.contains("cleaned")) return;
-    spot.classList.add("cleaned");
-    cleaned++;
-    document.getElementById("soapScrubCount").textContent=cleaned+" / 3";
-    document.getElementById("soapScrubFill").style.width=Math.round(cleaned/3*100)+"%";
-    if(cleaned===3){
-      handle.disabled=true;
-      status.textContent="All three spots are clean!";
-      cleanScrubState="complete";
-      setTimeout(function(){ initClean(); },450);
-    }else{
-      status.textContent=cleaned+" of 3 spots cleaned. Drag the soap over another one.";
-    }
-  }
-  function overlappingSpot(){
-    var soapRect=handle.getBoundingClientRect();
-    var targets=board.querySelectorAll("[data-soap-spot]");
-    for(var i=0;i<targets.length;i++){
-      var spot=targets[i];
-      if(spot.classList.contains("cleaned")) continue;
-      var r=spot.getBoundingClientRect();
-      if(soapRect.right>=r.left && soapRect.left<=r.right && soapRect.bottom>=r.top && soapRect.top<=r.bottom) return spot;
-    }
-    return null;
-  }
-  handle.addEventListener("pointerdown",function(event){
-    dragging=true;
-    var r=handle.getBoundingClientRect();
-    offsetX=event.clientX-r.left;
-    offsetY=event.clientY-r.top;
-    handle.classList.add("dragging");
-    if(handle.setPointerCapture) handle.setPointerCapture(event.pointerId);
-    event.preventDefault();
-  });
-  handle.addEventListener("pointermove",function(event){
-    if(!dragging) return;
-    var r=board.getBoundingClientRect();
-    var x=Math.max(0,Math.min(r.width-handle.offsetWidth,event.clientX-r.left-offsetX));
-    var y=Math.max(0,Math.min(r.height-handle.offsetHeight,event.clientY-r.top-offsetY));
-    handle.style.left=x+"px";
-    handle.style.top=y+"px";
-    handle.style.transform="none";
-  });
-  handle.addEventListener("pointerup",function(){
-    if(!dragging) return;
-    dragging=false;
-    var spot=overlappingSpot();
-    resetHandle();
-    if(spot) scrubSpot(spot);
-    else status.textContent="Keep dragging until the soap touches a spot.";
-  });
-  handle.addEventListener("pointercancel",function(){
-    dragging=false;
-    resetHandle();
-    status.textContent="Drag the soap over a dirt spot.";
-  });
-  board.querySelectorAll("[data-soap-spot]").forEach(function(spot){
-    spot.onclick=function(){ scrubSpot(spot); };
-  });
-}
-// Clearing every single card isn't itself the lesson — knowing what
-// actually deserves your attention is. Opting out of the full sweep is a
-// legitimate media-literacy move, not laziness, so it gets a real (if
-// smaller) reward instead of either punishing it or letting it be farmed
-// for the same payout as actually doing the work.
-function restInsteadOfClean(prac){
-  if(!prac){ S.life.cleanliness=Math.min(100,(S.life.cleanliness||100)+10); delta(4); markCompletedToday("clean"); }
-  addLog("🧘","Took a break instead of sweeping the whole feed today.", "Media literacy isn't checking everything that comes at you — it's also knowing when to just step away instead of endlessly engaging.");
+var EXPLORE_RESIDUE = [
+  { kind:"red", post:"You won't BELIEVE what this puppy did. Click to see!" },
+  { kind:"gray", post:"Someone heard that school is closed tomorrow. No one knows who said it first." },
+  { kind:"purple", post:"The Worst Day EVER! This tiny mistake ruined EVERYTHING!" }
+];
+function showExploreExposure(){
+  var seen=S.life.exploreExposure||0;
+  var exposure=EXPLORE_RESIDUE[seen%EXPLORE_RESIDUE.length];
+  S.life.exploreExposure=seen+1;
+  var post=document.createElement("p");
+  post.className="explain explore-exposure";
+  post.textContent="Spotted along the way: “"+exposure.post+"”";
+  document.getElementById("exploreBody").prepend(post);
+  addBathResidue(exposure.kind);
   saveV4();
+}
+
+function initClean(){
+  setCleanHeader("Bathe Your Pet","","Drag the soap across the spots to wash away information residue.");
   var body=document.getElementById("cleanBody");
-  body.innerHTML="<div class='verdict good'>🧘 Good call — you don't owe your attention to everything that shows up.</div>"
-    +"<p class='explain'>"+petName()+" feels a little lighter already, just from stepping back for a bit.</p>";
-}
-// Two questions now, not one: WHAT is happening (renderCleanCard, this
-// function) then WHAT'S PROPORTIONATE to do about it (resolveCleanDiag,
-// below, once Q1 is answered). Naming the harm and choosing the response
-// used to be a single click — collapsing "villain type -> predefined
-// button" into one action taught them as the same skill, when spotting what
-// something actually is and deciding a proportionate response are two
-// different, both-worth-practicing skills. The old free kindTag hint (which
-// told the player the answer to Q1 before they'd even tried) is gone.
-function renderCleanCard(prac){
-  var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-  var item=S.clean.queue[S.clean.idx];
-  if(!item){ completeClean(); return; }
-  var diagHtml=DIAG_TYPES.map(function(d){ return "<button class='mod-btn' data-diag='"+d.key+"'>"+d.icon+" "+d.label+"</button>"; }).join("");
-  zone.innerHTML="<div class='mod-card'>"+item.text+"</div>"
-    +"<p class='ph-prompt' style='margin:8px 0 4px'>First — what's actually happening here?</p>"
-    +"<div class='mod-actions diag-actions'>"+diagHtml+"</div>";
-  zone.querySelectorAll("[data-diag]").forEach(function(btn){
-    btn.onclick=function(){ resolveCleanDiag(btn.dataset.diag, prac); };
-  });
-}
-// Q1's resolution: weighted lighter than Q2's (recordJudgment ±1 here vs.
-// resolveCleanCard's ±2/±3/±4) since it's a multiple-choice read on a single
-// line of text, not the full weight of deciding what to actually do about
-// it — but it's still a genuine judgment call, not flavor, so it does feed
-// Judgment Quality (see recordJudgment()'s comment on what should call it).
-function resolveCleanDiag(picked, prac){
-  var item=S.clean.queue[S.clean.idx];
-  var correct=picked===item.diag;
-  S.clean.lastDiagCorrect=correct; // remembered so confirmSaveOnHarmful's "go back" can redraw the same verdict instead of guessing
-  if(!prac) recordJudgment(correct?1:-1);
-  var trueMeta=DIAG_TYPES.filter(function(d){ return d.key===item.diag; })[0];
-  var headerHtml="<div class='mod-card'>"+item.text+"</div>"
-    +"<div class='verdict "+(correct?"good":"bad")+"'>"+(correct?"✅ Right — that's "+trueMeta.label.toLowerCase():"🤔 Actually, this is "+trueMeta.label.toLowerCase())+"</div>";
-  renderCleanActionStep(item, prac, headerHtml);
-}
-// Pulled out of resolveCleanDiag so "go back and pick a different response"
-// (see confirmSaveOnHarmful) can redraw just this step without re-asking
-// Q1 (and re-triggering its own recordJudgment) all over again.
-function renderCleanActionStep(item, prac, headerHtml){
-  var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-  zone.innerHTML=headerHtml
-    +"<p class='ph-prompt' style='margin:10px 0 4px'>Now — what's the proportional response?</p>"
-    +"<div class='mod-actions'>"
-    +"<button class='mod-btn ignore' data-act='ignore'>🙈 Ignore</button>"
-    +"<button class='mod-btn mute' data-act='mute'>🔇 Mute</button>"
-    +"<button class='mod-btn block' data-act='block'>🚫 Block</button>"
-    +"<button class='mod-btn interested' data-act='interested'>❤️ Interested</button>"
-    +"<button class='mod-btn save' data-act='save'>📌 Save</button>"
-    +"<button class='mod-btn report' data-act='report'>🚩 Report</button>"
-    +"</div><div id='modFeedback'></div>";
-  zone.querySelectorAll(".mod-btn").forEach(function(btn){
-    btn.onclick=function(){ attemptCleanAction(btn.dataset.act, prac); };
-  });
-  makeCardDraggable(zone, prac);
-}
-// "Save for later" is a legitimate response to genuine uncertainty (see the
-// handful of GUARDIAN_CLEAN_ITEMS "fine"/"legitimate" entries whose ok[]
-// includes "save"), but it's the wrong move on something actually
-// harmful — misinformation, harassment, and deepfakes don't get safer by
-// sitting in a saved folder while you decide later. Instead of silently
-// scoring that as a miss like any other wrong pick, this catches it with an
-// explicit "are you sure?" so the lesson lands in the moment.
-function attemptCleanAction(action, prac){
-  var item=S.clean.queue[S.clean.idx];
-  if(action==="save" && item && item.kind && item.ok.indexOf("save")<0){
-    confirmSaveOnHarmful(item, prac);
+  var spots=bathResidue();
+  var cleaned=S.life.bathCleaned||0;
+  var total=cleaned+spots.filter(Boolean).length;
+  var spec=PET_SPECIES[S.custom.species]||PET_SPECIES.bird;
+  var scale=S.life.scale||1;
+  body.innerHTML="<div class='soap-scrub-board' id='soapScrubBoard'>"
+    +"<div class='soap-scrub-stage'><canvas class='soap-scrub-pet' width='"+(GW*CS)+"' height='"+(GH*CS)+"' role='img' aria-label='"+escapeHtml(petName())+"'></canvas>"
+    +spots.map(function(kind, slot){
+      if(!kind) return "";
+      var type=BATH_RESIDUE[kind], pos=BATH_SPOT_POSITIONS[slot];
+      var x=(14+pos[0]*spec.rx*scale)/GW*100, y=(10+pos[1]*spec.ry*scale)/GH*100;
+      return "<span class='soap-scrub-spot "+kind+"' data-slot='"+slot+"' style='left:"+x+"%;top:"+y+"%' role='img' aria-label='"+type.label+" spot'>"+type.symbol+"</span>";
+    }).join("")+"</div>"
+    +"<button class='soap-scrub-handle' type='button' aria-label='Soap. Drag or use the arrow keys to scrub.'>🧼 </button></div>"
+    +"<div class='clean-meter'><div class='clean-meter-label'><span id='soapScrubCount'></span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='soapScrubFill' role='progressbar' aria-label='Spots cleaned'></div></div></div>"
+    +"<p class='soap-scrub-status' role='status'></p><p class='soap-scrub-result' role='status'></p>";
+  var board=body.querySelector("#soapScrubBoard");
+  var handle=board.querySelector("button");
+  var pet=board.querySelector("canvas");
+  var hint=body.querySelector(".soap-scrub-status");
+  var result=body.querySelector(".soap-scrub-result");
+  var mainContext=ctx;
+  try {
+    ctx=pet.getContext("2d");
+    drawPet(14,10,true,true,false);
+  } finally {
+    ctx=mainContext;
+  }
+  var progress=body.querySelector("#soapScrubFill");
+  var targets=Array.from(board.querySelectorAll("[data-slot]"));
+  var pointer=null, offsetX=0, offsetY=0;
+  function updateProgress(){
+    body.querySelector("#soapScrubCount").textContent=cleaned+" of "+total+" spots cleaned";
+    var pct=total?Math.round(cleaned/total*100):100;
+    progress.style.width=pct+"%";
+    progress.setAttribute("aria-valuenow",pct);
+  }
+  function resetSoap(){
+    pointer=null;
+    handle.classList.remove("dragging");
+    handle.style.left="";
+    handle.style.top="";
+  }
+  function scrubSpot(target){
+    var slot=Number(target.dataset.slot);
+    var kind=spots[slot];
+    if(!kind) return;
+    spots[slot]=null;
+    S.life.bathCleaned=++cleaned;
+    target.classList.add("cleaned");
+    target.setAttribute("aria-hidden","true");
+    hint.textContent=BATH_RESIDUE[kind].hint;
+    updateProgress();
+    if(cleaned<total){
+      S.life.cleanliness=Math.min(100,(S.life.cleanliness||0)+12);
+      updateReadout();
+      saveV4();
+      return;
+    }
+
+    S.life.bathResidue=[];
+    S.life.bathCleaned=0;
+    S.life.cleanliness=100;
+    resetSoap();
+    handle.disabled=true;
+    board.classList.add("bath-complete");
+    awardCP(3);
+    result.textContent="All clean! +3 GP ⭐";
+    questBump("clean");
+    addLog("🧼",petName()+" washed away information residue.","You can't always avoid misleading posts, but you can always clean up.");
+    updateReadout();
+    saveV4();
+  }
+  function moveSoap(x,y){
+    var halfWidth=handle.offsetWidth/2, halfHeight=handle.offsetHeight/2;
+    handle.style.left=Math.max(halfWidth,Math.min(board.clientWidth-halfWidth,x))+"px";
+    handle.style.top=Math.max(halfHeight,Math.min(board.clientHeight-halfHeight,y))+"px";
+    var soap=handle.getBoundingClientRect();
+    targets.forEach(function(target){
+      var spot=target.getBoundingClientRect();
+      if(soap.right-10>=spot.left && soap.left+10<=spot.right && soap.bottom-11>=spot.top && soap.top+11<=spot.bottom) scrubSpot(target);
+    });
+  }
+  updateProgress();
+  if(!targets.length){
+    handle.disabled=true;
+    progress.closest(".clean-meter").hidden=true;
+    result.textContent=petName()+" is already clean!";
+    if(S.life.cleanliness<100){ S.life.cleanliness=100; updateReadout(); saveV4(); }
     return;
   }
-  resolveCleanCard(action, prac);
-}
-function confirmSaveOnHarmful(item, prac){
-  var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-  var kindLabel=(GUARDIAN_STAIN_KIND[item.kind]&&GUARDIAN_STAIN_KIND[item.kind].label.toLowerCase())||"harmful content";
-  zone.innerHTML="<div class='mod-card'>"+item.text+"</div>"
-    +"<div class='verdict bad'>⚠️ Are you sure?</div>"
-    +"<p class='explain'>This looks like real "+kindLabel+", not just something to reconsider later. Saving it doesn't make it less harmful — it just leaves it sitting there, still spreading, while you decide.</p>"
-    +"<div class='mod-actions' style='margin-top:8px'>"
-    +"<button class='mod-btn save' data-act='confirmSave'>📌 Save it anyway</button>"
-    +"<button class='mod-btn report' data-act='goBack'>← Actually, let me pick again</button>"
-    +"</div>";
-  var saveBtn=zone.querySelector("[data-act='confirmSave']");
-  var backBtn=zone.querySelector("[data-act='goBack']");
-  if(saveBtn) saveBtn.onclick=function(){ resolveCleanCard("save", prac); };
-  if(backBtn) backBtn.onclick=function(){
-    var trueMeta=DIAG_TYPES.filter(function(d){ return d.key===item.diag; })[0];
-    var correct=!!S.clean.lastDiagCorrect;
-    var headerHtml="<div class='mod-card'>"+item.text+"</div>"
-      +"<div class='verdict "+(correct?"good":"bad")+"'>"+(correct?"✅ Right — that's "+trueMeta.label.toLowerCase():"🤔 Actually, this is "+trueMeta.label.toLowerCase())+"</div>";
-    renderCleanActionStep(item, prac, headerHtml);
+  handle.onpointerdown=function(event){
+    if(pointer!==null || event.button!==0) return;
+    pointer=event.pointerId;
+    var rect=handle.getBoundingClientRect();
+    offsetX=event.clientX-rect.left-rect.width/2;
+    offsetY=event.clientY-rect.top-rect.height/2;
+    handle.setPointerCapture(pointer);
+    handle.classList.add("dragging");
+  };
+  handle.onpointermove=function(event){
+    if(pointer!==event.pointerId) return;
+    var rect=board.getBoundingClientRect();
+    moveSoap(event.clientX-rect.left-board.clientLeft-offsetX,event.clientY-rect.top-board.clientTop-offsetY);
+  };
+  handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=function(event){
+    if(pointer===event.pointerId) resetSoap();
+  };
+  handle.onkeydown=function(event){
+    var directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    var step=directions[event.key];
+    if(!step) return;
+    event.preventDefault();
+    moveSoap(handle.offsetLeft+step[0]*10,handle.offsetTop+step[1]*10);
   };
 }
-// Dragging the post onto an action feels more tactile than only tapping a
-// button — but every button stays fully clickable too, so dragging is a
-// nicer way to do the same thing, never the only way.
-function zoneUnderPoint(container, x, y){
-  var zones=container.querySelectorAll(".mod-btn");
-  for(var i=0;i<zones.length;i++){
-    var r=zones[i].getBoundingClientRect();
-    if(x>=r.left && x<=r.right && y>=r.top && y<=r.bottom) return zones[i];
-  }
-  return null;
-}
-function makeCardDraggable(container, prac){
-  var card=container.querySelector(".mod-card"); if(!card || !window.PointerEvent) return;
-  var startX=0, startY=0, dx=0, dy=0, dragging=false, locked=false;
-  card.addEventListener("pointerdown", function(e){
-    if(locked) return;
-    dragging=true; startX=e.clientX; startY=e.clientY;
-    try{ card.setPointerCapture(e.pointerId); }catch(err){}
-    card.classList.add("mod-card-drag");
-  });
-  card.addEventListener("pointermove", function(e){
-    if(!dragging) return;
-    dx=e.clientX-startX; dy=e.clientY-startY;
-    card.style.transform="translate("+dx+"px,"+dy+"px) rotate("+(dx/22)+"deg)";
-    var over=zoneUnderPoint(container, e.clientX, e.clientY);
-    container.querySelectorAll(".mod-btn").forEach(function(b){ b.classList.toggle("drag-over", b===over); });
-  });
-  function endDrag(e){
-    if(!dragging) return;
-    dragging=false;
-    container.querySelectorAll(".mod-btn").forEach(function(b){ b.classList.remove("drag-over"); });
-    var over=zoneUnderPoint(container, e.clientX, e.clientY);
-    if(over && !over.disabled && (Math.abs(dx)+Math.abs(dy)>30)){
-      // A drop that's about to trigger the "are you sure?" confirm (see
-      // attemptCleanAction) shouldn't fly off and vanish first — the card
-      // isn't actually leaving yet, so snap it back instead of animating it away.
-      var curItem=S.clean.queue[S.clean.idx];
-      var willConfirm = over.dataset.act==="save" && curItem && curItem.kind && curItem.ok.indexOf("save")<0;
-      if(willConfirm){
-        card.style.transition="transform .25s cubic-bezier(.2,.9,.3,1.3)";
-        card.style.transform="translate(0,0)";
-        setTimeout(function(){ card.style.transition=""; }, 260);
-        attemptCleanAction("save", prac);
-      } else {
-        locked=true;
-        card.style.transition="transform .3s ease, opacity .3s ease";
-        card.style.transform="translate("+(dx*1.6)+"px,"+(dy*1.6)+"px) rotate("+(dx/12)+"deg)";
-        card.style.opacity="0";
-        resolveCleanCard(over.dataset.act, prac);
-      }
-    } else {
-      card.style.transition="transform .25s cubic-bezier(.2,.9,.3,1.3)";
-      card.style.transform="translate(0,0)";
-      setTimeout(function(){ card.style.transition=""; }, 260);
-    }
-    card.classList.remove("mod-card-drag");
-  }
-  card.addEventListener("pointerup", endDrag);
-  card.addEventListener("pointercancel", endDrag);
-}
-function resolveCleanCard(action, prac){
-  var item=S.clean.queue[S.clean.idx];
-  var correct=item.ok.indexOf(action)>=0;
-  if(correct){
-    if(!S.clean.correctCount) S.clean.correctCount=0; S.clean.correctCount++;
-    if(!prac){
-      questBump("clean");
-      S.life.cleanCorrect=(S.life.cleanCorrect||0)+1;
-      if(item.ok.length===1 && (item.ok[0]==="mute"||item.ok[0]==="ignore")){ S.life.proportionateCorrect=(S.life.proportionateCorrect||0)+1; }
-      if(action==="report"){ S.life.reportsGiven=(S.life.reportsGiven||0)+1; }
-    }
-  }
-  S.clean.cleaned++;
-  var pct=Math.round(S.clean.cleaned/S.clean.total*100);
-  var f=document.getElementById("cleanFill"); var p=document.getElementById("cleanPct");
-  if(f){f.style.width=pct+"%";}
-  if(p){p.textContent=pct+"%";}
-  // "Interested" used to always cost -6 judgment here, even when it was the
-  // right call (item.ok===["interested"], e.g. the cat video, the named-
-  // reporter local news post) — the correct branch below could never fire
-  // for it. That punished engaging with fine content as hard as trusting
-  // junk, and taught "avoid anything questionable" instead of "evaluate it."
-  // Now correctness is checked first for every action, "interested" included;
-  // choosing it on something that didn't deserve it still costs more than an
-  // overreaction (trusting junk is worse than over-caution), just not a
-  // near-max penalty regardless of context.
-  if(correct){ if(!prac){ recordJudgment(3); bumpStat("curiosity",1); } }
-  else if(action==="interested"){ if(!prac) recordJudgment(-4); }
-  else { if(!prac) recordJudgment(-2); } // overreacted (e.g. blocked/reported something that only deserved a mute) — trust that swings too far is also miscalibrated
-  // Feed bias actually moves now — engaging with junk trains the algorithm
-  // toward more junk, moderating it trains it toward less. See initClean().
-  if(!prac && item.kind){
-    var prevBias=S.life.feedBias||0;
-    if(action==="interested") S.life.feedBias=Math.max(-30,Math.min(30,prevBias+3));
-    else if(correct) S.life.feedBias=Math.max(-30,Math.min(30,prevBias-2));
-    // Crossing the ±15 threshold is a real, felt shift (see feedBiasLabel) —
-    // give it a moment instead of leaving it as a passive label in Clean's header.
-    var newBias=S.life.feedBias||0;
-    if(Math.abs(prevBias)<15 && Math.abs(newBias)>=15){
-      if(newBias>0) addLog("😠","“...why does everything in my feed feel angrier lately?”", "Maybe it's not the world getting angrier — maybe it's what's been getting fed to the feed.");
-      else addLog("🌤️","“My feed's actually felt calmer the last little while.”", "Muting and reporting junk instead of engaging with it trains the algorithm too, not just clears this one card.");
-    }
-  }
-  var zone=document.getElementById("cleanCardZone");
-  var fb=document.getElementById("modFeedback");
-  if(fb) fb.innerHTML="<div class='verdict "+(correct?"good":"bad")+"'>"+(correct?"✅ Good call":(action==="interested"?"⚠️ That's exactly what keeps junk like this coming back":"🤔 Not quite the best fit here"))+"</div><p class='explain'>"+item.why+"</p>";
-  zone.querySelectorAll(".mod-btn").forEach(function(b){ b.disabled=true; });
-  S.clean.idx++;
-  var nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style="background:var(--clean-col);color:#0d0e1a;width:100%;margin-top:8px;";
-  nb.textContent=S.clean.idx<S.clean.queue.length?"Next post →":"Finish cleaning →";
-  nb.onclick=function(){ renderCleanCard(prac); };
-  zone.appendChild(nb);
-}
-
-function completeClean(){
-  S.clean.done=true;
-  S.life.nestDirty=false;
-  S.life.cleanliness=Math.min(100,(S.life.cleanliness||100)+25); // every Clean variant (nest tidy, feed moderation, stickers, residue) counts as "got cleaned"
-  var prac=isPracticeMode("clean");
-  if(!prac){ delta(12); awardCP(3); registerBooster("clean"); markCompletedToday("clean"); } // per-card judgments already fed calibration in resolveCleanCard() — this session-complete bonus is mood/CP only, not another judgment sample
-  addLog("🧼","Moderated feed — "+streakLine()+(prac?" (practice — no CP)":" (+12 mood, algorithm recovering)"), "Mute, block, and report are different tools — using the right one keeps the algorithm honest.");
-  renderCleanDone();
-}
-
-function renderCleanDone(){
-  var body=document.getElementById("cleanBody");
-  body.innerHTML="";
-  var v=document.createElement("div"); v.className="verdict good";
-  v.textContent="✅ Dataset cleaned — InfoPet is thinking clearly again.";
-  body.appendChild(v);
-  var vb=document.createElement("p"); vb.className="villain-beat"; vb.textContent="🧟 The Ragebait Parasite shrinks back into the noise.";
-  body.appendChild(vb);
-  var e=document.createElement("p"); e.className="explain";
-  e.innerHTML="<strong>Why this matters:</strong> Your feed shapes how you see the world. Clearing out clickbait, ragebait and scams isn't just tidiness — a mind fed on junk starts to mistake noise for truth. <span style='color:var(--text-muted)'>(AI has the same rule: even a brilliant model trained on dirty data inherits every flaw.)</span>";
-  body.appendChild(e);
-}
-
-// ── HATCHLING VERSION OF CLEAN: literal dirt on the pet ─────
-// No moderation, no judgment calls, no MIL of any kind — just wiping crumbs
-// and mud off a messy baby bird. The classic Tamagotchi loop. See NEST_ITEMS.
-// Picks what's actually dirty from wherever the pet really wandered today
-// (S.explore.dirtLog, filled in by finishHatchlingVisit — see the Hatchling
-// world below) instead of a pool of dirt with no connection to what
-// happened. Only falls back to a random mix once there's nothing logged
-// yet (e.g. Clean before Explore has been opened today).
-function nestItemsForToday(){
-  var log=(S.explore&&S.explore.dirtLog)||[];
-  if(log.length) return log.slice(0,4);
-  return NEST_ITEMS.slice().sort(function(){return Math.random()-.5;}).slice(0,4);
-}
-function initNest(){
-  setCleanHeader("Clean Up "+petName(),"","<strong style='color:var(--clean-col)'>A little messy from all that exploring.</strong> Just a wipe-down — nothing to figure out, just a bit of dirt.");
-  if(S.clean.nestDone){ renderNestDone(); return; }
-  var body=document.getElementById("cleanBody");
-  var items=nestItemsForToday();
-  S.clean.total=items.length; S.clean.cleaned=0; S.clean.queue=items; S.clean.idx=0;
-  body.innerHTML="<p class='explain'>"+petName()+" got a little messy while exploring — help clean it up!</p>"
-    +"<div class='clean-meter'><div class='clean-meter-label'><span>🧼 Cleanliness</span><span id='cleanPct'>0%</span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='cleanFill' style='width:0%'></div></div></div>"
-    +"<div id='cleanCardZone'></div>";
-  renderNestCard();
-}
-function renderNestCard(){
-  var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-  var item=S.clean.queue[S.clean.idx];
-  if(!item){ hidePetDirt(); completeNest(); return; }
-  zone.innerHTML="<div class='mod-card'>"+item.icon+" "+item.label+"</div>"
-    +"<div class='mod-actions'><button class='mod-btn mute' data-act='tidy'>🧼 Wipe it clean</button></div>"
-    +"<div id='modFeedback'></div>";
-  zone.querySelector(".mod-btn").onclick=function(){ resolveNestItem(item); };
-  showPetDirt(item.icon); // the actual dirt spot, drawn live on the pet
-}
-function nestAdvance(){
-  var zone=document.getElementById("cleanCardZone");
-  zone.querySelectorAll(".mod-btn").forEach(function(b){ b.disabled=true; });
-  S.clean.idx++;
-  var nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style="background:var(--clean-col);color:#0d0e1a;width:100%;margin-top:8px;";
-  nb.textContent=S.clean.idx<S.clean.queue.length?"Next →":"All clean →";
-  nb.onclick=function(){ renderNestCard(); };
-  zone.appendChild(nb);
-}
-function resolveNestItem(item){
-  S.clean.cleaned++;
-  var pct=Math.round(S.clean.cleaned/S.clean.total*100);
-  var f=document.getElementById("cleanFill"); if(f) f.style.width=pct+"%";
-  var p=document.getElementById("cleanPct"); if(p) p.textContent=pct+"%";
-  var fb=document.getElementById("modFeedback");
-  if(fb) fb.innerHTML="<div class='verdict good'>✨ "+item.tidyLine+"</div>";
-  wipePetDirt(); // soap sweeps over to the spot and scrubs it away
-  nestAdvance();
-}
-function completeNest(){
-  S.clean.nestDone=true;
-  S.life.nestDirty=false;
-  S.life.cleanliness=Math.min(100,(S.life.cleanliness||100)+25); // every Clean variant (nest tidy, feed moderation, stickers, residue) counts as "got cleaned"
-  S.explore.dirtLog=[]; // today's actual mess has been cleaned up — start fresh
-  delta(6); awardCP(3);
-  questBump("clean");
-  addLog("🧼", petName()+" is all clean now.", "Just a bit of ordinary mess — nothing to figure out, just a wipe-down.");
-  renderNestDone();
-}
-function renderNestDone(){
-  var body=document.getElementById("cleanBody");
-  body.innerHTML="";
-  var v=document.createElement("div"); v.className="verdict good";
-  v.textContent="✨ Squeaky clean — "+petName()+" feels much better now.";
-  body.appendChild(v);
-}
-
-// ── EXPLORER VERSION OF CLEAN: clearing notifications & toxic posts ──
-// Same one-tap clear as the Nest, just a real social-feed mess (piled-up
-// notifications, ads, toxic replies) instead of literal dirt. Still no
-// judgment calls — that starts at Thinker.
-function initStickers(){
-  setCleanHeader("Clear the Clutter","🧹 information hygiene","<strong style='color:var(--clean-col)'>Being online leaves a mess.</strong> Notifications, ads, and arguments pile up fast — for each one, decide: mute it, discard it, or save it for later.");
-  if(S.clean.stickersDone){ renderStickersDone(); return; }
-  var body=document.getElementById("cleanBody");
-  var items=EXPLORER_STICKER_ITEMS.slice().sort(function(){return Math.random()-.5;}).slice(0,5);
-  S.clean.total=items.length; S.clean.cleaned=0; S.clean.queue=items; S.clean.idx=0;
-  body.innerHTML="<p class='explain'>"+petName()+"'s feed piled up while exploring. <strong>🔕 Mute</strong>, <strong>🗑️ Discard</strong>, or <strong>📌 Save</strong> each one — no wrong answer yet, just start building the habit of actually deciding.</p>"
-    +"<div class='clean-meter'><div class='clean-meter-label'><span>📱 Clutter cleared</span><span id='cleanPct'>0%</span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='cleanFill' style='width:0%'></div></div></div>"
-    +"<div id='cleanCardZone'></div>";
-  renderStickerCard();
-}
-function renderStickerCard(){
-  var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-  var item=S.clean.queue[S.clean.idx];
-  if(!item){ completeStickers(); return; }
-  zone.innerHTML="<div class='mod-card'>"+item.icon+" "+item.label+"</div>"
-    +"<div class='mod-actions mod-actions-even'>"
-    +"<button class='mod-btn mute' data-act='mute'>🔕 Mute</button>"
-    +"<button class='mod-btn interested' data-act='save'>📌 Save</button>"
-    +"<button class='mod-btn ignore' data-act='discard'>🗑️ Discard</button>"
-    +"</div><div id='modFeedback'></div>";
-  zone.querySelectorAll(".mod-btn").forEach(function(btn){ btn.onclick=function(){ attemptStickerAction(item, btn.dataset.act); }; });
-}
-// Save/Mute/Discard are still all genuinely fine choices at this tier (see
-// the "no correct/incorrect here on purpose" comment below) — but "fine
-// choice" isn't the same as "nothing to learn here." A couple of items
-// (see warnOnSave on EXPLORER_STICKER_ITEMS) are actual manipulation
-// tactics, and Saving one of those used to get a purely jokey reaction that
-// undercut the tell instead of naming it. This surfaces the tip first, the
-// same "pause before confirming" shape as Guardian's confirmSaveOnHarmful,
-// just without any scoring attached — Explorer doesn't grade yet.
-function attemptStickerAction(item, action){
-  if(action==="save" && item.warnOnSave){
-    var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-    zone.innerHTML="<div class='mod-card'>"+item.icon+" "+item.label+"</div>"
-      +"<div class='verdict bad'>🤔 Before you save this…</div>"
-      +"<p class='explain'>"+item.warnOnSave+"</p>"
-      +"<div class='mod-actions' style='margin-top:8px'>"
-      +"<button class='mod-btn interested' data-act='confirmSave'>📌 Save it anyway</button>"
-      +"<button class='mod-btn ignore' data-act='discard'>🗑️ Discard it instead</button>"
-      +"</div>";
-    var saveBtn=zone.querySelector("[data-act='confirmSave']");
-    var discardBtn=zone.querySelector("[data-act='discard']");
-    if(saveBtn) saveBtn.onclick=function(){ resolveStickerItem(item, "save"); };
-    if(discardBtn) discardBtn.onclick=function(){ resolveStickerItem(item, "discard"); };
-    return;
-  }
-  resolveStickerItem(item, action);
-}
-function stickerAdvance(){
-  var zone=document.getElementById("cleanCardZone");
-  zone.querySelectorAll(".mod-btn").forEach(function(b){ b.disabled=true; });
-  S.clean.idx++;
-  var nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style="background:var(--clean-col);color:#0d0e1a;width:100%;margin-top:8px;";
-  nb.textContent=S.clean.idx<S.clean.queue.length?"Next →":"All clear →";
-  nb.onclick=function(){ renderStickerCard(); };
-  zone.appendChild(nb);
-}
-// No correct/incorrect here on purpose (see EXPLORER_STICKER_ITEMS comment)
-// — every action gets its own genuine reaction instead of one generic
-// "cleared!" so the three verbs (mute/discard/save) start meaning something
-// distinct well before Guardian tier is where they actually get graded.
-function resolveStickerItem(item, action){
-  S.clean.cleaned++;
-  var pct=Math.round(S.clean.cleaned/S.clean.total*100);
-  var f=document.getElementById("cleanFill"); if(f) f.style.width=pct+"%";
-  var p=document.getElementById("cleanPct"); if(p) p.textContent=pct+"%";
-  var fb=document.getElementById("modFeedback");
-  if(fb) fb.innerHTML="<div class='verdict good'>✨ "+item.reactions[action]+"</div>";
-  stickerAdvance();
-}
-function completeStickers(){
-  S.clean.stickersDone=true;
-  S.life.nestDirty=false;
-  S.life.cleanliness=Math.min(100,(S.life.cleanliness||100)+25); // every Clean variant (nest tidy, feed moderation, stickers, residue) counts as "got cleaned"
-  delta(8); awardCP(3);
-  questBump("clean");
-  addLog("🧼", petName()+"'s feed is clear again.", "Notifications, ads, and toxic comments pile up fast once you're active online — deciding what to mute, discard, or save is real upkeep, even before there's a right answer to grade.");
-  renderStickersDone();
-}
-function renderStickersDone(){
-  var body=document.getElementById("cleanBody");
-  body.innerHTML="";
-  var v=document.createElement("div"); v.className="verdict good";
-  v.textContent="✨ All cleared — "+petName()+"'s feed looks much better.";
-  body.appendChild(v);
-}
-
-// ── THINKER VERSION OF CLEAN: residue that needs a second look ──
-// Misleading claims, AI-generated text, and suspicious information don't
-// wipe off with one tap — each spot is a small choice between looking
-// closer first or just clearing it away. "Look closer" is always the
-// better call here; this is where that instinct gets built.
-function initResidue(){
-  setCleanHeader("Clear the Clutter","🧹 information hygiene","<strong style='color:var(--clean-col)'>Clean has always meant the same thing: deciding what deserves space here.</strong> It started as dirt, then attention-grabbing clutter — now it's misleading claims and AI text that don't just wipe off. For each spot: Investigate it, Save it for later, or just Clear it.");
-  if(S.clean.residueDone){ renderResidueDone(); return; }
-  var body=document.getElementById("cleanBody");
-  var items=THINKER_RESIDUE_ITEMS.slice().sort(function(){return Math.random()-.5;}).slice(0,5);
-  S.clean.total=items.length; S.clean.cleaned=0; S.clean.queue=items; S.clean.idx=0; S.clean.correctCount=0;
-  body.innerHTML="<p class='explain'>"+petName()+"'s picked up some residue that isn't just dirt. For each spot: <strong>🔎 Investigate</strong>, <strong>📌 Save for later</strong>, or <strong>🗑️ Just clear it</strong>.</p>"
-    +"<div class='clean-meter'><div class='clean-meter-label'><span>🧠 Information Health</span><span id='cleanPct'>0%</span></div><div class='clean-meter-track'><div class='clean-meter-fill' id='cleanFill' style='width:0%'></div></div></div>"
-    +"<div id='cleanCardZone'></div>";
-  renderResidueCard();
-}
-function renderResidueCard(){
-  var zone=document.getElementById("cleanCardZone"); if(!zone) return;
-  var item=S.clean.queue[S.clean.idx];
-  if(!item){ completeResidue(); return; }
-  zone.innerHTML="<div class='mod-card'>"+item.icon+" "+item.label+"</div>"
-    +"<div class='mod-actions'>"
-    +"<button class='mod-btn interested' data-act='investigate'>🔎 Investigate"+(item.bridge?" →":"")+"</button>"
-    +"<button class='mod-btn report' data-act='save'>📌 Save for later</button>"
-    +"<button class='mod-btn mute' data-act='clear'>🗑️ Just clear it</button>"
-    +"</div><div id='modFeedback'></div>";
-  zone.querySelectorAll(".mod-btn").forEach(function(btn){ btn.onclick=function(){ resolveResidueItem(btn.dataset.act, item); }; });
-}
-function residueAdvance(){
-  var zone=document.getElementById("cleanCardZone");
-  zone.querySelectorAll(".mod-btn").forEach(function(b){ b.disabled=true; });
-  S.clean.idx++;
-  var nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style="background:var(--clean-col);color:#0d0e1a;width:100%;margin-top:8px;";
-  nb.textContent=S.clean.idx<S.clean.queue.length?"Next spot →":"All clear →";
-  nb.onclick=function(){ renderResidueCard(); };
-  zone.appendChild(nb);
-}
-// Investigate is always the strongest move, Save is a genuinely legitimate
-// second choice (not every uncertain thing needs resolving on the spot —
-// see the "one thing I would absolutely NOT do" note about not making this
-// another quiz), Clear is the weak option: discarding something you never
-// actually looked at. For the two items marked bridge:true, "Investigate"
-// hands off to the real Searcher tool instead of a canned reveal — same
-// cross-feature bridge pattern as Feed's pause-and-check flow.
-function resolveResidueItem(action, item){
-  if(action==="investigate" && item.bridge){
-    bridgeToSearcher("Sent "+item.label+" to Searcher to actually investigate it.", "Some residue can't honestly be resolved with a tap — it needs a real look, the same way it would outside the game.");
-    return;
-  }
-  var good=action==="investigate"||action==="save";
-  S.clean.cleaned++;
-  if(good){ S.clean.correctCount=(S.clean.correctCount||0)+1; questBump("clean"); recordJudgment(action==="investigate"?2:1); addCorrect(1); }
-  else { recordJudgment(-2); }
-  var pct=Math.round(S.clean.cleaned/S.clean.total*100);
-  var f=document.getElementById("cleanFill"); if(f) f.style.width=pct+"%";
-  var p=document.getElementById("cleanPct"); if(p) p.textContent=pct+"%";
-  var fb=document.getElementById("modFeedback");
-  var verdictLine = action==="investigate" ? "✅ Good instinct — that held up to a closer look."
-    : action==="save" ? "🙂 Fair call — not everything needs resolving right this second."
-    : "🤔 Worth a second thought next time.";
-  var explainLine = action==="save" ? "Saved to look at later. For what it's worth, here's what a closer look would have found: "+item.why : item.why;
-  if(fb) fb.innerHTML="<div class='verdict "+(good?"good":"bad")+"'>"+verdictLine+"</div><p class='explain'>"+explainLine+"</p>";
-  residueAdvance();
-}
-function completeResidue(){
-  S.clean.residueDone=true;
-  S.life.nestDirty=false;
-  S.life.cleanliness=Math.min(100,(S.life.cleanliness||100)+25); // every Clean variant (nest tidy, feed moderation, stickers, residue) counts as "got cleaned"
-  delta(10); awardCP(3);
-  registerBooster("clean"); // per-spot judgments already fed calibration in resolveResidueItem()
-  addLog("🔍","Cleared "+petName()+"'s residue: "+(S.clean.correctCount||0)+"/"+S.clean.total+" spots looked at closely first.", "Misleading claims and AI text don't always announce themselves — pausing to look is what catches them.");
-  renderResidueDone();
-}
-function renderResidueDone(){
-  var body=document.getElementById("cleanBody");
-  body.innerHTML="";
-  var v=document.createElement("div"); v.className="verdict good";
-  v.textContent="✨ Residue cleared — "+petName()+" is thinking clearly again.";
-  body.appendChild(v);
-}
-
 // ──────────────────────────────────────────────────────────
 // MODE: PLAY
 // ──────────────────────────────────────────────────────────
@@ -11922,6 +11107,7 @@ function initHatchlingLocation(key){
   S.explore.session=drawSession(key);
   setBackdrop(key);
   renderHatchlingStep();
+  showExploreExposure();
 }
 function renderHatchlingStep(){
   var session=S.explore.session||[];
@@ -12023,15 +11209,6 @@ function finishHatchlingVisit(){
   if(S.explore.hatchLocs.indexOf(S.explore.loc)<0) S.explore.hatchLocs.push(S.explore.loc);
   if(!S.explore.visited) S.explore.visited=[];
   if(S.explore.visited.indexOf(S.explore.loc)<0) S.explore.visited.push(S.explore.loc);
-  // The actual mess from wherever the pet just wandered — Clean picks this
-  // up later instead of a totally random dirt pool. See nestItemsForToday().
-  var dirtPool=NEST_ITEMS.filter(function(d){ return d.loc===S.explore.loc; });
-  if(dirtPool.length){
-    if(!S.explore.dirtLog) S.explore.dirtLog=[];
-    var pick=dirtPool[Math.floor(Math.random()*dirtPool.length)];
-    if(S.explore.dirtLog.indexOf(pick)<0) S.explore.dirtLog.push(pick);
-    if(S.explore.dirtLog.length>4) S.explore.dirtLog.shift();
-  }
   var pool=HATCHLING_HOME_LINES[S.explore.loc];
   var line=pool[Math.floor(Math.random()*pool.length)];
   setThought(line);
@@ -12089,6 +11266,7 @@ function initExploreLocation(key){
   var pool=EXPLORE_LOCATIONS[key].rounds.slice().sort(function(){return Math.random()-.5;});
   S.explore.roundQueue=pool.slice(0, Math.min(EXPLORE_ROUND_VISIT_SIZE, pool.length));
   renderExploreRound();
+  showExploreExposure();
 }
 function renderExploreRound(){
   var loc=EXPLORE_LOCATIONS[S.explore.loc];
@@ -12415,6 +11593,7 @@ function initInvestigate(){
   S.explore.investigatePrac=enterMode("investigate"); // daily-limited — see DAILY_LIMIT
   setBackdrop("study"); // same "sit down and think it through" desk as Learn/Rethink/Trace/Perspectives — see BACKDROP_SCENES.study
   renderInvestigate();
+  showExploreExposure();
 }
 function renderInvestigate(){
   var body=document.getElementById("exploreBody"); if(!body) return;
@@ -12619,6 +11798,7 @@ function initSourceTrail(){
   S.explore.trailPrac=enterMode("trail"); // daily-limited — see DAILY_LIMIT
   setBackdrop("study"); // same "sit down and think it through" desk as Learn/Rethink/Trace/Perspectives — see BACKDROP_SCENES.study
   renderSourceTrail();
+  showExploreExposure();
 }
 function renderSourceTrail(){
   var body=document.getElementById("exploreBody"); if(!body) return;
@@ -12943,6 +12123,7 @@ function initGuardianNPC(key){
   if(!S.explore.visited || S.explore.visited.indexOf(key)<0) bumpCuriosity(CURIOSITY_REWARDS.ask); // meeting a new person with a new problem
   setBackdrop(GUARDIAN_LOC_BACKDROP[GUARDIAN_NPCS[key].loc]||"community");
   renderGuardianNPC(key);
+  showExploreExposure();
 }
 function renderGuardianNPC(key){
   var npc=GUARDIAN_NPCS[key];
@@ -13146,12 +12327,11 @@ function doInfoPetReset(){
   S.mood=100; S.mode=null; S.journal=[]; S.journalNotes={}; S.journalDates={}; journalUI.day=null;
   S.custom.adminStageOverride=null;
   S.feed={doneIds:[],active:null,checks:0,tray:null,stage:null,domain:null};
-  S.clean={cleaned:0,total:0,done:false,nestDone:false,stickersDone:false,residueDone:false};
   S.play={q:0,score:0,timer:null,timerLeft:0,done:false};
   S.heal={i:0,score:0,done:false};
   S.train={learned:[],open:null,cat:"ai",_prac:false};
   S.companion={i:0,done:false,dependency:50,queue:null,introSeen:false,mode:null};
-  S.explore={loc:null,i:0,score:0,visited:[],hatchDay:null,hatchLocs:[],investigate:null,trail:null,scene:null,session:null,bag:{},dirtLog:[]};
+  S.explore={loc:null,i:0,score:0,visited:[],hatchDay:null,hatchLocs:[],investigate:null,trail:null,scene:null,session:null,bag:{}};
   S.screenBackdrop="home";
   S.v4={day:1,lastPlayed:null,asleep:false,pendingMorningReport:null,wakeMem:null};
   S.life={stage:"egg",cp:0,scale:1,badges:[],correct:0,stats:{curiosity:0,empathy:0},diet:{reliable:0,learning:0,creative:0,community:0,fun:0,junk:0},beliefsCleared:0,sourceTrailsDone:0,tacticsIdentified:0,judgmentsCorrect:0,verifiedClaims:0,aiBoundariesKept:0,calibHits:0,calibTotal:0,calibCount:0,feedBias:0,streakDays:1,hunger:100,cleanliness:100,energy:100};
@@ -16250,7 +15430,7 @@ if(neglectTier){
   var NEGLECT_MSG={
     missedOne:{thought:"🐣 "+petName()+" missed you...", log:petName()+" got a little hungry and dirty while you were away — nothing serious."},
     missedFew:{thought:"😟 "+petName()+" waited for you! Let's get things back in order.", log:petName()+" got pretty hungry, dirty, and low on energy — nothing a little care won't fix."},
-    needsCare:{thought:"🌧️ "+petName()+" needs some care. Let's get back into it.", log:petName()+" waited a long while — hunger, cleanliness, and energy all need attention, but nothing's broken."}
+    needsCare:{thought:"🌧️ "+petName()+" needs some care. Let's get back into it.", log:petName()+" waited a long while — hunger and energy need attention, but nothing's broken."}
   };
   var nMsg=NEGLECT_MSG[neglectTier];
   if(nMsg){ setThought(nMsg.thought); addLog("💛", nMsg.log); }
@@ -16456,7 +15636,6 @@ renderCT();
 renderJournal();
 renderDeviceMenu();
 drawPetOrEgg();
-syncHomeDirt();
 var statsTabs=document.getElementById("statsTabs");
 if(statsTabs) statsTabs.addEventListener("click", function(e){
   var t=e.target.closest(".stats-tab"); if(t) switchStatsTab(t.dataset.tab);
