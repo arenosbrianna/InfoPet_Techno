@@ -927,13 +927,6 @@ body.tutorial-active:not(.sheet-open) .screen-readout { position: relative; z-in
 
 .snack-prompt{ font-size:13px; color:var(--text-soft); line-height:1.5; margin:0 0 12px; text-align:center; }
 .snack-prompt strong{ color:var(--feed-col); }
-.junior-feed-check{ display:flex; flex-direction:column; gap:12px; padding:8px 2px; color:var(--text); font-size:16px; line-height:1.5; }
-.junior-feed-prompt{ display:flex; align-items:center; gap:10px; }
-.junior-feed-prompt p,.junior-feed-unsure{ flex:1; margin:0; font-size:16px; line-height:1.5; }
-.junior-feed-item{ padding:14px; border:2px solid var(--card-border); border-radius:14px; background:var(--tint); font-size:17px; font-weight:800; text-align:center; }
-.junior-feed-hint{ margin:0; color:var(--text-soft); font-size:14px; text-align:center; }
-.junior-feed-choices{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.junior-feed-choices .btn{ min-height:50px; font-size:16px; }
 .snack-tray{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
 .snack-card{ background:var(--tint); border:2px solid var(--card-border); border-radius:16px; padding:12px 8px 10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; transition:transform .15s, box-shadow .15s, border-color .15s; text-align:center; color:var(--text); font-family:var(--font-body); }
 .snack-card:hover{ transform:translateY(-4px) scale(1.03); border-color:var(--text-soft); }
@@ -2491,21 +2484,11 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
 }
 .prac-note{ font-size:10px; opacity:0.7; margin-left:4px; }
 
-.reading-band-box{width:min(100%,390px);text-align:left}
-.reading-band-box h2{margin:0 0 8px;font-size:24px}
-.reading-band-choices{display:grid;gap:10px;margin-top:16px}
-.reading-band-choices button{min-height:54px;text-align:left;font-size:16px}
-.reading-band-choices span{display:block;font-size:14px;font-weight:500}
-#readingBandOverlay{z-index:6100}
 body:has(#parentGateOverlay.show,#parentSettingsOverlay.show,#educatorOverlay.show,#resetConfirmOverlay.show) .reading-help{display:none}
 .reading-help{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));z-index:6200;text-align:right;max-width:min(270px,85vw)}
-.reading-help[hidden]{display:none}
 .reading-help button{min-height:44px;padding:7px 13px;border:2px solid var(--clean-col);border-radius:999px;background:var(--bg);color:var(--text);font:700 15px var(--font-body);cursor:pointer}
 .reading-help p:not(:empty){margin:5px 0;padding:7px;background:var(--bg);color:var(--text);border-radius:8px;font-size:14px}
 .reading-help p:empty{margin:0}
-body.junior-reading .activity-concept,body.junior-reading .explain,body.junior-reading .snack-tip,body.junior-reading .soap-scrub-status{font-size:16px;line-height:1.45}
-body.junior-reading .activity-body button{min-height:44px}
-body.junior-reading .soap-scrub-spot{min-height:0}
 .activity-concept,.explain,.snack-tip,.ph-detail-body,.br-hint{font-size:clamp(14px,2.4vw,16px);line-height:1.5}
 </style>
 </head>
@@ -2531,17 +2514,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
 })();
 </script>
 <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
-<div class="confirm-overlay" id="readingBandOverlay" aria-hidden="true">
-  <section class="confirm-box reading-band-box" role="dialog" aria-modal="true" aria-labelledby="readingBandTitle">
-    <h2 id="readingBandTitle">How would you like to read?</h2>
-    <p>Ask a grown-up to help you choose.</p>
-    <div class="reading-band-choices">
-      <button class="confirm-btn" type="button" data-reading-band="5-7">Ages 5–7 <span>Listen and read along</span></button>
-      <button class="confirm-btn" type="button" data-reading-band="8-10">Ages 8–10 <span>Read on my own</span></button>
-    </div>
-  </section>
-</div>
-<div class="reading-help" id="readingHelp" hidden>
+<div class="reading-help" id="readingHelp">
   <button id="readScreenButton" type="button" aria-pressed="false">🔊 Read aloud</button>
   <p id="readingStatus" role="status"></p>
 </div>
@@ -2582,9 +2555,6 @@ body.junior-reading .soap-scrub-spot{min-height:0}
   <section class="confirm-box parent-settings-box" role="dialog" aria-modal="true" aria-labelledby="parentSettingsTitle">
     <button class="confirm-btn parent-dialog-close" id="parentSettingsClose" type="button" aria-label="Close parent settings">✕</button>
     <p class="parent-settings-title" id="parentSettingsTitle">Parent Settings</p>
-    <label class="parent-setting-row" for="readingBandSelect">
-      <span>Reading mode</span><select id="readingBandSelect" class="confirm-btn"><option value="5-7">Ages 5–7 · Read aloud</option><option value="8-10">Ages 8–10 · Read on my own</option></select>
-    </label>
     <label class="parent-setting-row" for="parentLanguageSelect">
       <span>Language</span><select id="parentLanguageSelect" class="confirm-btn"><option value="en">English</option><option value="fil">Filipino</option></select>
     </label>
@@ -3167,7 +3137,7 @@ var S = {
   // one array of leftover-pool-indices per feature key. See drawFromBag().
   bags: {},
   explore: { loc:null, i:0, score:0, visited:[], hatchDay:null, hatchLocs:[], investigate:null, trail:null, scene:null, session:null, bag:{} },
-  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", juniorMode:true, readingBand:null, language:"en", adminStageOverride:null },
+  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", language:"en", adminStageOverride:null },
   v4: { day: 1, lastPlayed: null, asleep: false, pendingMorningReport: null, wakeMem: null },
   life: { stage: "egg", cp: 0, scale: 1, badges: [], correct: 0, stats: {curiosity:0, empathy:0}, diet:{reliable:0,learning:0,creative:0,community:0,fun:0,junk:0},
     // badge-tracking counters — each ties to one real, repeatable MIL habit, not just "played the game"
@@ -4205,9 +4175,8 @@ var LOCKED_UNTIL_EXPLORER = ["btn-phone","btn-heal","btn-train","btn-trace","btn
 // Guardian-exclusive content (e.g. Clean's report-a-hoax pool) is gated by
 // stage directly in its own init function rather than a whole locked mode.
 var LOCKED_UNTIL_GUARDIAN = [];
-function phoneUnlocked(){ return !S.custom.juniorMode && stageIndex()>=2; }
+function phoneUnlocked(){ return stageUnlocked("btn-phone"); }
 function stageUnlocked(btn){
-  if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return false;
   if(LOCKED_UNTIL_GUARDIAN.indexOf(btn)>=0) return stageIndex()>=4;
   return LOCKED_UNTIL_EXPLORER.indexOf(btn)<0 || stageIndex()>=2;
 }
@@ -4215,7 +4184,6 @@ function stageUnlocked(btn){
 // yet" — this is the one place that decides the wording, so the menu grid,
 // the quick-actions grid, and the tap-while-locked toast can't drift apart.
 function unlockHint(btn){
-  if(S.custom && S.custom.juniorMode && LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Available in the ages 8–10 reading mode";
   if(LOCKED_UNTIL_GUARDIAN.indexOf(btn)>=0) return "Unlocks at "+STAGES[4].emblem+" "+STAGES[4].name;
   if(LOCKED_UNTIL_EXPLORER.indexOf(btn)>=0) return "Unlocks at "+STAGES[2].emblem+" "+STAGES[2].name;
   return "";
@@ -4330,9 +4298,7 @@ function closeParentGate(){
   if(overlay){ overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
 }
 function openParentSettings(){
-  var band=document.getElementById("readingBandSelect");
   var language=document.getElementById("parentLanguageSelect");
-  if(band) band.value=S.custom.readingBand||"5-7";
   if(language) language.value=S.custom.language==="fil"?"fil":"en";
   renderAdminStageOptions();
   var overlay=document.getElementById("parentSettingsOverlay");
@@ -4369,8 +4335,6 @@ var parentGateOverlay=document.getElementById("parentGateOverlay");
 if(parentGateOverlay) parentGateOverlay.onclick=function(e){ if(e.target===parentGateOverlay) closeParentGate(); };
 var parentSettingsOverlay=document.getElementById("parentSettingsOverlay");
 if(parentSettingsOverlay) parentSettingsOverlay.onclick=function(e){ if(e.target===parentSettingsOverlay) closeParentSettings(); };
-var readingBandSelect=document.getElementById("readingBandSelect");
-readingBandSelect.onchange=function(){ setReadingBand(readingBandSelect.value); };
 var readingHelp=document.getElementById("readingHelp");
 var readingButton=document.getElementById("readScreenButton");
 var readingStatus=document.getElementById("readingStatus");
@@ -4384,27 +4348,7 @@ function stopReading(){
   readingStatus.textContent="";
 }
 
-function setReadingBand(band){
-  stopReading();
-  S.custom.readingBand=band;
-  S.custom.juniorMode=band==="5-7";
-  document.body.classList.toggle("junior-reading",S.custom.juniorMode);
-  readingHelp.hidden=!S.custom.juniorMode;
-  S.feed.tray=null;
-  S.feed.stage=null;
-  S.feed.domain=null;
-  if(S.custom.juniorMode && typeof phone!=="undefined" && phone.open) closePhone();
-  if(S.mode==="feed") initFeed();
-  if(S.mode==="explore") initExplore();
-  renderQuest();
-  renderDeviceMenu();
-  saveV4();
-}
-
 function readingText(){
-  if(document.querySelector("#readingBandOverlay.show")){
-    return "How would you like to read? Ages five to seven can listen and read along. Ages eight to ten can read on their own. Ask a grown-up to help you choose.";
-  }
   if(document.querySelector("#introOverlay.show")){
     return document.getElementById("introText").dataset.readingText||"";
   }
@@ -4459,36 +4403,6 @@ readingButton.addEventListener("click",function(event){
 document.addEventListener("click",function(event){
   if(!readingHelp.contains(event.target) && readingUtterance) stopReading();
 },true);
-
-function startReadingSession(){
-  var hasSave=false;
-  try { hasSave=!!localStorage.getItem("infopet_v5"); } catch(e){}
-  function begin(){
-    if(hasSave) initEggStage();
-    else playIntroTutorial();
-  }
-  var band=S.custom.readingBand;
-  if(band==="5-7" || band==="8-10"){
-    document.body.classList.toggle("junior-reading",band==="5-7");
-    readingHelp.hidden=band!=="5-7";
-    begin();
-    return;
-  }
-  var overlay=document.getElementById("readingBandOverlay");
-  overlay.classList.add("show");
-  overlay.setAttribute("aria-hidden","false");
-  readingHelp.hidden=false;
-  var choices=overlay.querySelectorAll("[data-reading-band]");
-  choices[0].focus();
-  choices.forEach(function(choice){
-    choice.onclick=function(){
-      overlay.classList.remove("show");
-      overlay.setAttribute("aria-hidden","true");
-      setReadingBand(choice.dataset.readingBand);
-      begin();
-    };
-  });
-}
 
 var parentLanguageSelect=document.getElementById("parentLanguageSelect");
 if(parentLanguageSelect) parentLanguageSelect.onchange=function(){
@@ -7207,8 +7121,8 @@ function loadV4(){
         S.custom = d.custom;
         if(!S.custom.pattern) S.custom.pattern="plain";
         if(!PET_SPECIES[S.custom.species]) S.custom.species="bird";
-        if(S.custom.readingBand!=="5-7" && S.custom.readingBand!=="8-10") S.custom.readingBand=null;
-        S.custom.juniorMode=S.custom.readingBand!=="8-10";
+        delete S.custom.readingBand;
+        delete S.custom.juniorMode;
         if(S.custom.language!=="en" && S.custom.language!=="fil") S.custom.language="en";
         if(typeof S.custom.adminStageOverride!=="number" || Math.floor(S.custom.adminStageOverride)!==S.custom.adminStageOverride || S.custom.adminStageOverride<0 || S.custom.adminStageOverride>=STAGES.length) S.custom.adminStageOverride=null;
         document.documentElement.lang=S.custom.language;
@@ -7361,7 +7275,7 @@ function withCat(entry, cat, bonus){
   return e;
 }
 function activeQuest(){
-  var stage=S.custom.juniorMode?"hatchling":S.life.stage, Q=[];
+  var stage=S.life.stage, Q=[];
   if(stage==="explorer"||stage==="thinker"||stage==="guardian"){
     var discoverPool = stage==="guardian"?GUARDIAN_DISCOVER_POOL : stage==="thinker"?THINKER_DISCOVER_POOL : EXPLORER_DISCOVER_POOL;
     var milPool = stage==="guardian"?GUARDIAN_MIL_POOL : stage==="thinker"?THINKER_MIL_POOL : EXPLORER_MIL_POOL;
@@ -8045,7 +7959,6 @@ function isHatchling(){ return stageIndex()===1; }
 // reframes it around having a following of your own to be responsible
 // with. Egg and Hatchling both use the same gentle, age-appropriate pool.
 function feedTier(){
-  if(S.custom.juniorMode) return "hatchling";
   var i=stageIndex();
   if(i<=1) return "hatchling";
   if(i===2) return "explorer";
@@ -8122,7 +8035,7 @@ function setFeedHeader(){
 function initFeed(){
   setFeedHeader();
   if(S.feed.tray && S.feed.stage==="tray"){ renderSnackTray(); return; }
-  if(!S.custom.juniorMode && stageIndex()>=2 && !S.feed.domain){
+  if(stageIndex()>=2 && !S.feed.domain){
     S.feed.stage="domain";
     renderDomainPicker();
     return;
@@ -8207,31 +8120,7 @@ function renderSnackTray(){
 
 function feedSnack(idx){
   var item=S.feed.tray[idx];
-  if(S.custom.juniorMode){ renderJuniorFeedCheck(item); return; }
   startFeedSnack(item);
-}
-function renderJuniorFeedCheck(item){
-  S.feed.stage="junior-check";
-  var body=document.getElementById("feedBody");
-  body.innerHTML="";
-  var check=document.createElement("div"); check.className="junior-feed-check";
-  check.innerHTML="<div class='junior-feed-prompt'><p>Would you like to feed this to "+escapeHtml(petName())+"?</p></div>"
-    +"<div class='junior-feed-item'>"+escapeHtml(item.label)+"</div>"
-    +"<p class='junior-feed-hint'>It's okay to choose or say you're not sure.</p>"
-    +"<div class='junior-feed-choices'><button class='btn btn-primary' id='juniorFeedIt'>🍎 Feed it</button><button class='btn' id='juniorNotSure'>🤔 Not sure</button></div>";
-  body.appendChild(check);
-  check.querySelector("#juniorFeedIt").onclick=function(){ startFeedSnack(item); };
-  check.querySelector("#juniorNotSure").onclick=function(){ showJuniorNotSure(); };
-}
-function showJuniorNotSure(){
-  S.feed.stage="junior-unsure";
-  var body=document.getElementById("feedBody");
-  body.innerHTML="<div class='junior-feed-check'><p class='junior-feed-unsure'>That's okay — you don't have to be sure. Ask a grown-up or pick something else.</p>"
-    +"<button class='btn btn-primary' id='juniorChooseAnother'>Choose another snack</button></div>";
-  document.getElementById("juniorChooseAnother").onclick=function(){
-    S.feed.stage="tray";
-    renderSnackTray();
-  };
 }
 function startFeedSnack(item){
   S.feed.stage="eating";
@@ -8260,12 +8149,7 @@ function showSnackReaction(item){
   // villain and screen. Folded in here instead: junk snacks (Explorer+,
   // once the pet is old enough to be asking "is this true?") get a real
   // pause-and-check choice, not just a single "continue" button.
-  if(S.custom.juniorMode){
-    var juniorContinue=document.createElement("button"); juniorContinue.className="btn btn-primary"; juniorContinue.style.cssText="width:100%;background:var(--feed-col);color:#0d0e1a;";
-    juniorContinue.textContent="Continue ▸";
-    juniorContinue.onclick=function(){ applySnackEffects(item); };
-    body.appendChild(juniorContinue);
-  } else if(item.tag==="junk" && feedTier()!=="hatchling"){
+  if(item.tag==="junk" && feedTier()!=="hatchling"){
     var pb=document.createElement("button"); pb.className="btn btn-primary"; pb.style.cssText="width:100%;background:#4dabf7;color:#0d0e1a;margin-bottom:8px;";
     pb.textContent="⏸️ Pause & check first";
     pb.onclick=function(){ pauseAndCheckSnack(item); };
@@ -10573,7 +10457,6 @@ var EXPLORER_WORLD_ORDER=["internet","school","news","community","creative"];
 // brings information to the pet; Explore is the pet actively going to
 // find it.
 function exploreTier(){
-  if(S.custom.juniorMode) return "hatchling";
   var i=stageIndex();
   if(i<=1) return "hatchling";
   if(i===2) return "explorer";
@@ -17389,7 +17272,12 @@ function runTutorialStep(i){
   runPhase(0);
 }
 function playIntroTutorial(){ runTutorialStep(0); }
-startReadingSession();
+(function startGame(){
+  var hasSave=false;
+  try { hasSave=!!localStorage.getItem("infopet_v5"); } catch(e){}
+  if(hasSave) initEggStage();
+  else playIntroTutorial();
+})();
 
 iconizeStaticDOM(document.body);
 
