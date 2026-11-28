@@ -2228,6 +2228,13 @@ body:not(.web-mode) .journal-book .journal-close {
 .cliptok-scenes > span + span{animation:practiceClip 6s steps(1,end) infinite}
 @keyframes practiceClip{0%{opacity:0}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.cliptok-scenes > span + span{animation:none;opacity:0}}
+.cliptok-media,.cliptok-media-fallback{position:absolute;inset:0;display:block;overflow:hidden}
+.cliptok-media video,.cliptok-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#100c20}
+.cliptok-media [hidden],.fb-post-img [hidden]{display:none}
+.tt-watch{position:relative;height:290px;background:#100c20}
+.tt-play-label{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:10px;background:#1b1330;color:#fff;font:700 14px var(--font-body)}
+.fb-post-img .sc-img-wrap{background:#161222}
+.fb-post-img .sc-real-img{object-fit:contain}
 .tt-card{ display:block; position:relative; width:100%; height:400px; border-radius:14px; overflow:hidden; background:#000; border:none; padding:0; cursor:pointer; scroll-snap-align:start; }
 .tt-card.seen{ opacity:.55; }
 .tt-card-bg{ position:absolute; inset:0; }
@@ -13602,29 +13609,34 @@ function pixelScene(name){
   else { rect(c,4,4,16,16,'#3a4550'); }
   return pxSvg(c);
 }
-// Real photo + AI-stand-in pairing for every scene, everywhere pixelScene()
-// used to be the only image (Detective, Searcher, ChatterBox, Messages) —
-// see call sites below. Real side: Picsum's free, key-less seeded photo API
-// — same seed always returns the same photo, so "landscape"/"landscape_ai"
-// share one underlying picture. AI side: that same real photo with a CSS
-// glitch filter standing in for an AI-generated fake, instead of calling a
-// paid image-gen API — a visible "AI" label would just hand Detective's
-// answer away, so the tell stays purely visual (color-fringed scanlines,
-// slight hue shift), same idea as the old pixel art's glitch bands. If the
-// photo can't load (offline), the original pixel-art scene silently takes
-// its place — no dead image icons.
 function sceneImage(name){
   return pixelScene(name);
 }
-function cliptokImage(it){
+function clipStoryboard(it){
   return "<span class='cliptok-scenes' aria-hidden='true'>"
     +it.frames.map(function(frame){
-      return "<span>"+sceneImage(frame.scene)+"<strong>"+frame.text+"</strong></span>";
+      return "<span>"+sceneImage(frame.scene)+"<strong>"+escapeHtml(frame.text)+"</strong></span>";
     }).join("")
     +"</span>";
 }
+function cliptokImage(it, player){
+  var fallback=clipStoryboard(it);
+  if(!it.videoPath) return fallback;
+  var onError=' onerror="this.hidden=true;this.previousElementSibling.hidden=false;"';
+  var poster=escapeHtml(it.posterPath);
+  var media=player
+    ? "<video class='cliptok-video' data-clip='"+escapeHtml(it.id)+"' src='"+escapeHtml(it.videoPath)
+      +"' poster='"+poster+"' aria-label='"+escapeHtml(it.title)+"' controls muted playsinline preload='metadata'"+onError+"></video>"
+    : "<img src='"+poster+"' alt='' loading='lazy'"+onError+">";
+  return "<span class='cliptok-media'><span class='cliptok-media-fallback' hidden>"+fallback+"</span>"+media+"</span>";
+}
 function chatterboxImage(it){
-  return sceneImage(it.scene);
+  var fallback=sceneImage(it.scene);
+  if(!it.imagePath) return fallback;
+  return "<span class='sc-img-wrap'>"
+    +"<img class='sc-real-img' src='"+escapeHtml(it.imagePath)+"' alt='"+escapeHtml(it.imageAlt)
+    +"' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false;\">"
+    +"<span class='sc-fallback' hidden>"+fallback+"</span></span>";
 }
 
 var APPS = {
@@ -13970,6 +13982,8 @@ var APPS = {
     items: [
       {
         id: "ct1",
+        videoPath: "ClipTokVids/Practice/ct1.mp4",
+        posterPath: "ClipTokVids/Practice/ct1.jpg",
         source: "Park Clips",
         handle: "A made-up scene",
         category: "ai",
@@ -13986,14 +14000,16 @@ var APPS = {
       },
       {
         id: "ct2",
-        source: "Story Club",
-        handle: "Pretend story",
+        videoPath: "ClipTokVids/Practice/ct2.mp4",
+        posterPath: "ClipTokVids/Practice/ct2.jpg",
+        source: "NutriTalks excerpt",
+        handle: "Pretend clip · silent excerpt",
         category: "viral",
-        title: "A pretend garden story",
-        body: "The title says this is a story. The garden has a new look in each picture.",
+        title: "Meet a pretend talking vegetable",
+        body: "The clip shows a make-believe vegetable character. It is a story.",
         verdict: "trust",
         clues: [
-          "The title says this is a story. The garden has a new look in each picture.",
+          "The clip shows a make-believe vegetable character. It is a story.",
           "Check what the clip shows and who made it."
         ],
         explain: "Make-believe is fun when it is clear that it is a story.",
@@ -14001,6 +14017,8 @@ var APPS = {
       },
       {
         id: "ct3",
+        videoPath: "ClipTokVids/Practice/ct3.mp4",
+        posterPath: "ClipTokVids/Practice/ct3.jpg",
         source: "Draw With Me",
         handle: "Art idea",
         category: "context",
@@ -14016,6 +14034,8 @@ var APPS = {
       },
       {
         id: "ct4",
+        videoPath: "ClipTokVids/Practice/ct4.mp4",
+        posterPath: "ClipTokVids/Practice/ct4.jpg",
         source: "Picture Club",
         handle: "Changed pictures",
         category: "ai",
@@ -14031,6 +14051,8 @@ var APPS = {
       },
       {
         id: "ct5",
+        videoPath: "ClipTokVids/Practice/ct5.mp4",
+        posterPath: "ClipTokVids/Practice/ct5.jpg",
         source: "School News",
         handle: "School notice",
         category: "context",
@@ -14046,6 +14068,8 @@ var APPS = {
       },
       {
         id: "ct6",
+        videoPath: "ClipTokVids/Practice/ct6.mp4",
+        posterPath: "ClipTokVids/Practice/ct6.jpg",
         source: "Game Art Club",
         handle: "Made with AI",
         category: "viral",
@@ -14090,13 +14114,15 @@ var APPS = {
       },
       {
         id: "s3",
+        imagePath: "ChatterBoxPics/s3.jpg",
+        imageAlt: "An earlier sample forecast map with areas marked for rain.",
         scene: "landscape",
         source: "Weather service",
         handle: "Notice in the game",
-        title: "Heavy rain may come this weekend",
-        body: "The weather service posts a map and a time.",
+        title: "A weather map shows where rain may fall",
+        body: "This is an earlier forecast used for practice. Check its date and the places marked on the map.",
         verdict: "trust",
-        clues: ["The weather service posts a map and a time.","Look for the first source and what it really says."],
+        clues: ["A forecast applies to a date and place.","Check for a current forecast before making plans."],
         explain: "A map and time help you check what the notice really says."
       },
       {
@@ -14123,6 +14149,8 @@ var APPS = {
       },
       {
         id: "s6",
+        imagePath: "ChatterBoxPics/s6.jpg",
+        imageAlt: "A sample flood notice with the areas marked on a map.",
         scene: "landscape",
         source: "Town notice",
         handle: "Notice in the game",
@@ -14167,11 +14195,13 @@ var APPS = {
       },
       {
         id: "s10",
+        imagePath: "ChatterBoxPics/s10.jpg",
+        imageAlt: "An example concert poster with the performer and show information.",
         scene: "face",
         source: "Band page",
         handle: "Notice in the game",
-        title: "The band shares when show tickets go on sale",
-        body: "The band posts the date on its own page.",
+        title: "A concert poster shows a date and place",
+        body: "This is an earlier concert poster used for practice. Look for who made it and when the show was planned.",
         verdict: "trust",
         clues: ["The band posts the date on its own page.","Look for the first source and what it really says."],
         explain: "The band can tell you when its own show starts."
@@ -14211,6 +14241,8 @@ var APPS = {
       },
       {
         id: "s14",
+        imagePath: "ChatterBoxPics/s14.jpg",
+        imageAlt: "An airline travel notice.",
         scene: "podium",
         source: "Airline notice",
         handle: "Notice in the game",
@@ -14266,6 +14298,8 @@ var APPS = {
       },
       {
         id: "s19",
+        imagePath: "ChatterBoxPics/s19.jpg",
+        imageAlt: "A photograph of a street at night.",
         scene: "alert",
         source: "Shared post",
         handle: "Who posted it first?",
@@ -14299,6 +14333,8 @@ var APPS = {
       },
       {
         id: "s22",
+        imagePath: "ChatterBoxPics/s22.jpg",
+        imageAlt: "A photograph of water rising in a creek.",
         scene: "alert",
         source: "Town notice",
         handle: "Notice in the game",
@@ -14310,6 +14346,8 @@ var APPS = {
       },
       {
         id: "s23",
+        imagePath: "ChatterBoxPics/s23.jpg",
+        imageAlt: "A street photo showing water after a flood.",
         scene: "landscape_ai",
         source: "Shared post",
         handle: "Who posted it first?",
@@ -14343,6 +14381,8 @@ var APPS = {
       },
       {
         id: "s26",
+        imagePath: "ChatterBoxPics/s26.jpg",
+        imageAlt: "A sample school schedule notice.",
         scene: "podium",
         source: "School office",
         handle: "Notice in the game",
@@ -15836,6 +15876,8 @@ function phoneClock(){
 
 function renderPhone(){
   var scr=document.getElementById("phoneScreen"); if(!scr) return;
+  var oldClip=scr.querySelector(".cliptok-video");
+  var clipTime=oldClip?oldClip.currentTime:0, clipWasPlaying=oldClip && !oldClip.paused;
   var html="";
   // status bar
   html+='<div class="ph-status"><span>'+phoneClock()+'</span><span class="ph-status-icons"><span class="ph-signal"><span></span><span></span><span></span><span></span></span><span class="ph-battery"><span class="ph-battery-fill"></span></span></span></div>';
@@ -15909,6 +15951,7 @@ function renderPhone(){
         html+='<button class="tt-card'+(seen?' seen':'')+'" data-item="'+it.id+'">'
           +'<div class="tt-card-bg">'+cliptokImage(it)+'</div><div class="tt-card-shade"></div>'
           +(seen?'<span class="tt-card-seen-badge">✓ reviewed</span>':'')
+          +'<span class="tt-play-label">▶ Open clip</span>'
           +'<div class="tt-card-rail"><span>❤️<small>'+fakeEngagement(it.id)+'</small></span><span>💬<small>'+fakeEngagement(it.id+"c")+'</small></span><span>↗<small>Share</small></span></div>'
           +'<div class="tt-card-info"><div class="tt-card-handle">'+it.source+'</div><div class="tt-card-caption">'+it.title+'</div><div class="tt-card-sound">Pretend clip</div></div>'
           +'</button>';
@@ -15943,14 +15986,12 @@ function renderPhone(){
         +'<div class="fb-post-text">'+it.title+'</div>'
         +'<div class="fb-post-img">'+chatterboxImage(it)+'</div></div>';
     } else if(phone.app==="video"){
-      html+='<div class="tt-card" style="height:260px;border-radius:0;cursor:default">'
-        +'<div class="tt-card-bg">'+cliptokImage(it)+'</div><div class="tt-card-shade"></div>'
-        +'<div class="tt-card-info" style="right:14px"><div class="tt-card-handle">'+it.source+'</div><div class="tt-card-caption">'+it.title+'</div></div></div>';
+      html+='<div class="tt-watch">'+cliptokImage(it,true)+'</div>';
     } else {
       html+='<div class="ph-detail-img">'+sceneImage(it.scene)+'</div>';
     }
     html+='<div class="ph-detail">';
-    if(phone.app!=="social" && phone.app!=="video"){
+    if(phone.app!=="social"){
       html+='<div class="ph-src">'+it.source+' <span>· '+it.handle+'</span></div>';
       html+='<div class="ph-detail-ttl">'+it.title+'</div>';
     }
@@ -16023,6 +16064,13 @@ function renderPhone(){
     html+=renderChatterboxDebate();
   }
   scr.innerHTML=html;
+  var newClip=scr.querySelector(".cliptok-video");
+  if(newClip && oldClip && newClip.dataset.clip===oldClip.dataset.clip){
+    newClip.addEventListener("loadedmetadata",function(){
+      if(clipTime>0 && clipTime<newClip.duration) newClip.currentTime=clipTime;
+      if(clipWasPlaying) newClip.play().catch(function(){});
+    },{once:true});
+  }
   // #playBody was just inserted fresh above — populate it the same way
   // tapping the old Detective device button used to (initPlay() shows the
   // results screen if S.play.done, otherwise starts a fresh round).
