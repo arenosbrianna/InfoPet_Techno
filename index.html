@@ -3362,9 +3362,9 @@ var GUARDIAN_HEALTHY_SNACKS = [
   { id:"gh3", icon:"🏷️", label:"A friend invites a new classmate to play.", tag:"community",
     reaction:{emoji:"🙂", line:"Thanks for the snack!"},
     tip:"A kind invite can help someone feel welcome." },
-  { id:"gh4", icon:"🕊️", label:"The class shares extra books for the reading corner.", tag:"community",
+  { id:"gh4", icon:"🕊️", label:"Neighbors read together at the library.", tag:"community",
     reaction:{emoji:"😊", line:"Thanks for the snack!"},
-    tip:"People can help by sharing things they are allowed to give." }
+    tip:"A reading group is a place to hear new stories and ask questions." }
 ];
 var GUARDIAN_TREAT_SNACKS = [
   { id:"gt1", icon:"💌", label:"A cartoon bird tries to bake a cake.", tag:"fun",
@@ -3375,21 +3375,21 @@ var GUARDIAN_TREAT_SNACKS = [
     tip:"You can use an idea and add your own move." }
 ];
 var GUARDIAN_JUNK_SNACKS = [
-  { id:"gj1", icon:"📢", label:"You won't believe what the school pet did. Click to see!", tag:"junk",
+  { id:"gj1", icon:"📢", label:"Click to see the secret room under our school!", tag:"junk",
     reaction:{emoji:"😬", line:"I want to check that first."},
-    tip:"That headline tries to make you click. Look for what the story actually says." },
-  { id:"gj2", icon:"🗯️", label:"Someone heard that our school is closed on Friday.", tag:"junk",
+    tip:"Look for a real school notice before you believe a big surprise." },
+  { id:"gj2", icon:"🗯️", label:"A post says our park will charge for swings. It has no source.", tag:"junk",
     reaction:{emoji:"😟", line:"I want to check that first."},
-    tip:"Check the school's own notice before you believe it." },
-  { id:"gj3", icon:"😡", label:"Shocking! One missed goal ruined the whole season!", tag:"junk",
+    tip:"Check with the park before passing the story along." },
+  { id:"gj3", icon:"😡", label:"Shocking! One muddy shoe ruined the whole school fair!", tag:"junk",
     reaction:{emoji:"😣", line:"I want to check that first."},
-    tip:"A loud title can make a small thing sound huge." },
-  { id:"gj4", icon:"🔁", label:"Tap to claim your free game prize right now!", tag:"junk",
+    tip:"A loud headline can make a small problem sound much bigger." },
+  { id:"gj4", icon:"🔁", label:"Tap to get a free bike before this post is gone!", tag:"junk",
     reaction:{emoji:"😕", line:"I want to check that first."},
-    tip:"Ask a trusted grown-up to help check an offer before you tap." },
-  { id:"gj5", icon:"🚩", label:"A post says the library will move. Nobody says how they know.", tag:"junk",
+    tip:"Ask a trusted grown-up to help check an offer that says to hurry." },
+  { id:"gj5", icon:"🚩", label:"A message says the new library has no books. Who sent it first?", tag:"junk",
     reaction:{emoji:"😤", line:"I want to check that first."},
-    tip:"Ask the library before you pass along the story." }
+    tip:"Ask the library before you repeat the message." }
 ];
 
 // ── FEED DOMAINS — media doesn't only happen on one social feed. From
@@ -3421,20 +3421,20 @@ var TV_TREAT_SNACKS=[
   { id:"tvt1", icon:"🌦️", label:"A friend posts a riddle about a banana.", tag:"fun",
     reaction:{emoji:"🙂", line:"Thanks for the snack!"},
     tip:"You can enjoy a riddle and take time to guess." },
-  { id:"tvt2", icon:"🐶", label:"A cat tries to fit in a tiny box.", tag:"fun",
+  { id:"tvt2", icon:"🐶", label:"A cartoon duck tries to put on rain boots.", tag:"fun",
     reaction:{emoji:"🥹", line:"Thanks for the snack!"},
-    tip:"Funny clips can be fun to watch." }
+    tip:"A make-believe show can be silly and fun." }
 ];
 var TV_JUNK_SNACKS=[
-  { id:"tvj1", icon:"🔴", label:"Shocking news! No child likes the new game!", tag:"junk",
+  { id:"tvj1", icon:"🔴", label:"Click now! A cartoon dragon has a real secret for you!", tag:"junk",
     reaction:{emoji:"😑", line:"I want to check that first."},
-    tip:"A post cannot speak for every child without asking them." },
-  { id:"tvj2", icon:"💊", label:"Click now to see the secret toy nobody wants you to find!", tag:"junk",
+    tip:"A big promise can be there just to make you watch." },
+  { id:"tvj2", icon:"💊", label:"A TV ad says these shoes make the fastest runner every time.", tag:"junk",
     reaction:{emoji:"🙄", line:"I want to check that first."},
-    tip:"A secret and a rush can be tricks to make you tap." },
-  { id:"tvj3", icon:"😱", label:"A copied message says class starts late. It has no date.", tag:"junk",
+    tip:"Ask what the ad can show you before you trust the promise." },
+  { id:"tvj3", icon:"😱", label:"Shocking! Nobody likes the new cartoon!", tag:"junk",
     reaction:{emoji:"😨", line:"I want to check that first."},
-    tip:"Look for the date and check with the school." }
+    tip:"One loud review cannot tell you what everybody thinks." }
 ];
 var SCHOOL_HEALTHY_SNACKS=[
   { id:"sch1", icon:"✅", label:"The school office posts the new lunch menu.", tag:"reliable",
@@ -3443,109 +3443,135 @@ var SCHOOL_HEALTHY_SNACKS=[
   { id:"sch2", icon:"📚", label:"A coach shows a slow replay of a goal.", tag:"learning",
     reaction:{emoji:"🤓", line:"Thanks for the snack!"},
     tip:"A replay can help you check what happened." },
-  { id:"sch3", icon:"🎓", label:"A class shows how it helped a bean plant grow.", tag:"learning",
+  { id:"sch3", icon:"🎓", label:"A teacher shows how to measure a desk with a ruler.", tag:"learning",
     reaction:{emoji:"🧐", line:"Thanks for the snack!"},
-    tip:"Look for what the class did and what it saw." }
+    tip:"You can check your work by measuring it again." }
 ];
 var SCHOOL_TREAT_SNACKS=[
-  { id:"sct1", icon:"🚌", label:"A made-up story about a talking carrot.", tag:"fun",
+  { id:"sct1", icon:"🚌", label:"The class makes a funny puppet show at lunch.", tag:"fun",
     reaction:{emoji:"😄", line:"Thanks for the snack!"},
-    tip:"Make-believe is fun when everyone knows it is pretend." },
-  { id:"sct2", icon:"🎤", label:"A short dance to an upbeat song.", tag:"fun",
+    tip:"A pretend story can be fun to watch." },
+  { id:"sct2", icon:"🎤", label:"A friend draws a smile on a paper lunch bag.", tag:"fun",
     reaction:{emoji:"🎉", line:"Thanks for the snack!"},
-    tip:"A dance can be fun even if you do not get every move right." }
+    tip:"You can make art out of things you already have." }
 ];
 var SCHOOL_JUNK_SNACKS=[
-  { id:"scj1", icon:"🙋", label:"The most terrifying rain ever! Tell everyone!", tag:"junk",
+  { id:"scj1", icon:"🙋", label:"Click to see the test answers your teacher hid!", tag:"junk",
     reaction:{emoji:"😕", line:"I want to check that first."},
-    tip:"Check the weather first. You can leave a scary post unshared." },
-  { id:"scj2", icon:"🤖", label:"Free prize! Send your login code to get it!", tag:"junk",
+    tip:"Skip the post. A teacher or friend can help you practice." },
+  { id:"scj2", icon:"🤖", label:"A post says art class is canceled. The date is cut off.", tag:"junk",
     reaction:{emoji:"😬", line:"I want to check that first."},
-    tip:"Keep login codes private. Show the message to a grown-up." },
-  { id:"scj3", icon:"📋", label:"A picture says the park is closed. There is no note from the park.", tag:"junk",
+    tip:"Check the class schedule or ask the teacher." },
+  { id:"scj3", icon:"📋", label:"Shocking! Everyone got in trouble at recess!", tag:"junk",
     reaction:{emoji:"😅", line:"I want to check that first."},
-    tip:"Look at the park's own site or ask someone who works there." }
+    tip:"A loud post may leave out what really happened." }
 ];
 var AI_HEALTHY_SNACKS=[
   { id:"aih1", icon:"🔗", label:"The game maker shows what changed in the new version.", tag:"reliable",
     reaction:{emoji:"🙂", line:"Thanks for the snack!"},
     tip:"Check the game maker for changes to its own game." },
-  { id:"aih2", icon:"🤷", label:"A bird book shows why penguins are birds.", tag:"learning",
+  { id:"aih2", icon:"🤷", label:"An AI suggests a story title. A child writes their own story.", tag:"learning",
     reaction:{emoji:"😌", line:"Thanks for the snack!"},
-    tip:"A book can show you clues like feathers and eggs." },
-  { id:"aih3", icon:"🧠", label:"A cooking video shows how to measure one cup.", tag:"learning",
+    tip:"You can use a tool for ideas and still make the story yours." },
+  { id:"aih3", icon:"🧠", label:"A teacher checks an AI answer in a bird book.", tag:"learning",
     reaction:{emoji:"🤓", line:"Thanks for the snack!"},
-    tip:"Clear steps make it easier to try something with a grown-up." }
+    tip:"Check an important AI answer with a person or a book you trust." }
 ];
-var AI_TREAT_SNACKS=[
-  { id:"ait1", icon:"📝", label:"Draw a bird with a silly hat.", tag:"creative",
-    reaction:{emoji:"😄", line:"Thanks for the snack!"},
-    tip:"It is fine to make up a picture for fun. Say it is art if you share it." }
+var AI_TREAT_SNACKS = [
+  {
+    id: "ait1",
+    icon: "📝",
+    label: "Make up a comic with a robot that waters plants.",
+    tag: "creative",
+    reaction: {"emoji":"😄","line":"Thanks for the snack!"},
+    tip: "A robot can be a fun character in your own story."
+  },
+  {
+    id: "ait2",
+    icon: "🖍️",
+    tag: "creative",
+    label: "Draw a computer helper with wheels and a funny hat.",
+    reaction: {"emoji":"😊","line":"Thanks for the snack!"},
+    tip: "You can make up a character and give it a job in your story."
+  }
 ];
 var AI_JUNK_SNACKS=[
-  { id:"aij1", icon:"🌀", label:"Shocking! This player is the worst in the whole world!", tag:"junk",
+  { id:"aij1", icon:"🌀", label:"Click to see the AI trick that does every puzzle for you!", tag:"junk",
     reaction:{emoji:"😵", line:"I want to check that first."},
-    tip:"One mean post does not tell you how someone really plays." },
-  { id:"aij2", icon:"📄", label:"Click for a secret trick that makes any test easy!", tag:"junk",
+    tip:"Pause when a title promises more than it can show." },
+  { id:"aij2", icon:"📄", label:"An AI says a cat can breathe under water. It gives no clue.", tag:"junk",
     reaction:{emoji:"😨", line:"I want to check that first."},
-    tip:"A big promise is a reason to stop and check." },
-  { id:"aij3", icon:"🙌", label:"Someone says the fair is free. They do not show the real notice.", tag:"junk",
+    tip:"Check an animal book or ask a teacher before you believe it." },
+  { id:"aij3", icon:"🙌", label:"Shocking! AI says nobody needs to learn to draw!", tag:"junk",
     reaction:{emoji:"😕", line:"I want to check that first."},
-    tip:"Ask the people running the fair what needs a ticket." }
+    tip:"AI can give an opinion. You can still practice and enjoy drawing." }
 ];
 var FRIENDS_HEALTHY_SNACKS=[
   { id:"frh1", icon:"🔍", label:"The town puts up a notice for the new bike path.", tag:"reliable",
     reaction:{emoji:"🙂", line:"Thanks for the snack!"},
     tip:"Read the notice to find out where and when it opens." },
-  { id:"frh2", icon:"🤝", label:"Neighbors post a time to clean the park.", tag:"community",
+  { id:"frh2", icon:"🤝", label:"A friend asks before sharing a group picture.", tag:"community",
     reaction:{emoji:"😌", line:"Thanks for the snack!"},
-    tip:"Check where and when to meet with a grown-up." }
+    tip:"Ask people before posting pictures of them." }
 ];
 var FRIENDS_TREAT_SNACKS=[
-  { id:"frt1", icon:"😂", label:"A joke about a sheep in a raincoat.", tag:"fun",
+  { id:"frt1", icon:"😂", label:"A friend sends a joke about a frog's big backpack.", tag:"fun",
     reaction:{emoji:"😄", line:"Thanks for the snack!"},
-    tip:"A joke can make you laugh without having to be true." },
-  { id:"frt2", icon:"💬", label:"A puppy chases a leaf on a windy day.", tag:"fun",
+    tip:"Jokes can be fun without having to be true." },
+  { id:"frt2", icon:"💬", label:"A friend shows a drawing of a fluffy cloud shaped like a rabbit.", tag:"fun",
     reaction:{emoji:"🥰", line:"Thanks for the snack!"},
-    tip:"Enjoy the clip. You can take a break when you want." }
+    tip:"You can tell a friend what you like about their picture." }
 ];
 var FRIENDS_JUNK_SNACKS=[
-  { id:"frj1", icon:"🗣️", label:"Shocking! A toy shop will shut every park!", tag:"junk",
+  { id:"frj1", icon:"🗣️", label:"Tap to claim a prize that says it came from a friend!", tag:"junk",
     reaction:{emoji:"😟", line:"I want to check that first."},
-    tip:"A big claim needs a good source, not just a loud title." },
-  { id:"frj2", icon:"👀", label:"You won't believe what the school pet did. Click to see!", tag:"junk",
+    tip:"Ask your friend if they sent it. Get help from a grown-up if the link looks odd." },
+  { id:"frj2", icon:"👀", label:"A chat says a friend broke a toy. Nobody saw it happen.", tag:"junk",
     reaction:{emoji:"😬", line:"I want to check that first."},
-    tip:"That headline tries to make you click. Look for what the story actually says." },
-  { id:"frj3", icon:"🤐", label:"Someone heard that our school is closed on Friday.", tag:"junk",
+    tip:"Ask what happened before you pass along the story." },
+  { id:"frj3", icon:"🤐", label:"Shocking! One bad pass cost the team every game!", tag:"junk",
     reaction:{emoji:"😕", line:"I want to check that first."},
-    tip:"Check the school's own notice before you believe it." }
+    tip:"One moment cannot tell you how someone played all season." }
 ];
 var COMMUNITY_HEALTHY_SNACKS=[
-  { id:"cmh1", icon:"📋", label:"The school posts the time of the book fair.", tag:"reliable",
+  { id:"cmh1", icon:"📋", label:"The town posts a date for planting flowers in the park.", tag:"reliable",
     reaction:{emoji:"🙂", line:"Thanks for the snack!"},
-    tip:"Check with the school for news about school events." },
-  { id:"cmh2", icon:"🧑", label:"A friend gives kind advice on your drawing.", tag:"community",
+    tip:"Check the town's own notice for the time and place." },
+  { id:"cmh2", icon:"🧑", label:"The garden club thanks everyone who brought seeds.", tag:"community",
     reaction:{emoji:"❤️", line:"Thanks for the snack!"},
-    tip:"A clear tip can help you choose what to try next." },
-  { id:"cmh3", icon:"📅", label:"A class thanks the people who helped at the fair.", tag:"community",
+    tip:"Give people credit when they help." },
+  { id:"cmh3", icon:"📅", label:"Neighbors share their extra art supplies at a town swap.", tag:"community",
     reaction:{emoji:"😊", line:"Thanks for the snack!"},
-    tip:"Say who helped so everyone gets credit." }
+    tip:"Sharing things you are allowed to give can help others." }
 ];
-var COMMUNITY_TREAT_SNACKS=[
-  { id:"cmt1", icon:"🎡", label:"A paper frog jumps across a desk.", tag:"fun",
-    reaction:{emoji:"🎉", line:"Thanks for the snack!"},
-    tip:"It is fun to see what people make." }
+var COMMUNITY_TREAT_SNACKS = [
+  {
+    id: "cmt1",
+    icon: "🎡",
+    label: "A park group draws a chalk maze on the path.",
+    tag: "fun",
+    reaction: {"emoji":"🎉","line":"Thanks for the snack!"},
+    tip: "You can make up games to play with friends."
+  },
+  {
+    id: "cmt2",
+    icon: "🪁",
+    tag: "fun",
+    label: "Children fly bright kites at a park picnic.",
+    reaction: {"emoji":"😊","line":"Thanks for the snack!"},
+    tip: "A short clip can be a fun way to see what people do together."
+  }
 ];
 var COMMUNITY_JUNK_SNACKS=[
-  { id:"cmj1", icon:"📎", label:"Shocking! One missed goal ruined the whole season!", tag:"junk",
+  { id:"cmj1", icon:"📎", label:"Click now! A secret tunnel will open under the park!", tag:"junk",
     reaction:{emoji:"😨", line:"I want to check that first."},
-    tip:"A loud title can make a small thing sound huge." },
-  { id:"cmj2", icon:"⚠️", label:"Tap to claim your free game prize right now!", tag:"junk",
+    tip:"Look for a notice from the people who look after the park." },
+  { id:"cmj2", icon:"⚠️", label:"A message says the town pool is closed all summer. It has no date.", tag:"junk",
     reaction:{emoji:"😟", line:"I want to check that first."},
-    tip:"Ask a trusted grown-up to help check an offer before you tap." },
-  { id:"cmj3", icon:"🗯️", label:"A post says the library will move. Nobody says how they know.", tag:"junk",
+    tip:"Check the pool's own hours or ask a grown-up to help." },
+  { id:"cmj3", icon:"🗯️", label:"Shocking! One loud bell scared everyone out of the park!", tag:"junk",
     reaction:{emoji:"😕", line:"I want to check that first."},
-    tip:"Ask the library before you pass along the story." }
+    tip:"A post can make a small event sound bigger than it was." }
 ];
 
 var PLAY_QS = [
@@ -7949,7 +7975,6 @@ function pickRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 // not a once-a-day session) — plain pickRandom() there meant the exact
 // same snack could show up two or three taps in a row. Draws from a
 // shuffle bag instead, so a pool cycles through fully before repeating.
-function pickNoRepeat(arr, bagKey){ return drawFromBag(bagKey, arr, 1)[0]; }
 function isHatchling(){ return stageIndex()===1; }
 // The feed's content grows up with the pet — same idea as everything else
 // in the game (Clean, evolution, etc.), just applied to what shows up on
@@ -7973,45 +7998,38 @@ var FEED_DOMAIN_POOLS={
   community:{ healthy:COMMUNITY_HEALTHY_SNACKS, treat:COMMUNITY_TREAT_SNACKS, junk:COMMUNITY_JUNK_SNACKS }
 };
 function buildSnackTray(){
-  // A picked non-social domain (TV/School/AI/Friends/Community) overrides
-  // the age-tiered Social Feed pools entirely — those five are flat, one
-  // pool each, not tiered by stage.
   var domain=S.feed.domain;
+  var tray;
   if(domain && FEED_DOMAIN_POOLS[domain]){
-    var dp=FEED_DOMAIN_POOLS[domain];
-    var dTray=[
-      pickNoRepeat(dp.healthy,"feed:"+domain+":h"), pickNoRepeat(dp.healthy,"feed:"+domain+":h"),
-      pickNoRepeat(dp.treat,"feed:"+domain+":t"), pickNoRepeat(dp.treat,"feed:"+domain+":t"),
-      pickNoRepeat(dp.junk,"feed:"+domain+":j"), pickNoRepeat(dp.junk,"feed:"+domain+":j")
-    ];
-    for(var k=dTray.length-1;k>0;k--){ var m=Math.floor(Math.random()*(k+1)); var tmp2=dTray[k]; dTray[k]=dTray[m]; dTray[m]=tmp2; }
-    return dTray;
-  }
-  var tier=feedTier();
-  var healthy, treat, junk;
-  if(tier==="hatchling"){
-    healthy=[pickNoRepeat(BABY_HEALTHY_SNACKS,"feed:baby:h"), pickNoRepeat(BABY_HEALTHY_SNACKS,"feed:baby:h")];
-    treat=[pickNoRepeat(BABY_TREAT_SNACKS,"feed:baby:t"), pickNoRepeat(BABY_TREAT_SNACKS,"feed:baby:t")];
-    junk=[pickNoRepeat(BABY_JUNK_SNACKS,"feed:baby:j"), pickNoRepeat(BABY_JUNK_SNACKS,"feed:baby:j")];
-  } else if(tier==="thinker"){
-    healthy=[pickNoRepeat(THINKER_HEALTHY_SNACKS,"feed:thinker:h"), pickNoRepeat(THINKER_HEALTHY_SNACKS,"feed:thinker:h")];
-    treat=[pickNoRepeat(TREAT_SNACKS,"feed:treat"), pickNoRepeat(TREAT_SNACKS,"feed:treat")];
-    junk=[pickNoRepeat(THINKER_JUNK_SNACKS,"feed:thinker:j"), pickNoRepeat(THINKER_JUNK_SNACKS,"feed:thinker:j")];
-  } else if(tier==="guardian"){
-    healthy=[pickNoRepeat(GUARDIAN_HEALTHY_SNACKS,"feed:guardian:h"), pickNoRepeat(GUARDIAN_HEALTHY_SNACKS,"feed:guardian:h")];
-    treat=[pickNoRepeat(GUARDIAN_TREAT_SNACKS,"feed:guardian:t"), pickNoRepeat(GUARDIAN_TREAT_SNACKS,"feed:guardian:t")];
-    junk=[pickNoRepeat(GUARDIAN_JUNK_SNACKS,"feed:guardian:j"), pickNoRepeat(GUARDIAN_JUNK_SNACKS,"feed:guardian:j")];
+    var pool=FEED_DOMAIN_POOLS[domain];
+    tray=drawFromBag("feed:"+domain+":h",pool.healthy,2)
+      .concat(drawFromBag("feed:"+domain+":t",pool.treat,2),drawFromBag("feed:"+domain+":j",pool.junk,2));
   } else {
-    var isRare = Math.random() < 0.12;
-    healthy = isRare
-      ? [pickNoRepeat(RARE_SNACKS,"feed:rare"), pickNoRepeat(HEALTHY_SNACKS,"feed:healthy")]
-      : [pickNoRepeat(HEALTHY_SNACKS,"feed:healthy"), pickNoRepeat(HEALTHY_SNACKS,"feed:healthy")];
-    treat = [pickNoRepeat(TREAT_SNACKS,"feed:treat"), pickNoRepeat(TREAT_SNACKS,"feed:treat")];
-    junk = [pickNoRepeat(JUNK_SNACKS,"feed:junk"), pickNoRepeat(JUNK_SNACKS,"feed:junk")];
+    var tier=feedTier();
+    var healthy, treat, junk;
+    if(tier==="hatchling"){
+      healthy=drawFromBag("feed:baby:h",BABY_HEALTHY_SNACKS,2);
+      treat=drawFromBag("feed:baby:t",BABY_TREAT_SNACKS,2);
+      junk=drawFromBag("feed:baby:j",BABY_JUNK_SNACKS,2);
+    } else if(tier==="thinker"){
+      healthy=drawFromBag("feed:thinker:h",THINKER_HEALTHY_SNACKS,2);
+      treat=drawFromBag("feed:treat",TREAT_SNACKS,2);
+      junk=drawFromBag("feed:thinker:j",THINKER_JUNK_SNACKS,2);
+    } else if(tier==="guardian"){
+      healthy=drawFromBag("feed:guardian:h",GUARDIAN_HEALTHY_SNACKS,2);
+      treat=drawFromBag("feed:guardian:t",GUARDIAN_TREAT_SNACKS,2);
+      junk=drawFromBag("feed:guardian:j",GUARDIAN_JUNK_SNACKS,2);
+    } else {
+      var isRare=Math.random()<0.12;
+      healthy=isRare
+        ? drawFromBag("feed:rare",RARE_SNACKS,1).concat(drawFromBag("feed:healthy",HEALTHY_SNACKS,1))
+        : drawFromBag("feed:healthy",HEALTHY_SNACKS,2);
+      treat=drawFromBag("feed:treat",TREAT_SNACKS,2);
+      junk=drawFromBag("feed:junk",JUNK_SNACKS,2);
+    }
+    tray=healthy.concat(treat,junk);
   }
-  var tray = healthy.concat(treat,junk);
-  for(var i=tray.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=tray[i]; tray[i]=tray[j]; tray[j]=tmp; }
-  return tray;
+  return shuffledSlice(tray,tray.length);
 }
 
 // Domain choice only applies once the pet is old enough to be exploring
@@ -11656,10 +11674,10 @@ var INVESTIGATE_CLAIMS = [
       {
         key: "ai",
         icon: "🤖",
-        name: "AI answer",
+        name: "An old notice",
         grade: "bad",
-        said: "‘Yes, I'm sure!’ The AI shows no source.",
-        note: "AI can sound sure even when it got the answer wrong."
+        said: "Last month's notice listed the pool's hours. It says nothing about today.",
+        note: "Check the date to see whether a notice still answers your question."
       }
     ],
     synthesis: "The pool's notice says it is closed for cleaning. Check the first source before sharing."
