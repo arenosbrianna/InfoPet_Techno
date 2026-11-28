@@ -2484,11 +2484,6 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
 }
 .prac-note{ font-size:10px; opacity:0.7; margin-left:4px; }
 
-body:has(#parentGateOverlay.show,#parentSettingsOverlay.show,#educatorOverlay.show,#resetConfirmOverlay.show) .reading-help{display:none}
-.reading-help{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));z-index:6200;text-align:right;max-width:min(270px,85vw)}
-.reading-help button{min-height:44px;padding:7px 13px;border:2px solid var(--clean-col);border-radius:999px;background:var(--bg);color:var(--text);font:700 15px var(--font-body);cursor:pointer}
-.reading-help p:not(:empty){margin:5px 0;padding:7px;background:var(--bg);color:var(--text);border-radius:8px;font-size:14px}
-.reading-help p:empty{margin:0}
 .activity-concept,.explain,.snack-tip,.ph-detail-body,.br-hint{font-size:clamp(14px,2.4vw,16px);line-height:1.5}
 </style>
 </head>
@@ -2514,11 +2509,6 @@ body:has(#parentGateOverlay.show,#parentSettingsOverlay.show,#educatorOverlay.sh
 })();
 </script>
 <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
-<div class="reading-help" id="readingHelp">
-  <button id="readScreenButton" type="button" aria-pressed="false">🔊 Read aloud</button>
-  <p id="readingStatus" role="status"></p>
-</div>
-
 <!-- FIRST-TIME INTRO TUTORIAL (Step 1) — only shown once, ever, on a
      visitor's very first load. Gated by a localStorage flag so closing
      and reopening the app later never shows it again. -->
@@ -4361,75 +4351,6 @@ var parentGateOverlay=document.getElementById("parentGateOverlay");
 if(parentGateOverlay) parentGateOverlay.onclick=function(e){ if(e.target===parentGateOverlay) closeParentGate(); };
 var parentSettingsOverlay=document.getElementById("parentSettingsOverlay");
 if(parentSettingsOverlay) parentSettingsOverlay.onclick=function(e){ if(e.target===parentSettingsOverlay) closeParentSettings(); };
-var readingHelp=document.getElementById("readingHelp");
-var readingButton=document.getElementById("readScreenButton");
-var readingStatus=document.getElementById("readingStatus");
-var readingUtterance=null;
-
-function stopReading(){
-  if(readingUtterance && window.speechSynthesis) window.speechSynthesis.cancel();
-  readingUtterance=null;
-  readingButton.textContent="🔊 Read aloud";
-  readingButton.setAttribute("aria-pressed","false");
-  readingStatus.textContent="";
-}
-
-function readingText(){
-  if(document.querySelector("#introOverlay.show")){
-    return document.getElementById("introText").dataset.readingText||"";
-  }
-  var selectors=[
-    "#ceremony.show .cer-card","#questModal.show .quest","#helpModal.show #helpModalBody",
-    "#growthStagesModal.show #growthStagesBody","#phone.show #phoneScreen",
-    "#journalModal.show .log-list","#deviceStats.show .stats-panel:not(.hidden)",
-    "[id^='mode-']:not(.hidden)"
-  ];
-  var root=selectors.map(function(selector){ return document.querySelector(selector); }).find(function(element){
-    return element && element.getClientRects().length && getComputedStyle(element).visibility!=="hidden";
-  });
-  if(!root) return "Look after your pet. Open the menu to Feed, Clean, or Explore.";
-  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  var parts=[];
-  while(walker.nextNode()){
-    var node=walker.currentNode, element=node.parentElement;
-    if(!element || !element.getClientRects().length || getComputedStyle(element).visibility==="hidden" ||
-       element.closest("[hidden],[aria-hidden='true'],script,style,textarea,input,select,.close-btn,.ach-close")) continue;
-    var text=node.textContent.trim();
-    if(text && /[a-z]/i.test(text)) parts.push(text);
-  }
-  return parts.join(". ").replace(/([.!?])\. /g,"$1 ");
-}
-
-readingButton.addEventListener("click",function(event){
-  event.stopPropagation();
-  if(readingUtterance){ stopReading(); return; }
-  if(!window.speechSynthesis || typeof window.SpeechSynthesisUtterance!=="function"){
-    readingStatus.textContent="This browser cannot read aloud. Ask a grown-up to read with you.";
-    return;
-  }
-  var text=readingText();
-  if(!text) return;
-  var speech=new window.SpeechSynthesisUtterance(text);
-  speech.lang="en-US";
-  speech.rate=.85;
-  var voices=window.speechSynthesis.getVoices();
-  var voice=voices.find(function(candidate){ return candidate.localService && /^en/i.test(candidate.lang); });
-  if(voice) speech.voice=voice;
-  speech.onend=function(){ if(readingUtterance===speech) stopReading(); };
-  speech.onerror=function(){
-    if(readingUtterance!==speech) return;
-    stopReading();
-    readingStatus.textContent="Read-aloud could not start. Ask a grown-up to read with you.";
-  };
-  readingUtterance=speech;
-  readingButton.textContent="■ Stop reading";
-  readingButton.setAttribute("aria-pressed","true");
-  window.speechSynthesis.speak(speech);
-});
-document.addEventListener("click",function(event){
-  if(!readingHelp.contains(event.target) && readingUtterance) stopReading();
-},true);
-
 var parentLanguageSelect=document.getElementById("parentLanguageSelect");
 if(parentLanguageSelect) parentLanguageSelect.onchange=function(){
   S.custom.language=parentLanguageSelect.value==="fil"?"fil":"en";
@@ -4987,7 +4908,7 @@ var STAGE_REQUIRE_LIST = {
     {key:"curiosity", label:"Curiosity",              need:20, get:function(){ return (S.life.stats&&S.life.stats.curiosity)||0; },
       how:"Grows from curious moments as a Hatchling — asking questions, noticing new things, trying a mode for the first time."},
     // Uses the lifetime S.explore.visited list (never resets day to day),
-    // not S.explore.hatchLocs (that one's the *daily* 2-visit cap). A
+    // not S.explore.hatchLocs (which records today's visited places). A
     // Hatchling only needs one location a day for its daily mission (see
     // HATCHLING_DISCOVER_POOL); the walk into Explorer asks for any two of
     // the three (Home, Park, Library) — deliberately the shortest gate in
@@ -10526,7 +10447,7 @@ function initExplore(){
 }
 
 // ── HATCHLING: "LITTLE WORLD" ────────────────────────────────
-// Three tiny places, one visit a day. No right/wrong, no verification —
+// Hatchlings can visit each place once a day. No right/wrong, no verification —
 // the pet just notices things, asks about them, and tries them. Curiosity
 // and learning, without turning it into school.
 // 25 scenarios total across the three places (9 Home + 9 Library + 7 Park
@@ -10900,26 +10821,24 @@ var HATCHLING_HOME_LINES={
   park:["I met someone who said the moon is made of cheese!","I made a new friend today!"],
   library:["Why does this happen? I want to know everything!","I tried turning the pages all by myself!"]
 };
-var HATCH_DAILY_VISITS = 2; // a curious hatchling gets two little trips a day, not just one
 function initHatchlingWorld(){
   var body=document.getElementById("exploreBody"); if(!body) return;
   if(S.explore.scene){ S.explore.scene=null; drawPet(); } // back at the map — no encounter to illustrate right now
   var sameDay=S.explore.hatchDay===S.v4.day;
   var locsToday=sameDay ? (S.explore.hatchLocs||[]) : [];
-  var visitsLeft=Math.max(0, HATCH_DAILY_VISITS-locsToday.length);
-  body.innerHTML="<p class='explain'>"+petName()+" can wander to "+(visitsLeft===1?"one more little place":visitsLeft+" little places")+" today.</p>"
-    +(visitsLeft<=0?"<p class='home-tally' style='text-align:center'>Already explored today — back tomorrow for somewhere new!</p>":"")
+  var visitsLeft=HATCHLING_WORLD_ORDER.filter(function(key){ return locsToday.indexOf(key)<0; }).length;
+  var message=visitsLeft===0?"You visited every place today!":visitsLeft===1?"One place left to visit today.":visitsLeft+" places left to visit today.";
+  body.innerHTML="<p class='explain'>"+message+"</p>"
     +"<div class='explore-row' id='exploreGrid'></div>";
   var grid=document.getElementById("exploreGrid");
   HATCHLING_WORLD_ORDER.forEach(function(key){
     var loc=HATCHLING_WORLD[key];
     var been=locsToday.indexOf(key)>=0;
-    var locked=been || visitsLeft<=0;
-    var card=document.createElement("button"); card.className="explore-card"+(locked?" been":"");
+    var card=document.createElement("button"); card.className="explore-card"+(been?" been":"");
     card.style.setProperty("--loc-color", loc.color);
-    card.innerHTML="<span class='explore-card-ic'>"+loc.icon+"</span><span class='explore-card-nm'>"+loc.name+"</span>"+(locked?"<span class='explore-card-been'>back tomorrow</span>":"");
+    card.innerHTML="<span class='explore-card-ic'>"+loc.icon+"</span><span class='explore-card-nm'>"+loc.name+"</span>"+(been?"<span class='explore-card-been'>✓ Visited today</span>":"");
     card.onclick=function(){
-      if(locked){ setThought(been?"Already visited that one today — try somewhere else!":"That's enough wandering for today — back tomorrow!"); return; }
+      if(been){ setThought("You already visited this place today."); return; }
       initHatchlingLocation(key);
     };
     grid.appendChild(card);
@@ -17207,9 +17126,6 @@ function runTutorialStep(i){
   var phases = step.phases || [{ text: step.text, target: step.target, before: step.before }];
   function runPhase(pIdx){
     var phase = phases[pIdx];
-    textEl.dataset.readingText=Array.isArray(phase.text)?phase.text.map(function(part){
-      return typeof part==="string"?part:part.text;
-    }).join(""):phase.text;
     // Guard listener: attached immediately (synchronously, before before()/
     // measurement even start), so there is no gap where a tap can fall
     // through the transparent/spotlight overlay to the app's own "tap
