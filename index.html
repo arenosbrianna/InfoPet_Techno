@@ -2228,6 +2228,13 @@ body:not(.web-mode) .journal-book .journal-close {
 
 /* ── CLIPTOK → TikTok-style vertical feed ── */
 .tt-feed{ display:flex; flex-direction:column; gap:10px; padding:10px; scroll-snap-type:y proximity; }
+/* The phone's practice clips use short loops of the game's own pictures. */
+.cliptok-scenes,.cliptok-scenes > span{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.cliptok-scenes > span > svg{width:100%;height:100%;object-fit:cover}
+.cliptok-scenes > span > strong{position:absolute;top:14px;left:12px;right:44px;padding:6px;border-radius:8px;background:#171233;color:#fff;font:700 15px/1.3 var(--font-body)}
+.cliptok-scenes > span + span{animation:practiceClip 6s steps(1,end) infinite}
+@keyframes practiceClip{0%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cliptok-scenes > span + span{animation:none;opacity:0}}
 .tt-card{ display:block; position:relative; width:100%; height:400px; border-radius:14px; overflow:hidden; background:#000; border:none; padding:0; cursor:pointer; scroll-snap-align:start; }
 .tt-card.seen{ opacity:.55; }
 .tt-card-bg{ position:absolute; inset:0; }
@@ -2705,16 +2712,16 @@ body.junior-reading .soap-scrub-spot{min-height:0}
               <div class="algo-panel">
                 <div class="imm-head" style="margin-bottom:6px">
                   <div>
-                    <p class="imm-label">🎯 Verification Practice · how consistently you've practiced evaluating what deserves trust</p>
+                    <p class="imm-label">🎯 Checking stories</p>
                     <p class="imm-sub" id="trustSub">Still learning</p>
                   </div>
                   <div class="imm-big"><span id="trustPct">50</span><span class="imm-unit">%</span></div>
                 </div>
                 <div class="imm-meter"><div class="imm-fill" id="trustFill" style="width:50%"></div></div>
-                <p class="imm-note" style="margin-top:8px">Trust isn't about believing everything, or nothing — it's about learning who and what deserves it.</p>
-                <p class="imm-note" style="margin-top:2px;opacity:.75">A practice score from InfoPet's own scenarios — not a real-world guarantee.</p>
+                <p class="imm-note" style="margin-top:8px">Look for clues before you trust a story.</p>
+                <p class="imm-note" style="margin-top:2px;opacity:.75">This score is for practice in the game.</p>
               </div>
-              <p class="stat-bars-label">Development</p>
+              <p class="stat-bars-label">Skills you practice</p>
               <div class="stat-bars" id="statBars"></div>
             </div>
 
@@ -2735,14 +2742,14 @@ body.junior-reading .soap-scrub-spot{min-height:0}
                     <p class="cp-label" id="cpLabel">0 GP · 15 to Hatchling</p>
                     <div class="cp-bar-track"><div class="cp-bar-fill" id="cpBarFill"></div></div>
                     <div class="evo-checklist" id="evoChecklist"></div>
-                    <p class="growth-note" id="growthNote">Your pet grows through <strong>practice, not time</strong> — Growth Points move it forward, but real demonstrated habits are what actually unlock the next stage.</p>
+                    <p class="growth-note" id="growthNote">Earn Growth Points by playing. The list shows what to try next.</p>
                   </section>
                 </div>
                 <div class="swipe-card">
                   <div class="profile-card">
-                    <p class="dash-title" style="margin-bottom:8px">🥗 Information Diet — what kind of information you feed</p>
+                    <p class="dash-title" style="margin-bottom:8px">🥗 What your pet has read</p>
                     <div class="diet-meter-wrap" id="profileDietMeter"></div>
-                    <p style="font-size:11px;color:var(--text-muted);margin:6px 0 0">These are purpose, not a trust score — a Community story or a Fun meme can be just as accurate as anything else. Junk (tracked separately, not shown as a slice here) is what actually costs Verification Practice.</p>
+                    <p style="font-size:11px;color:var(--text-muted);margin:6px 0 0">This shows the kinds of snacks you picked. A fun snack can be a good choice too.</p>
                     <div id="profileDietInsight"></div>
                   </div>
                 </div>
@@ -2815,7 +2822,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
         <span class="activity-icon">🍽️</span>
         <div class="activity-titles">
           <p class="activity-name">Feed</p>
-          <p class="activity-concept" id="feedConcept"><strong style="color:var(--feed-col)">Your mind becomes what you consume.</strong> Before you take something in, ask: would you really want to believe this?</p>
+          <p class="activity-concept" id="feedConcept"><strong style="color:var(--feed-col)">What you read can change how you think.</strong> Ask if the story makes sense before you feed it to your pet.</p>
         </div>
       </div>
       <div class="activity-body" id="feedBody"></div>
@@ -2839,7 +2846,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
         <span class="activity-icon">💊</span>
         <div class="activity-titles">
           <p class="activity-name">Rethink</p>
-          <p class="activity-concept" id="healConcept"><strong style="color:var(--heal-col)">Can I change my mind?</strong> If you've fed InfoPet something false elsewhere, it's stuck in its head — talk it through, don't just quiz it.</p>
+          <p class="activity-concept" id="healConcept"><strong style="color:var(--heal-col)">Can I change my mind?</strong> Look at the clues together. You can change your mind when you learn something new.</p>
         </div>
       </div>
       <div class="activity-body" id="healBody"></div>
@@ -2851,7 +2858,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
         <span class="activity-icon">📚</span>
         <div class="activity-titles">
           <p class="activity-name">Learn <span class="villain-tag">📖 Concept Library</span></p>
-          <p class="activity-concept"><strong style="color:var(--train-col)">Knowledge takes away the power to fool you.</strong> Browse real terms — deepfakes, disinformation, echo chambers and more — and see the plain definition and a real example for each.</p>
+          <p class="activity-concept"><strong style="color:var(--train-col)">Learn words that help you check a story.</strong> Read a short meaning and try an example.</p>
         </div>
       </div>
       <div class="activity-body" id="trainBody"></div>
@@ -2863,7 +2870,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
         <span class="activity-icon">🚶</span>
         <div class="activity-titles">
           <p class="activity-name">Explore</p>
-          <p class="activity-concept" id="exploreConcept"><strong style="color:#4dd8a0">The world isn't only online.</strong> Take your pet somewhere real — every place teaches something different.</p>
+          <p class="activity-concept" id="exploreConcept"><strong style="color:#4dd8a0">Where should we go?</strong> Visit a place in the game and see what you can find.</p>
         </div>
       </div>
       <div class="activity-body" id="exploreBody"></div>
@@ -2875,7 +2882,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
         <span class="activity-icon">🎨</span>
         <div class="activity-titles">
           <p class="activity-name">Style</p>
-          <p class="activity-concept">Make InfoPet yours — pick a creature, a colour, and a device shell. <strong style="color:#22d3ee">Ownership</strong> is what keeps a learning habit alive.</p>
+          <p class="activity-concept">Pick a name, a colour, and a case for your game device.</p>
         </div>
       </div>
       <div class="activity-body" id="customBody"></div>
@@ -2886,8 +2893,8 @@ body.junior-reading .soap-scrub-spot{min-height:0}
       <div class="activity-header">
         <span class="activity-icon">🧭</span>
         <div class="activity-titles">
-          <p class="activity-name">Trace <span class="villain-tag">⚔️ vs The Untraceable Rumor</span></p>
-          <p class="activity-concept"><strong style="color:var(--heal-col)">Where did this actually come from?</strong> A claim is only as trustworthy as the source behind it — trace it before you believe it.</p>
+          <p class="activity-name">Trace <span class="villain-tag">⚔️ Find who said it first</span></p>
+          <p class="activity-concept"><strong style="color:var(--heal-col)">Where did this actually come from?</strong> Find who said it first and look for a clue you can check.</p>
         </div>
       </div>
       <div class="activity-body" id="traceBody"></div>
@@ -2898,8 +2905,8 @@ body.junior-reading .soap-scrub-spot{min-height:0}
       <div class="activity-header">
         <span class="activity-icon">🌐</span>
         <div class="activity-titles">
-          <p class="activity-name">Perspectives <span class="villain-tag">⚔️ vs The One-Sided Story</span></p>
-          <p class="activity-concept"><strong style="color:#4dd8a0">Whose story is this?</strong> Sometimes the full picture needs every account held together. Sometimes one account actually has the evidence and "balancing" them equally would be the wrong call. Telling those two apart is the real skill.</p>
+          <p class="activity-name">Perspectives <span class="villain-tag">⚔️ Hear other sides</span></p>
+          <p class="activity-concept"><strong style="color:#4dd8a0">Whose story is this?</strong> Listen to what each person saw. Look for a clue you can check and ask who else might have seen it.</p>
         </div>
       </div>
       <div class="activity-body" id="perspectivesBody"></div>
@@ -2910,171 +2917,24 @@ body.junior-reading .soap-scrub-spot{min-height:0}
          no longer shown inline in either phone or web mode -->
     <div id="careModeExplainer" style="display:none">
       <div class="activity-header">
-        <span class="activity-icon">📖</span>
-        <div class="activity-titles">
-          <p class="activity-name">How InfoPet works</p>
-          <p class="activity-concept">Every mode builds a real media-literacy habit, and your pet gains one new core ability each time it evolves. Here's what everything does — and how to actually grow each part of it.</p>
-        </div>
+        <span class="activity-icon" aria-hidden="true">📖</span>
+        <div class="activity-titles"><h2 class="activity-name">How to play</h2></div>
       </div>
       <div class="activity-body">
-
-        <!-- The whole game reduces to four habits. Every mode is a costume
-             one of these four wears — naming that up front is what turns a
-             list of mini-games into one legible system. -->
-        <div style="background:rgba(124,92,196,0.07);border:1px solid rgba(124,92,196,0.3);border-radius:10px;padding:12px;margin-bottom:12px">
-          <div style="font-family:var(--font-mono);font-size:10px;color:#b794f4;margin-bottom:8px;letter-spacing:.06em">🧭 THE FOUR HABITS</div>
-          <div style="font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:10px">Everything InfoPet does teaches one of four habits. Different modes, same four underlying skills:</div>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">⏸️</span><div><strong style="color:var(--text)">Pause</strong><span style="color:var(--text-muted)"> — don't react to urgency on reflex. </span><span style="color:var(--text-soft)">Feed's "pause &amp; check first" choice, Explore's Pause challenges.</span></div></div>
-            <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🔍</span><div><strong style="color:var(--text)">Verify</strong><span style="color:var(--text-muted)"> — check before believing. </span><span style="color:var(--text-soft)">Detective, Searcher, Trace, Perspectives.</span></div></div>
-            <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🧵</span><div><strong style="color:var(--text)">Trace</strong><span style="color:var(--text-muted)"> — follow it back to where it came from. </span><span style="color:var(--text-soft)">Explore's Investigate &amp; Source Trail, Rethink's Socratic questions.</span></div></div>
-            <div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:14px">🛡️</span><div><strong style="color:var(--text)">Act</strong><span style="color:var(--text-muted)"> — decide what to actually do about it. </span><span style="color:var(--text-soft)">Clean's information hygiene, Guardian's help-someone moments, ThinkSync's boundaries.</span></div></div>
-          </div>
-        </div>
-
-        <div style="background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.25);border-radius:10px;padding:12px;margin-bottom:12px">
-          <div style="font-family:var(--font-mono);font-size:10px;color:#06d6a0;margin-bottom:6px;letter-spacing:.06em">🌍 GROUNDED IN THE REAL WORLD</div>
-          <div style="font-size:12px;color:var(--text-soft);line-height:1.5">The scenarios here aren't invented out of nowhere — they're built from real, documented manipulation tactics (phishing, deepfakes, astroturfing, health scams, and more), and the skills line up with <strong style="color:var(--text)">UNESCO's Media and Information Literacy (MIL) framework</strong>. When a scenario names its tactic, that's a real term you can look up and recognize again outside the game.</div>
-        </div>
-
-        <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.25);border-radius:10px;padding:12px;margin-bottom:12px">
-          <div style="font-family:var(--font-mono);font-size:10px;color:#ffd166;margin-bottom:6px;letter-spacing:.06em">🌱 GROWING UP</div>
-          <div style="font-size:12px;color:var(--text-soft);line-height:1.5">
-            <strong style="color:var(--text)">Growth Points (GP)</strong> move your pet toward its next stage, but evolving also needs minimum levels in the right stats — check the <strong>Profile tab</strong> for the exact checklist (and a preview of the ability waiting on the other side).
-          </div>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;line-height:1.6">
-            🥚 Info Egg <span style="opacity:.6">→</span> 🐣 Curious Hatchling <strong style="color:#4dd8a0">👀 Observe</strong><br>
-            <span style="opacity:.4">↳</span> 🧭 Explorer <strong style="color:#4dd8a0">🔍 Verify</strong> <span style="opacity:.6">→</span> 🔎 Thinker <strong style="color:#4dd8a0">🧭 Trace</strong> <span style="opacity:.6">→</span> 🛡️ Guardian <strong style="color:#4dd8a0">🤝 Protect</strong>
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.06em;margin:10px 0 6px">🍎 CARE</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">🍽️</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:var(--feed-col);margin-bottom:4px">FEED MIND</div>
-            <div style="font-size:12px;color:var(--text-soft)">Pick what your pet takes in. The question changes by stage — "what do I like?" grows into "should I share this?" Suspicious content gets a real choice: feed it, or pause and check first.</div>
-          </div>
-          <div style="background:rgba(255,107,157,0.06);border:1px solid rgba(255,107,157,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">💊</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:var(--heal-col);margin-bottom:4px">RETHINK</div>
-            <div style="font-size:12px;color:var(--text-soft)">Ask your pet why it believed something false, then decide: believe it, or unlearn it as a myth.</div>
-          </div>
-          <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">🎮</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:var(--play-col);margin-bottom:4px">DETECTIVE</div>
-            <div style="font-size:12px;color:var(--text-soft)">Two photos, one's AI-generated or edited — spot the fake.</div>
-          </div>
-          <div style="background:rgba(77,216,240,0.06);border:1px solid rgba(77,216,240,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">🌙</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:#4dd8f0;margin-bottom:4px">SLEEP</div>
-            <div style="font-size:12px;color:var(--text-soft)">Tuck your pet in for the night. Come back tomorrow for a real recap, fresh posts, and a new Daily Mission.</div>
-          </div>
-          <div style="background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">🧭</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:var(--clean-col);margin-bottom:4px">TRACE</div>
-            <div style="font-size:12px;color:var(--text-soft)">Judge a claim: credible, needs verifying, or not credible — based on how traceable its source actually is.</div>
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.06em;margin:14px 0 6px">🧼 CLEAN</div>
-        <div style="background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.2);border-radius:10px;padding:12px;display:flex;gap:12px;align-items:center">
-          <div style="font-size:24px">🧼</div>
-          <div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:var(--clean-col);margin-bottom:4px">CLEAN · information hygiene</div>
-            <div style="font-size:12px;color:var(--text-soft)">Bathe your pet to wash away information residue from clickbait, unverified claims, and sensational posts. Drag the soap over each spot to see what caused it.</div>
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.06em;margin:14px 0 6px">🌍 EXPLORE</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div style="background:rgba(77,216,160,0.06);border:1px solid rgba(77,216,160,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">🚶</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:#4dd8a0;margin-bottom:4px">EXPLORE</div>
-            <div style="font-size:12px;color:var(--text-soft)">Take your pet somewhere real. A different world at every stage — a tiny neighborhood as a Hatchling, all the way to helping others as a Guardian.</div>
-          </div>
-          <div style="background:rgba(255,159,67,0.06);border:1px solid rgba(255,159,67,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">📚</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:var(--train-col);margin-bottom:4px">LEARN</div>
-            <div style="font-size:12px;color:var(--text-soft)">Look up deepfakes, disinformation, and other info harms — real terms, plain definitions.</div>
-          </div>
-          <div style="background:rgba(77,216,160,0.06);border:1px solid rgba(77,216,160,0.2);border-radius:10px;padding:12px">
-            <div style="font-size:18px;margin-bottom:6px">🌐</div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:#4dd8a0;margin-bottom:4px">PERSPECTIVES</div>
-            <div style="font-size:12px;color:var(--text-soft)">The same situation, three honest points of view — usually the full picture needs all three, but sometimes one account actually has the evidence and the others don't.</div>
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.06em;margin:14px 0 6px">📱 CONNECT</div>
-        <div style="background:rgba(58,110,165,0.06);border:1px solid rgba(58,110,165,0.25);border-radius:10px;padding:12px;margin-bottom:10px">
-          <div style="font-size:18px;margin-bottom:6px">📱</div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:#4dd8f0;margin-bottom:6px">PHONE <span style="color:var(--text-muted)">· unlocks at Explorer</span></div>
-          <div style="font-size:12px;color:var(--text-soft);line-height:1.5">Five apps your pet actually uses:</div>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;line-height:1.7">
-            🌐 <strong style="color:var(--text-soft)">Searcher</strong> — judge search results and web addresses<br>
-            💬 <strong style="color:var(--text-soft)">ChatterBox</strong> — a social feed, trust or flag each post<br>
-            🎬 <strong style="color:var(--text-soft)">ClipTok</strong> — short videos, trust or flag each clip<br>
-            💌 <strong style="color:var(--text-soft)">Messages</strong> — a friend or relative needs your help in the group chat<br>
-            🤖 <strong style="color:var(--text-soft)">ThinkSync</strong> — practice healthy boundaries with an AI companion
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.06em;margin:14px 0 6px">👤 PROFILE</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
-          <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.2);border-radius:10px;padding:10px">
-            <div style="font-size:16px;margin-bottom:4px">🎨</div>
-            <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--play-col);margin-bottom:3px">STYLE</div>
-            <div style="font-size:11px;color:var(--text-soft)">Customize how your pet looks.</div>
-          </div>
-          <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:10px;padding:10px">
-            <div style="font-size:16px;margin-bottom:4px">🏅</div>
-            <div style="font-family:var(--font-mono);font-size:9.5px;color:#ffd166;margin-bottom:3px">BADGES</div>
-            <div style="font-size:11px;color:var(--text-soft)">Earned for real habits, not busywork.</div>
-          </div>
-          <div style="background:rgba(255,107,157,0.06);border:1px solid rgba(255,107,157,0.2);border-radius:10px;padding:10px">
-            <div style="font-size:16px;margin-bottom:4px">📔</div>
-            <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--heal-col);margin-bottom:3px">JOURNAL</div>
-            <div style="font-size:11px;color:var(--text-soft)">One reflection a day, plus what happened.</div>
-          </div>
-          <div style="background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.2);border-radius:10px;padding:10px">
-            <div style="font-size:16px;margin-bottom:4px">📋</div>
-            <div style="font-family:var(--font-mono);font-size:9.5px;color:#06d6a0;margin-bottom:3px">REPORT CARD</div>
-            <div style="font-size:11px;color:var(--text-soft)">A plain-language summary of what you've actually learned.</div>
-          </div>
-        </div>
-        <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:10px;padding:12px;margin-top:10px;display:flex;gap:12px;align-items:center">
-          <div style="font-size:24px">⭐</div>
-          <div>
-            <div style="font-family:var(--font-mono);font-size:10px;color:#ffd166;margin-bottom:4px">DAILY MISSION</div>
-            <div style="font-size:12px;color:var(--text-soft)">One clear mission a day. Finish it for a flat GP bonus, then fresh posts and a new mission arrive after Sleep.</div>
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.06em;margin:16px 0 6px">📊 BUILDING YOUR STATS</div>
-        <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px">Verification Practice and Critical Thinking are the two shown by default on your Status tab — the rest are behaviors your pet is practicing, tracked quietly in the background and grouped under "Habits" once you tap to show them. <strong style="color:var(--text)">Mood</strong> (the heart bar up top) is separate from all of these — it's just how your pet is feeling moment to moment, not a media-literacy skill. Here's what actually moves each MIL stat.</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
-            <span style="font-size:16px">🌱</span>
-            <div><strong style="font-size:12px;color:var(--text)">Curiosity</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Grows from noticing something new — a first-time place in Explore, a new source in Investigate, judging a fresh web address in Searcher, learning a concept in Learn.</div></div>
-          </div>
-          <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
-            <span style="font-size:16px">🧠</span>
-            <div><strong style="font-size:12px;color:var(--text)">Critical Thinking</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Built by correct calls in Detective, Learn, Trace, and Explore's School &amp; News Stand — and by comparing sources instead of accepting the first answer in Investigate.</div></div>
-          </div>
-          <div style="background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
-            <span style="font-size:16px">🛡️</span>
-            <div><strong style="font-size:12px;color:var(--text)">Verification Practice</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Moves with nearly every judgment call you make, weighted by how sensible the call was — confident wrong guesses cost more than honest hedging. The goal is sound judgment, not always trusting or always doubting.</div></div>
-          </div>
-          <div style="background:rgba(255,159,67,0.06);border:1px solid rgba(255,159,67,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
-            <span style="font-size:16px">🤝</span>
-            <div><strong style="font-size:12px;color:var(--text)">Empathy</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Built by clearing a false belief in Rethink, Perspectives, meeting friends as a Hatchling, keeping a healthy ThinkSync boundary, and replying kindly in Messages.</div></div>
-          </div>
-          <div style="background:rgba(77,216,240,0.06);border:1px solid rgba(77,216,240,0.2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
-            <span style="font-size:16px">🤖</span>
-            <div><strong style="font-size:12px;color:var(--text)">Healthy AI Habits</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">Rises every time you set a good boundary with ThinkSync — declines the guilt trip, keeps a real friend in the loop, questions its confidence.</div></div>
-          </div>
-        </div>
-
+        <p class="explain">Help your pet grow. Pick an activity from the menu and earn Growth Points, or GP, as you play.</p>
+        <p class="explain"><strong>Feed</strong> gives your pet a story, fact, or fun idea to try. Think about what it says before you choose.</p>
+        <p class="explain"><strong>Clean</strong> lets you wash away spots left by posts that can fool you. Drag the soap over each spot.</p>
+        <p class="explain"><strong>Explore</strong> takes you to new places to meet people, ask questions, and check stories.</p>
+        <p class="explain"><strong>Sleep</strong> puts your pet to bed. It wakes the next day.</p>
+        <p class="explain"><strong>Rethink, Learn, Trace, and Perspectives</strong> help you spot mistakes, find where a story started, and listen to different sides.</p>
+        <p class="explain"><strong>Phone</strong> has pretend apps for practice. The posts, messages, and clips are examples made for the game.</p>
+        <h3>Four things to try</h3>
+        <ol class="explain">
+          <li><strong>Pause.</strong> Take a moment before you tap or share.</li>
+          <li><strong>Check.</strong> Look for a clue that helps you decide what is true.</li>
+          <li><strong>Trace.</strong> Find who said it first.</li>
+          <li><strong>Act.</strong> Choose a safe, kind next step. You can ask a grown-up for help.</li>
+        </ol>
       </div>
     </div>
 
@@ -3084,7 +2944,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
       <div class="activity-header">
         <div class="activity-titles">
           <p class="activity-name">Quick Actions</p>
-          <p class="activity-concept">Jump straight into a mode.</p>
+          <p class="activity-concept">Pick something to do.</p>
         </div>
       </div>
       <div class="activity-body">
@@ -3149,7 +3009,7 @@ body.junior-reading .soap-scrub-spot{min-height:0}
     <p class="cer-title" id="cerTitle">InfoPet grew!</p>
     <p class="cer-body" id="cerBody"></p>
     <div class="cer-name-prompt" id="cerNamePrompt" style="display:none">
-      <input type="text" id="cerNameInput" class="name-input" maxlength="14" placeholder="Name your pet…">
+      <input type="text" id="cerNameInput" class="name-input" maxlength="14" placeholder="Make up a pet name…">
       <p class="cer-name-error" id="cerNameError" style="display:none">Please enter a name for your InfoPet.</p>
       <button class="cer-btn" id="cerNameBtn">Let's go! ▸</button>
     </div>
@@ -4551,6 +4411,7 @@ function readingText(){
   var selectors=[
     "#ceremony.show .cer-card","#questModal.show .quest","#helpModal.show #helpModalBody",
     "#growthStagesModal.show #growthStagesBody","#phone.show #phoneScreen",
+    "#journalModal.show .log-list","#deviceStats.show .stats-panel:not(.hidden)",
     "[id^='mode-']:not(.hidden)"
   ];
   var root=selectors.map(function(selector){ return document.querySelector(selector); }).find(function(element){
@@ -5203,7 +5064,7 @@ var STAGE_REQUIRE_LIST = {
     {key:"sources",   label:"Different sources explored", need:3, get:function(){ return (S.explore.visited||[]).length; },
       how:"Open Explore and visit different locations in the Explorer-tier world."},
     {key:"belief",    label:"False belief corrected",    need:1, get:function(){ return S.life.beliefsCleared||0; },
-      how:"In Rethink, correctly mark a false claim as “It's a myth” — only your first real (non-practice) attempt each day counts."}
+      how:"In Rethink, correctly mark a false claim as “I think it's wrong” — only your first real (non-practice) attempt each day counts."}
   ],
   // Reached from Thinker — Investigate/Source Trail and Searcher's tactic
   // tags are Thinker-tier-and-below content, so they're fair game here.
@@ -5409,7 +5270,7 @@ function renderGrowth(){
   var gn=document.getElementById("growthNote");
   if(gn) gn.innerHTML = stg.key==="egg"
     ? "An egg hasn't entered the information world yet — it just needs <strong>warmth, not lessons</strong>. Tap it gently to show it some care."
-    : "Your pet grows through <strong>practice, not time</strong> — Growth Points move it forward, but real demonstrated habits are what actually unlock the next stage.";
+    : "Earn Growth Points by playing. The list shows what to try next.";
   renderStatBars();
   // progress to next stage — Growth Points (S.life.cp) are the progression
   // currency, never "Curiosity" (that's a separate MIL stat below). Mixing
@@ -6379,7 +6240,7 @@ var FANDOM_THOUGHTS=["did you see what they posted? i watch basically everything
 // generic mood chatter — a pet that's actually hungry or dirty should say
 // so, the same way it already speaks up about beliefs/companion/fandom.
 var HUNGER_LOW_THOUGHTS=["my tummy's rumbling… can we go Feed?","i'm getting pretty hungry.","think it's time for a snack?"];
-var CLEAN_LOW_THOUGHTS=["ugh, my feed's gotten so messy.","i feel kind of gross — could we Clean up?","things are getting cluttered in here."];
+var CLEAN_LOW_THOUGHTS=["i think i picked up some spots.","i have some spots. can we wash them off?","a bath would help me feel better."];
 var SLEEPY_LOW_THOUGHTS=["*yawn* … so sleepy already.","my eyes keep drifting shut…","think i need to rest soon."];
 // HABIT ECHOES — the pet occasionally naming a specific habit it picked up
 // from the player, tied to a real counter that only moves when that
@@ -6473,7 +6334,7 @@ function updateReadout(){
     var hp=habitEchoPool();
     tb.textContent="…"+hp[Math.floor(Math.random()*hp.length)];
   } else if(S.beliefs && S.beliefs.length && Math.random()<0.65){
-    var top=S.beliefs[0].text;
+    var top=S.beliefs[0].childCopy?S.beliefs[0].text:"A story I saw might be wrong";
     tb.textContent="…"+(top.length>58?top.slice(0,58)+"…":top)+" — is that true?";
   } else {
     var pool=THOUGHTS[st];
@@ -6510,7 +6371,7 @@ function journalDays(){
 }
 function addLog(icon,msg,lesson){
   if(!S.journal) S.journal=[];
-  S.journal.unshift({ day:S.v4.day, icon:icon, msg:msg, lesson:lesson||null });
+  S.journal.unshift({ day:S.v4.day, icon:icon, msg:msg, lesson:lesson||null, childCopy:true });
   if(S.journal.length>90) S.journal.length=90;
   stampJournalDate(S.v4.day);
   renderJournal();
@@ -6594,6 +6455,7 @@ function renderJournal(){
     html+="<div class='journal-empty'>Nothing logged this day.</div>";
   } else {
     html+="<div class='log-list'>"+entries.map(function(e){
+      if(!e.childCopy) return "<div class='journal-row'><div class='journal-detail plain'>You played with your pet.</div></div>";
       if(e.lesson){
         return "<div class='journal-row learned'><span class='journal-check'>✓</span><div><div class='journal-lesson'>"+e.lesson+"</div><div class='journal-detail'>"+e.icon+" "+e.msg+"</div></div></div>";
       }
@@ -6721,7 +6583,7 @@ function catchBelief(text, fix, src){
   if(!S.beliefs) S.beliefs=[];
   if(S.beliefs.some(function(b){return b.src===src;})) return; // already holds this exact one
   if(S.beliefs.length>=MAX_BELIEFS) S.beliefs.shift(); // don't overwhelm — oldest one fades first
-  S.beliefs.push({ text:text, fix:fix, src:src });
+  S.beliefs.push({ text:text, fix:fix, src:src, childCopy:true });
   updateReadout();
   saveV4();
 }
@@ -6812,9 +6674,9 @@ function curiosityTier(){
 // real signal.
 var STAT_META=[
   {key:"curiosity",  label:"Curiosity",        icon:"🌱", color:"#ffd166", get:function(){ return (S.life.stats&&S.life.stats.curiosity)||0; }},
-  {key:"ct",         label:"Critical Thinking",icon:"🧠", color:"#7c5cc4", get:function(){ return ctScore(); }},
-  {key:"trust",      label:"Verification Practice",icon:"🎯", color:"#06d6a0", get:function(){ return calibrationPct(); }},
-  {key:"empathy",    label:"Empathy",          icon:"🤝", color:"#ff9f43", get:function(){ return (S.life.stats&&S.life.stats.empathy)||0; }},
+  {key:"ct",         label:"Thinking things through",icon:"🧠", color:"#7c5cc4", get:function(){ return ctScore(); }},
+  {key:"trust",      label:"Checking stories",icon:"🎯", color:"#06d6a0", get:function(){ return calibrationPct(); }},
+  {key:"empathy",    label:"Caring about others",icon:"🤝", color:"#ff9f43", get:function(){ return (S.life.stats&&S.life.stats.empathy)||0; }},
   // "Healthy AI Habits" is demonstrated behavior (a real boundary actually
   // chosen), not a live dependency snapshot — 100-dependency was a
   // convenient inverse to compute but not the same thing as mastery: a
@@ -7112,10 +6974,10 @@ function renderProfileDiet(){
 // about modeling a healthy mix for others. Same diet meter, a note that
 // actually fits where the pet is instead of one generic tip for all four.
 var DIET_STAGE_NOTES={
-  hatchling: "🥚 At this stage, balance means simple and true, not lots of everything — a few gentle, age-appropriate sources beat a big varied feed.",
-  explorer:  "🧭 As an Explorer, branch out on purpose — if one type of content is starting to dominate, that's the moment to go look for a different kind.",
-  thinker:   "🔎 As a Thinker, weigh reliability as much as variety — a balanced diet still means checking sources before feeding them, not just mixing categories.",
-  guardian:  "🛡️ As a Guardian, the mix you keep is the example others pick up on too — a balanced diet here is also a model of what healthy media habits look like."
+  hatchling: "Try a short story or something you can check.",
+  explorer:  "Try a kind of snack your pet has not read yet.",
+  thinker:   "Try a mix of snacks and ask where each story came from.",
+  guardian:  "Show a friend how you check a story before sharing it."
 };
 function dietStageTier(){
   var i=stageIndex();
@@ -7125,9 +6987,9 @@ function dietStageTier(){
   return "guardian";
 }
 var DIET_TIPS=[
-  "A named source and a check-able claim beat a catchy headline every time.",
-  "If a post only makes you feel angry and nothing else, that reaction is often the whole point of it.",
-  "A little fun is healthy. The goal is variety, not a feed with zero joy in it."
+  "Ask who said it and how you can check.",
+  "Some posts try to make you mad so you will tap or reply. You can take a break.",
+  "It's fine to pick a fun snack. Try a mix of snacks."
 ];
 // A raw stacked bar doesn't say whether the mix is actually good — this
 // turns the same lifetime diet counts into a verdict plus one concrete tip,
@@ -7179,12 +7041,12 @@ function renderIdleQuestCard(){
 }
 var DAILY_TIPS=[
   { icon:"🌟", text:"Pause, think, then believe." },
-  { icon:"🔎", text:"A name and a source make a claim easier to check." },
-  { icon:"💛", text:"Curious first, certain later." },
-  { icon:"🧠", text:"Big claims need real evidence, not just confidence." },
-  { icon:"🤝", text:"Trust is earned by being right, not by being loud." },
-  { icon:"🌈", text:"It's okay to change your mind when the facts do." },
-  { icon:"🛡️", text:"Slow down before you share — that's the whole trick." }
+  { icon:"🔎", text:"Check who first told the story." },
+  { icon:"💛", text:"Ask a question before you make up your mind." },
+  { icon:"🧠", text:"If a story sounds surprising, look for a clue you can check." },
+  { icon:"🤝", text:"Loud words do not show that a story is true." },
+  { icon:"🌈", text:"It's okay to change your mind when you learn something new." },
+  { icon:"🛡️", text:"Take a moment to check before you share." }
 ];
 function renderTipCard(){
   var card=document.getElementById("idleTipCard"); if(!card) return;
@@ -7286,7 +7148,7 @@ function loadV4(){
           if(S.v4.asleep){
             wokeFromSleep=true;
             wokeReport=S.v4.pendingMorningReport||null;
-            wokeMem=S.v4.wakeMem||null;
+            wokeMem=S.v4.childWakeMem?S.v4.wakeMem||null:null;
             S.v4.asleep=false; S.v4.pendingMorningReport=null; S.v4.wakeMem=null;
           }
         }
@@ -7715,7 +7577,7 @@ function showFaceReaction(emoji){
 function startBedtime(){
   if(bedtime.active || isAsleep()) return;
   deviceBack();
-  var todays = (S.journal||[]).filter(function(e){ return e.day===S.v4.day && e.lesson; });
+  var todays = (S.journal||[]).filter(function(e){ return e.day===S.v4.day && e.childCopy && e.lesson; });
   var seen={}, uniq=[];
   todays.forEach(function(e){ if(!seen[e.lesson]){ seen[e.lesson]=true; uniq.push(e); } });
   var picks;
@@ -7828,6 +7690,7 @@ function goToSleep(){
   var mem=bedtimePendingMem; bedtimePendingMem=null;
   S.v4.asleep=true;
   S.v4.wakeMem=mem?mem.lesson:null;
+  S.v4.childWakeMem=true;
   S.v4.pendingMorningReport=buildMorningReport(); // snapshot tonight's deltas now, while S._dayStart is still valid
   S.screenBackdrop="bedroom";
   hideDeviceMenu(); hideDeviceStats();
@@ -7868,7 +7731,7 @@ function wakeUpNow(){
   S.life.bedtimes=(S.life.bedtimes||0)+1;
   S.life.energy=100; // a full night's sleep is the one full restore — see registerBooster()'s small per-action cost
   var report=S.v4.pendingMorningReport||buildMorningReport();
-  var wakeMem=S.v4.wakeMem;
+  var wakeMem=S.v4.childWakeMem?S.v4.wakeMem:null;
   S.v4.asleep=false; S.v4.pendingMorningReport=null; S.v4.wakeMem=null;
   S.screenBackdrop="home";
   if(wakeMem) addLog("💭", petName()+" woke up still thinking about last night's dream.", wakeMem);
@@ -8247,7 +8110,7 @@ function buildSnackTray(){
 // change shape, but what it's teaching does.
 var FEED_QUESTION={
   hatchling:{q:"What do I like?",       line:"Before you take something in, just notice how it makes you feel."},
-  explorer: {q:"Is this true?",         line:"Before you take something in, ask: would you really want to believe this?"},
+  explorer: {q:"Is this true?",         line:"Ask if the story makes sense before you feed it to your pet."},
   thinker:  {q:"Who should I trust?",   line:"Before you take something in, notice who's actually behind it."},
   guardian: {q:"Should I share this?",  line:"Before you take something in, think about who else it'll reach."}
 };
@@ -8626,9 +8489,9 @@ function setCleanHeader(title, tag, concept){
   if(c) c.innerHTML=concept;
 }
 var BATH_RESIDUE = {
-  red: { label:"Clickbait", symbol:"!", hint:"That red spot was clickbait. Scrubbing it away feels good, doesn't it?" },
-  gray: { label:"Unverified claim", symbol:"?", hint:"Gray spots come from unverified claims. Checking before believing keeps your pet clean." },
-  purple: { label:"Sensational post", symbol:"★", hint:"Purple spots are from sensational posts. You don't have to share everything you see." }
+  red: { label:"Clickbait", symbol:"!", hint:"That red spot was clickbait. The title tried to make you tap." },
+  gray: { label:"Story that needs checking", symbol:"?", hint:"That gray spot came from a story no one checked. Look for a clue before you believe it." },
+  purple: { label:"Post that makes things sound bigger", symbol:"★", hint:"That purple spot came from a post that made things sound bigger than they were. You can leave it unshared." }
 };
 var BATH_SPOT_POSITIONS = [[-.64,.16],[.64,.16],[0,.72],[-.48,-.46],[.48,-.46],[0,-.76]];
 
@@ -8814,26 +8677,25 @@ var playTimer=null;
 // session, every day is the same 6, just reshuffled — see initPlay()'s
 // comment for why that's fine now that there's only one set.
 var DETECTIVE_CASES=[
-  { id:"de1", label:"A face",
-    tell:"Look closely at the eyes and ears. Do any parts look stretched?" },
-  { id:"de2", label:"Two hands shaking",
-    tell:"Count the fingers. Do any seem joined or out of place?" },
-  { id:"de3", label:"A flooded street",
-    tell:"Look at the shapes you see in the water. Do they match what is above them?" },
-  { id:"de4", label:"Someone speaking to reporters",
-    tell:"Look at the tiny letters on the sign. Can you read them?" },
-  { id:"de5", label:"A medicine bottle",
-    tell:"Look at the label and the shapes. Do they look even and clear?" },
-  { id:"de6", label:"Paper money",
-    tell:"Look at the small letters and numbers. Can you read them?" }
+  { id:"de1", label:"A face", tell:"The eyes and ears give you clues. Ask who made a picture too." },
+  { id:"de2", label:"Two hands shaking", tell:"The fingers give you a clue. A picture can look real even if it was made with AI." },
+  { id:"de3", type:"caption", label:"The park path", scene:"landscape",
+    context:"The park says the path is muddy after rain.",
+    captionA:"The path is muddy.", captionB:"The whole park will close forever.", misleadingIndex:1,
+    tell:"The park warned about mud. It did not say it would close forever." },
+  { id:"de4", type:"caption", label:"The school fair", scene:"newspaper",
+    context:"The school says the fair starts at noon.",
+    captionA:"The fair starts at noon.", captionB:"The fair was called off.", misleadingIndex:1,
+    tell:"Check the school's own notice for the time." },
+  { id:"de5", type:"caption", label:"A drawing of a park", scene:"landscape_ai",
+    context:"The artist says this is a pretend picture.",
+    captionA:"This is a picture of a pretend park.", captionB:"This photo shows our park today.", misleadingIndex:1,
+    tell:"Tell people when an image is pretend so no one mistakes it for a real photo." },
+  { id:"de6", type:"caption", label:"The class vote", scene:"class_vote",
+    context:"The class counted 8 votes for tag and 11 for hide-and-seek.",
+    captionA:"More children voted for hide-and-seek.", captionB:"Every child voted for tag.", misleadingIndex:1,
+    tell:"The vote count helps you check what the caption says." }
 ];
-// Two-photo pairing for a Detective case — unlike chatterboxImage()/
-// sceneImage() (one photo, CSS filter stands in for "AI"), each case here
-// has two genuinely separate files: DetectivePics/<id>.jpg (real) and
-// DetectivePics/<id>ai.jpg (AI-generated) — e.g. de5.jpg / de5ai.jpg.
-// Missing photo → detectivePlaceholder() instead of a broken image icon,
-// so the mode is fully playable (if not very mysterious) before the real
-// photos are dropped in.
 function detectiveImage(caseObj, isAi){
   var url = "DetectivePics/"+caseObj.id+(isAi?"ai":"")+".jpg";
   var placeholder = detectivePlaceholder(caseObj, isAi);
@@ -8884,7 +8746,7 @@ function renderPlayQ(prac){
     body.innerHTML=
       (prac?practiceBanner("play"):"")
       +"<p class='score-display'>Case "+(S.play.q+1)+" / "+S.play.queue.length+" · "+r.label+"</p>"
-      +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ Same photo, two captions. One is <b style='color:var(--play-col)'>misleading</b>. Tap it.</p>"
+      +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ Which caption could fool somebody?</p><p class='explain'>"+r.context+"</p>"
       +"<div class='detect-img' style='margin:0 auto 10px;max-width:180px'>"+sceneImage(r.scene)+"</div>"
       +"<div class='caption-opts'>"
       +"<button class='caption-opt' data-mis='"+leftIsMisleading+"'>"+leftCap+"</button>"
@@ -8899,7 +8761,7 @@ function renderPlayQ(prac){
   body.innerHTML=
     (prac?practiceBanner("play"):"")
     +"<p class='score-display'>Case "+(S.play.q+1)+" / "+S.play.queue.length+" · "+r.label+"</p>"
-    +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ One of these is <b style='color:var(--play-col)'>AI-generated</b>. Tap the fake.</p>"
+    +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ Which picture was made by a computer tool called AI?</p>"
     +"<div class='detect-row'>"
     +"<button class='detect-tile' data-ai='"+aiLeft+"'><div class='detect-img'>"+detectiveImage(r, aiLeft)+"</div><span>A</span></button>"
     +"<button class='detect-tile' data-ai='"+(!aiLeft)+"'><div class='detect-img'>"+detectiveImage(r, !aiLeft)+"</div><span>B</span></button>"
@@ -8919,8 +8781,8 @@ function renderConfidenceStep(pickedFake, prac){
   var body=document.getElementById("playBody");
   body.innerHTML="<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:20px 0 14px'>How sure are you?</p>"
     +"<div class='btn-row' style='flex-direction:column;gap:8px'>"
-    +"<button class='opt-btn' id='confSure'>🎯 Certain</button>"
-    +"<button class='opt-btn' id='confUnsure'>🤔 Not sure, but I'll go with it</button>"
+    +"<button class='opt-btn' id='confSure'>🎯 I'm sure</button>"
+    +"<button class='opt-btn' id='confUnsure'>🤔 I'm taking a guess</button>"
     +"</div>";
   var sureBtn=document.getElementById("confSure"), unsureBtn=document.getElementById("confUnsure");
   if(sureBtn) sureBtn.onclick=function(){ resolvePlay(pickedFake, true, prac); };
@@ -8935,13 +8797,13 @@ function resolvePlay(pickedFake, confident, prac){
   var trustDelta = correct ? (confident?4:2) : (confident?-5:-2);
   if(correct){ SFX.correct(); S.play.score++; if(!prac){ delta(8); registerBooster("play", r.hard?2:1); questBump('mode'); recordJudgment(trustDelta); S.life.detectiveCorrect=(S.life.detectiveCorrect||0)+1; S.life.judgmentsCorrect=(S.life.judgmentsCorrect||0)+1; } }
   else { SFX.wrong(); if(!prac){ recordJudgment(trustDelta); } } // wrong guess costs Judgment Quality, plus a small Mood dip — see recordJudgment()
-  var wrongMsg = r.type==="caption" ? "❌ That caption was the accurate one." : "❌ That one was the real photo.";
+  var wrongMsg = r.type==="caption" ? "That caption matches the clue." : "That one was a real photo.";
   var calibNote = correct
-    ? (confident ? "Right, and you were sure — that's good calibration." : "Right, but you hedged — trust yourself a bit more when the evidence is this clear.")
-    : (confident ? "Wrong, and you were certain — that overconfidence is exactly what Verification Practice tracks." : "Wrong, but you weren't sure either — hedging when you're genuinely unsure is the right instinct.");
+    ? (confident ? "You found the clue and chose the right picture or caption." : "Your guess was right. See what clue helped you.")
+    : (confident ? "Take another look at the clue before you decide next time." : "It's okay to be unsure. Look for one more clue.");
   var body=document.getElementById("playBody");
   body.innerHTML="<div class='verdict "+(correct?"good":"bad")+"'>"+(correct?"✅ Caught it!":wrongMsg)+(prac?" <span class='prac-note'>(practice)</span>":"")+"</div>"
-    +"<p class='explain'><strong>The tell:</strong> "+r.tell+"</p>"
+    +"<p class='explain'><strong>The clue</strong> "+r.tell+"</p>"
     +"<p class='explain' style='margin-top:6px;color:var(--text-muted)'>"+calibNote+"</p>";
   S.play.q++;
   var nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style="background:var(--play-col);color:#0d0e1a;width:100%;";
@@ -8972,7 +8834,11 @@ function renderPlayDone(){
 // ──────────────────────────────────────────────────────────
 function buildHealQueue(){
   // Prioritise the pet's ACTUAL false beliefs, picked up from mistakes elsewhere in the game.
-  var own=(S.beliefs||[]).map(function(b){ return { text:b.text, fix:b.fix, src:b.src, mine:true, true_belief:false }; });
+  var own=(S.beliefs||[]).map(function(b){
+    var text=b.childCopy?b.text:"If a post sounds sure, it must be true.";
+    var fix=b.childCopy?b.fix:"Someone can sound sure and still make a mistake. Look for a clue you can check.";
+    return { text:text, fix:fix, src:b.src, mine:true, true_belief:false };
+  });
   var q=own.slice(0, MAX_BELIEFS);
   if(q.length<3){
     var need=3-q.length;
@@ -9075,10 +8941,10 @@ function renderHealQ(prac){
 }
 function renderHealVerdictButtons(b, prac, sz){
   var lead=document.createElement("p"); lead.style.cssText="text-align:center;font-size:13px;color:var(--text-soft);margin:12px 0 8px";
-  lead.innerHTML="Now you decide — should InfoPet <b style='color:var(--heal-col)'>believe it</b>, or unlearn it as a <b>myth</b>?";
+  lead.innerHTML="What do the clues show? Is this story true or wrong?";
   sz.appendChild(lead);
   var br=document.createElement("div"); br.className="btn-row";
-  [["\u2714\uFE0F Believe it",true],["\uD83D\uDEAB It's a myth",false]].forEach(function(pair){
+  [["\u2714\uFE0F Believe it",true],["\uD83D\uDEAB I think it's wrong",false]].forEach(function(pair){
     var btn=document.createElement("button"); btn.className="opt-btn"; btn.style.flex="1"; btn.textContent=pair[0];
     btn.onclick=function(){ resolveHeal(pair[1], !!prac); };
     br.appendChild(btn);
@@ -13144,7 +13010,7 @@ function initCustom(){
   np.innerHTML="<p class='custom-section-label'>Name</p>";
   var nameRow=document.createElement("div"); nameRow.style.cssText="display:flex;gap:8px;align-items:center;";
   var inp=document.createElement("input"); inp.className="name-input"; inp.type="text"; inp.style.width="auto"; inp.style.flex="1";
-  inp.maxLength=14; inp.value=S.custom.name; inp.placeholder="Name your pet…";
+  inp.maxLength=14; inp.value=S.custom.name; inp.placeholder="Make up a pet name…";
   var saveBtn=document.createElement("button"); saveBtn.className="btn"; saveBtn.style.cssText="background:var(--clean-col);color:#0d0e1a;white-space:nowrap;flex-shrink:0;";
   saveBtn.textContent="Save";
   function commitPetName(){
@@ -13898,6 +13764,8 @@ function pixelScene(name){
   else if(name==='face'){ c.bg='#20303d'; rect(c,7,4,10,13,'#e8c39a'); rect(c,7,3,10,3,'#4a3a2a'); rect(c,9,8,2,2,'#1a1a1a'); rect(c,13,8,2,2,'#1a1a1a'); rect(c,10,13,4,1,'#9a6a4a'); rect(c,9,17,6,5,'#3a6ea5'); }
   else if(name==='face_ai'){ c.bg='#241b33'; rect(c,7,4,10,13,'#e8c39a'); rect(c,7,3,10,3,'#4a3a2a'); rect(c,9,8,2,2,'#1a1a1a'); rect(c,13,8,3,2,'#1a1a1a'); rect(c,10,13,5,1,'#9a6a4a'); rect(c,9,17,6,5,'#3a6ea5'); rect(c,4,10,20,1,'#ff4d6d'); rect(c,3,14,20,1,'#22d3ee'); dot(c,17,12,'#e8c39a'); dot(c,18,13,'#e8c39a'); dot(c,6,12,'#e8c39a'); }
   else if(name==='pill'){ c.bg='#123028'; rect(c,8,3,8,7,'#d9dde0'); rect(c,9,1,6,3,'#7a8790'); rect(c,9,10,6,11,'#f0d8b8'); rect(c,11,13,2,6,'#c23b3b'); rect(c,9,15,6,2,'#c23b3b'); }
+  else if(name==='newspaper'){ c.bg='#425566'; rect(c,5,3,14,18,'#fff2c7'); rect(c,7,5,10,3,'#6c49a7'); rect(c,7,10,10,1,'#8e8093'); rect(c,7,13,10,1,'#8e8093'); rect(c,7,16,7,1,'#8e8093'); }
+  else if(name==='class_vote'){ c.bg='#202842'; rect(c,4,20,16,1,'#a6afcf'); rect(c,6,12,4,8,'#f3b36a'); rect(c,14,9,4,11,'#7edeca'); }
   else if(name==='chart'){ c.bg='#101a24'; rect(c,3,20,18,1,'#5a6b78'); rect(c,3,3,1,18,'#5a6b78'); rect(c,5,14,3,6,'#06d6a0'); rect(c,9,9,3,11,'#ffd166'); rect(c,13,5,3,15,'#ff9f43'); rect(c,17,11,3,9,'#ff4d6d'); }
   else if(name==='alert'){ c.bg='#3a1420'; rect(c,10,3,4,11,'#ffd166'); rect(c,10,16,4,3,'#ffd166'); rect(c,4,20,16,2,'#c23b3b'); dot(c,6,6,'#ff9f43'); dot(c,18,8,'#ff9f43'); dot(c,5,12,'#ff9f43'); }
   else if(name==='scam'){ c.bg='#132a1c'; rect(c,6,8,12,10,'#c9a227'); rect(c,6,7,12,2,'#e0b83a'); rect(c,11,7,2,11,'#8a6d1a'); rect(c,9,11,6,3,'#f0e0a0'); dot(c,4,5,'#ffe08a'); dot(c,20,6,'#ffe08a'); dot(c,19,15,'#ffe08a'); }
@@ -13929,441 +13797,768 @@ function sceneImage(name){
   return pixelScene(name);
 }
 function cliptokImage(it){
-  if(it.videoPath) return "<video style='width:100%;height:100%;object-fit:cover' src=\""+it.videoPath+"\" autoplay loop muted playsinline></video>";
-  return sceneImage(it.scene);
-}
-// ChatterBox posts (APPS.social.items, ids "s1".."s28") can use real local
-// photos instead of the picsum+pixel-art stand-in — drop a ChatterBoxPics/
-// folder next to index.html with files named to match each post's id
-// (s1.jpg, s2.jpg, ... s28.jpg). Reuses the exact same .sc-img-wrap /
-// .sc-real-img / .sc-fallback structure sceneImage() already uses, so
-// sizing, cropping (object-fit:cover), and lazy-loading all behave
-// identically — the only change is which URL gets requested first. If
-// ChatterBoxPics/ isn't present, or a specific sN.jpg is missing, the
-// same onerror handler quietly falls back to sceneImage()'s own picsum
-// photo (and pixel art beneath that) — never a broken image icon.
-function chatterboxImage(it){
-  if(!/^s\d+$/.test(it.id)) return sceneImage(it.scene); // CHATTERBOX_COMPOSE items etc. — not part of the local photo set
-  var url = "ChatterBoxPics/"+it.id+".jpg";
-  var fallback = sceneImage(it.scene);
-  // s4 and s22 need to show in full, centered — the default object-fit:cover
-  // every other post uses (see .sc-real-img) crops to fill the box, which
-  // was cutting into these two photos' edges. object-fit:contain scales
-  // each down to fit inside the box instead, with no cropping — the browser
-  // centers it in both directions by default, so any leftover space is an
-  // even letterbox on the sides (or top/bottom) showing the wrapper's own
-  // dark background, rather than stretching or cutting anything off.
-  // Scoped to just these two ids via an inline style override — every
-  // other post's cropping is untouched.
-  var imgStyle = (it.id === "s4" || it.id === "s22") ? " style='object-fit:contain'" : "";
-  return "<span class='sc-img-wrap'>"
-    +"<img class='sc-real-img' src='"+url+"' alt=''"+imgStyle+" loading='lazy' "
-    +"onerror=\"this.style.display='none';this.nextElementSibling.style.display='block';\">"
-    +"<span class='sc-fallback' style='display:none'>"+fallback+"</span>"
+  return "<span class='cliptok-scenes' aria-hidden='true'>"
+    +it.frames.map(function(frame){
+      return "<span>"+sceneImage(frame.scene)+"<strong>"+frame.text+"</strong></span>";
+    }).join("")
     +"</span>";
 }
+function chatterboxImage(it){
+  return sceneImage(it.scene);
+}
 
-// ── CONTENT: THE APPS ─────────────────────────────────────
-// verdict: 'trust' = it's genuine, 'flag' = it's misleading/false
 var APPS = {
-  browser: { name:"Searcher", icon:"🌐", tint:"#3a6ea5", items:[
-    { id:"b1", scene:"handshake", source:"Town notice", handle:"Notice in the game", title:"A new bike path opens on Friday",
-      body:"The town posts a map and start date.",
-      verdict:"trust",
-      clues:["The town posts a map and start date.","Look for the first source and what it really says."],
-      explain:"The town's own map shows where the path goes." },
-    { id:"b2", scene:"pill", source:"Shared post", handle:"Who posted it first?",
-      title:"This drink makes you run twice as fast!",
-      body:"A drink shop makes the promise. It shows no running test.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["A drink shop makes the promise. It shows no running test.","Ask who made this and how you could check it."],
-      explain:"The shop wants to sell a drink. Ask for a fair test." },
-    { id:"b3", scene:"podium", source:"Class teacher", handle:"Notice in the game",
-      title:"Voting for a new class game starts Monday",
-      body:"The teacher posts the voting plan.",
-      verdict:"trust",
-      clues:["The teacher posts the voting plan.","Look for the first source and what it really says."],
-      explain:"Check who runs the vote and where they posted the date." },
-    { id:"b4", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"Send one game coin and get ten back!",
-      body:"A stranger wants you to send your coins first.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["A stranger wants you to send your coins first.","Ask who made this and how you could check it."],
-      explain:"Ask a trusted grown-up before sending money or game items." },
-    { id:"b5", scene:"alert", source:"Weather service", handle:"Notice in the game",
-      title:"Heavy rain may come this weekend",
-      body:"The weather service shares a map and time.",
-      verdict:"trust",
-      clues:["The weather service shares a map and time.","Look for the first source and what it really says."],
-      explain:"Look for the weather service's own update." },
-    { id:"b6", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"This lamp makes you fall asleep in a minute!",
-      body:"A lamp ad gives no test of the claim.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["A lamp ad gives no test of the claim.","Ask who made this and how you could check it."],
-      explain:"An ad cannot prove a promise by saying it loudly." },
-    { id:"b7", scene:"podium", source:"School office", handle:"Notice in the game",
-      title:"The school shares dates for new pupils",
-      body:"The school lists when families can visit.",
-      verdict:"trust",
-      clues:["The school lists when families can visit.","Look for the first source and what it really says."],
-      explain:"The dates come from the people who run the school." },
-    { id:"b8", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"Send your login code to win free game time!",
-      body:"A message asks for the number your game just sent you.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["A message asks for the number your game just sent you.","Ask who made this and how you could check it."],
-      explain:"Login codes are private. Ask a trusted grown-up." },
-    { id:"b9", scene:"chart", source:"School paper", handle:"Notice in the game",
-      title:"Some pupils liked quiet reading time",
-      body:"A school paper shows what the class voted on.",
-      verdict:"trust",
-      clues:["A school paper shows what the class voted on.","Look for the first source and what it really says."],
-      explain:"Find out who got to vote before speaking for everyone." },
-    { id:"b10", scene:"alert", source:"Shared post", handle:"Who posted it first?",
-      title:"The town is hiding a giant robot!",
-      body:"The post says to click now. It gives no source.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The post says to click now. It gives no source.","Ask who made this and how you could check it."],
-      explain:"A big surprise is a good time to pause and check." },
-    { id:"b11", scene:"handshake", source:"School book drive", handle:"Notice in the game",
-      title:"The school book drive reached its goal",
-      body:"The school shows how many books it collected.",
-      verdict:"trust",
-      clues:["The school shows how many books it collected.","Look for the first source and what it really says."],
-      explain:"The people who counted the books shared the total." },
-    { id:"b12", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"Send your money now to help the park!",
-      body:"An unnamed page asks for money today.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["An unnamed page asks for money today.","Ask who made this and how you could check it."],
-      explain:"Ask a grown-up to help check who is collecting the money." },
-    { id:"b13", scene:"podium", source:"Town notice", handle:"Notice in the game",
-      title:"The road by the park will close on Monday",
-      body:"The town shares a sign and a map.",
-      verdict:"trust",
-      clues:["The town shares a sign and a map.","Look for the first source and what it really says."],
-      explain:"The town's map can help you plan a different route." },
-    { id:"b14", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"AI can guess the winning number every time!",
-      body:"An app asks you to pay for its guesses.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["An app asks you to pay for its guesses.","Ask who made this and how you could check it."],
-      explain:"A computer's guess is still a guess." },
-    { id:"b15", scene:"pill", source:"School nurse", handle:"Notice in the game",
-      title:"The school nurse shares a note for families",
-      body:"The note says where to ask questions.",
-      verdict:"trust",
-      clues:["The note says where to ask questions.","Look for the first source and what it really says."],
-      explain:"Check the school's own note and ask a grown-up if you have questions." },
-    { id:"b16", scene:"pill", source:"Shared post", handle:"Who posted it first?",
-      title:"A secret teacher says homework is banned!",
-      body:"The post gives no name or school.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The post gives no name or school.","Ask who made this and how you could check it."],
-      explain:"Ask your teacher instead of trusting an unnamed post." },
-    { id:"b17", scene:"alert", source:"Park notice", handle:"Notice in the game",
-      title:"Park paths are closed after heavy rain",
-      body:"The park's own sign tells walkers which paths to avoid.",
-      verdict:"trust",
-      clues:["The park's own sign tells walkers which paths to avoid.","Look for the first source and what it really says."],
-      explain:"The park's signs explain which paths are open." },
-    { id:"b18", scene:"alert", source:"Shared post", handle:"Who posted it first?",
-      title:"I can tell the exact day the park will flood!",
-      body:"The person gives no way to check the guess.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The person gives no way to check the guess.","Ask who made this and how you could check it."],
-      explain:"Check the park and weather service with a grown-up." },
-    { id:"b19", scene:"podium", source:"Game help page", handle:"Notice in the game",
-      title:"A game warns about fake login messages",
-      body:"The game's own help page says not to share your password.",
-      verdict:"trust",
-      clues:["The game's own help page says not to share your password.","Look for the first source and what it really says."],
-      explain:"Keep passwords private, even if a message seems to be from the game." },
-    { id:"b20", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"Your game account will close! Type your password here.",
-      body:"The page looks like the game. The web address is different.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The page looks like the game. The web address is different.","Ask who made this and how you could check it."],
-      explain:"Ask a grown-up and open the game the usual way." },
-    { id:"b21", scene:"handshake", source:"Library", handle:"Notice in the game",
-      title:"Our library lists where book drive gifts went",
-      body:"The people who ran the drive share what they did with each gift.",
-      verdict:"trust",
-      clues:["The people who ran the drive share what they did with each gift.","Look for the first source and what it really says."],
-      explain:"An update you can check helps people see where their gifts went." },
-    { id:"b22", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"Pay first to join our club and get a prize!",
-      body:"The message gives no club name or meeting place.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The message gives no club name or meeting place.","Ask who made this and how you could check it."],
-      explain:"Ask a grown-up before paying a person you do not know." },
-    { id:"b23", scene:"face", source:"School office", handle:"Notice in the game",
-      title:"Our school fair has a new date",
-      body:"The school posts a list of times and places.",
-      verdict:"trust",
-      clues:["The school posts a list of times and places.","Look for the first source and what it really says."],
-      explain:"Use the school's own calendar to check your plans." },
-    { id:"b24", scene:"landscape_ai", source:"Shared post", handle:"Who posted it first?",
-      title:"This photo shows the park under water right now!",
-      body:"The person shows no date or original copy.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The person shows no date or original copy.","Ask who made this and how you could check it."],
-      explain:"Check when and where the picture was taken." },
-    { id:"b25", scene:"alert", source:"Snack shop", handle:"Notice in the game",
-      title:"The shop asks families to return one kind of snack box",
-      body:"The shop posts a box code that a grown-up can help check.",
-      verdict:"trust",
-      clues:["The shop posts a box code that a grown-up can help check.","Look for the first source and what it really says."],
-      explain:"The shop gives a detail you can check on the box." },
-    { id:"b26", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"This app knows whether anyone is lying!",
-      body:"The seller shows a big number but no test.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["The seller shows a big number but no test.","Ask who made this and how you could check it."],
-      explain:"A number by itself cannot prove the tool works." },
-    { id:"b27", scene:"podium", source:"Town notice", handle:"Notice in the game",
-      title:"The town corrects a rumor about park tickets",
-      body:"The town explains that you do not need a ticket.",
-      verdict:"trust",
-      clues:["The town explains that you do not need a ticket.","Look for the first source and what it really says."],
-      explain:"For park rules, check the people who run the park." },
-    { id:"b28", scene:"face_ai", source:"Shared post", handle:"Who posted it first?",
-      title:"A famous player wants you to buy game coins!",
-      body:"A short clip shows the offer. The player's own page does not show it.",
-      verdict:"flag", tactic:"A claim to check",
-      clues:["A short clip shows the offer. The player's own page does not show it.","Ask who made this and how you could check it."],
-      explain:"A clip can be changed. Check the whole clip and who posted it." }
-  ]},
-  // ClipTok — the short-video app. Same generic engine as Searcher/ChatterBox
-  // (appItems()/decideItem() don't know or care which app they're rendering),
-  // but video carries its own distinctive tactics that a text feed doesn't:
-  // dangerous "trends" packaged as harmless challenges, lip-synced deepfake
-  // clips, and heavily edited before/after cuts — worth its own app rather
-  // than folding into ChatterBox's text-post format.
-  video: { name:"ClipTok", icon:"🎬", tint:"#ff4470", items:[
-    // category: 'ai' (real vs AI-generated), 'viral' (unverified viral claim —
-    // needs evidence), 'edited' (real footage, misleadingly cut), 'persuasion'
-    // (creator wants you to buy/click/share — even when nothing's technically
-    // false), 'context' (real footage, wrong time/place/frame). See the
-    // category chip bar in renderPhone()'s video branch — this is the
-    // "controlled lab, not an infinite scroll feed" structure from the
-    // ClipTok redesign: every clip has a specific lesson, not just a fake/real coin flip.
-    // ── LOCAL VIDEO CLIPS (autoplay, top priority) ──
-    { id:"ct1", videoPath:"ClipTokVids/ct1.mp4", source:"@aibizarrely", handle:"41k followers", category:"ai",
-      title:"A clip shows a dog on a train track",
-      body:"The scene looks real, but the clip has no source you can check.",
-      verdict:"flag", tactic:"Changed or made-up clip",
-      clues:["The scene looks real, but the clip has no source you can check.","Ask who made this and how you could check it."],
-      explain:"AI can make a clip look real. Look for the first copy before sharing." },
-    { id:"ct2", videoPath:"ClipTokVids/ct2.mp4", source:"@nutritalks_1", handle:"edu · verified", category:"viral",
-      title:"What if vegetables could talk?",
-      body:"The clip makes vegetables into pretend characters.",
-      verdict:"trust",
-      clues:["The clip makes vegetables into pretend characters.","Look for the first source and what it really says."],
-      explain:"A made-up character can be fun. Check food facts with a trusted source." },
-    { id:"ct3", videoPath:"ClipTokVids/ct3.mp4", source:"@alreenbueno3", handle:"fashion creator", category:"context",
-      title:"A video shows ways to put an outfit together",
-      body:"The maker shows ideas people can try.",
-      verdict:"trust",
-      clues:["The maker shows ideas people can try.","Look for the first source and what it really says."],
-      explain:"Ideas and tastes can differ. You can use the parts you like." },
-    { id:"ct4", videoPath:"ClipTokVids/ct4.mp4", source:"@rourke.heath", handle:"tech · creator", category:"ai",
-      title:"An AI tool changes what a scene looks like",
-      body:"The clip shows what the tool can change.",
-      verdict:"trust",
-      clues:["The clip shows what the tool can change.","Look for the first source and what it really says."],
-      explain:"A tool can help make art. Label changed scenes when you share them." },
-    { id:"ct5", videoPath:"ClipTokVids/ct5.mp4", source:"@avadiscovery", handle:"explainer · 📍Philippines", category:"context",
-      title:"A short clip explains a news topic",
-      body:"It gives a quick look at why people disagree.",
-      verdict:"trust",
-      clues:["It gives a quick look at why people disagree.","Look for the first source and what it really says."],
-      explain:"A short video leaves things out. Look for the full story to learn more." },
-    { id:"ct6", videoPath:"ClipTokVids/ct6.mp4", source:"@shortsfaceless.com", handle:"tool · creator", category:"viral",
-      title:"A clip shares facts about onions and says AI helped make it",
-      body:"The maker names the tool they used.",
-      verdict:"trust",
-      clues:["The maker names the tool they used.","Look for the first source and what it really says."],
-      explain:"A clear AI label helps you know how a clip was made. You can still check the facts." },
-  ]},
-  social: { name:"ChatterBox", icon:"📱", tint:"#7c5cc4", items:[
-    { id:"s1", scene:"face_ai", source:"Shared post", handle:"Who posted it first?",
-      title:"You won't believe what they said! Share fast!",
-      body:"The post gives no full video or source.",
-      verdict:"flag",
-      clues:["The post gives no full video or source.","Ask who made this and how you could check it."],
-      explain:"A rush to share can stop you from checking what was said." },
-    { id:"s2", scene:"chart", source:"Shared post", handle:"Who posted it first?",
-      title:"Look! This chart says everything is getting worse.",
-      body:"The chart shows no numbers or dates.",
-      verdict:"flag",
-      clues:["The chart shows no numbers or dates.","Ask who made this and how you could check it."],
-      explain:"Read what a chart measures before you trust it." },
-    { id:"s3", scene:"landscape", source:"Weather service", handle:"Notice in the game",
-      title:"Heavy rain may come this weekend",
-      body:"The weather service posts a map and a time.",
-      verdict:"trust",
-      clues:["The weather service posts a map and a time.","Look for the first source and what it really says."],
-      explain:"A map and time help you check what the notice really says." },
-    { id:"s4", scene:"landscape", source:"Blanket drive team", handle:"Notice in the game",
-      title:"We collected enough blankets. Thank you!",
-      body:"The group that ran the drive shows the count.",
-      verdict:"trust",
-      clues:["The group that ran the drive shows the count.","Look for the first source and what it really says."],
-      explain:"Look for an update from the people who did the work." },
-    { id:"s5", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"This pill makes you stronger right away!",
-      body:"The page is selling a pill and shows no test.",
-      verdict:"flag",
-      clues:["The page is selling a pill and shows no test.","Ask who made this and how you could check it."],
-      explain:"Ask a trusted grown-up about things that promise to change your body." },
-    { id:"s6", scene:"landscape", source:"Town notice", handle:"Notice in the game",
-      title:"Some paths may flood after the rain",
-      body:"The town posts a map of the areas to watch.",
-      verdict:"trust",
-      clues:["The town posts a map of the areas to watch.","Look for the first source and what it really says."],
-      explain:"Use the map to check which paths the notice is about." },
-    { id:"s7", scene:"alert", source:"Shared post", handle:"Who posted it first?",
-      title:"Please share this lost pet notice!",
-      body:"The post is from years ago and has no new updates.",
-      verdict:"flag",
-      clues:["The post is from years ago and has no new updates.","Ask who made this and how you could check it."],
-      explain:"Check whether the pet was found before passing on the post." },
-    { id:"s8", scene:"handshake", source:"Help center", handle:"Notice in the game",
-      title:"The town shares news about a local help center",
-      body:"The center posts its own times and address.",
-      verdict:"trust",
-      clues:["The center posts its own times and address.","Look for the first source and what it really says."],
-      explain:"Check the center's latest notice before you go." },
-    { id:"s9", scene:"alert", source:"Shared post", handle:"Who posted it first?",
-      title:"All games will stop working tonight!",
-      body:"No game company or source is named.",
-      verdict:"flag",
-      clues:["No game company or source is named.","Ask who made this and how you could check it."],
-      explain:"A loud headline is not a reason to believe a post." },
-    { id:"s10", scene:"face", source:"Band page", handle:"Notice in the game",
-      title:"The band shares when show tickets go on sale",
-      body:"The band posts the date on its own page.",
-      verdict:"trust",
-      clues:["The band posts the date on its own page.","Look for the first source and what it really says."],
-      explain:"The band can tell you when its own show starts." },
-    { id:"s11", scene:"face_ai", source:"Shared post", handle:"Who posted it first?",
-      title:"A secret clip shows what the coach said!",
-      body:"The clip stops mid-sentence and has no link to the whole talk.",
-      verdict:"flag",
-      clues:["The clip stops mid-sentence and has no link to the whole talk.","Ask who made this and how you could check it."],
-      explain:"Look for the full clip before you decide what was said." },
-    { id:"s12", scene:"face", source:"School office", handle:"Notice in the game",
-      title:"Our school shares pictures from its ceremony",
-      body:"The school says when the pictures were taken.",
-      verdict:"trust",
-      clues:["The school says when the pictures were taken.","Look for the first source and what it really says."],
-      explain:"Check who posted the photos and which event they show." },
-    { id:"s13", scene:"pill", source:"Shared post", handle:"Who posted it first?",
-      title:"Buy this snack to think twice as fast!",
-      body:"The shop shows no fair test.",
-      verdict:"flag",
-      clues:["The shop shows no fair test.","Ask who made this and how you could check it."],
-      explain:"A shop's promise is an ad. Look for a fair test." },
-    { id:"s14", scene:"podium", source:"Airline notice", handle:"Notice in the game",
-      title:"Flights may be late because of the weather",
-      body:"The airline says where to check each flight.",
-      verdict:"trust",
-      clues:["The airline says where to check each flight.","Look for the first source and what it really says."],
-      explain:"The airline can tell you about its own flights." },
-    { id:"s15", scene:"alert", source:"Shared post", handle:"Who posted it first?",
-      title:"A famous player is leaving forever, someone says!",
-      body:"The post includes no name or link.",
-      verdict:"flag",
-      clues:["The post includes no name or link.","Ask who made this and how you could check it."],
-      explain:"Check what the team or player has actually said." },
-    { id:"s16", scene:"podium", source:"School office", handle:"Notice in the game",
-      title:"The school says there is no new lunch fee",
-      body:"The office shares a note with the real lunch prices.",
-      verdict:"trust",
-      clues:["The office shares a note with the real lunch prices.","Look for the first source and what it really says."],
-      explain:"Use the school's own notice for its prices." },
-    { id:"s17", scene:"scam", source:"Shared post", handle:"Who posted it first?",
-      title:"Win a free phone! Tag five friends first!",
-      body:"The account repeats the same offer and shows no rules.",
-      verdict:"flag",
-      clues:["The account repeats the same offer and shows no rules.","Ask who made this and how you could check it."],
-      explain:"A prize offer can try to make you share it. Ask a grown-up to check." },
-    { id:"s18", scene:"podium", source:"Town meeting", handle:"Notice in the game",
-      title:"Here is the whole talk from the town meeting",
-      body:"The town posts a full video with a date.",
-      verdict:"trust",
-      clues:["The town posts a full video with a date.","Look for the first source and what it really says."],
-      explain:"The whole video lets you check what people said." },
-    { id:"s19", scene:"alert", source:"Shared post", handle:"Who posted it first?",
-      title:"All the town's traffic lights will turn into disco balls!",
-      body:"The account posts jokes and gives no town notice.",
-      verdict:"flag",
-      clues:["The account posts jokes and gives no town notice.","Ask who made this and how you could check it."],
-      explain:"A funny post can be pretend. Look at who made it." },
-    { id:"s20", scene:"landscape", source:"Food drive team", handle:"Notice in the game",
-      title:"The food drive shares an update",
-      body:"The people who ran the drive list where the boxes went.",
-      verdict:"trust",
-      clues:["The people who ran the drive list where the boxes went.","Look for the first source and what it really says."],
-      explain:"A clear update helps you see what the group did." },
-    { id:"s21", scene:"chart", source:"Shared post", handle:"Who posted it first?",
-      title:"A new game makes every kid sick!",
-      body:"The post gives no proof and asks people to hurry.",
-      verdict:"flag",
-      clues:["The post gives no proof and asks people to hurry.","Ask who made this and how you could check it."],
-      explain:"Show a worrying post to a trusted grown-up before sharing it." },
-    { id:"s22", scene:"alert", source:"Town notice", handle:"Notice in the game",
-      title:"The creek is rising near the market",
-      body:"The town shows where it checked the water level.",
-      verdict:"trust",
-      clues:["The town shows where it checked the water level.","Look for the first source and what it really says."],
-      explain:"Check the date and place before acting on a warning." },
-    { id:"s23", scene:"landscape_ai", source:"Shared post", handle:"Who posted it first?",
-      title:"This old photo shows a flood today!",
-      body:"The same photo appeared in a story last year.",
-      verdict:"flag",
-      clues:["The same photo appeared in a story last year.","Ask who made this and how you could check it."],
-      explain:"Find the first copy of the photo and look at its date." },
-    { id:"s24", scene:"face", source:"Class garden club", handle:"Notice in the game",
-      title:"Our class checked a claim about growing beans",
-      body:"The class shows how it planted and watered two pots.",
-      verdict:"trust",
-      clues:["The class shows how it planted and watered two pots.","Look for the first source and what it really says."],
-      explain:"Good notes tell you what someone actually tested." },
-    { id:"s25", scene:"chart", source:"Shared post", handle:"Who posted it first?",
-      title:"An AI says this game item will be worth ten times more soon",
-      body:"The post shows a guess and gives no source.",
-      verdict:"flag",
-      clues:["The post shows a guess and gives no source.","Ask who made this and how you could check it."],
-      explain:"Do not pay based on an AI guess. Ask a grown-up to help check." },
-    { id:"s26", scene:"podium", source:"School office", handle:"Notice in the game",
-      title:"Final quiz times are posted",
-      body:"The school posts the start time for each class.",
-      verdict:"trust",
-      clues:["The school posts the start time for each class.","Look for the first source and what it really says."],
-      explain:"The school can tell you when its own quiz starts." },
-    { id:"s27", scene:"face_ai", source:"Shared post", handle:"Who posted it first?",
-      title:"Send your password to get game coins!",
-      body:"The game shows no prize in your rewards.",
-      verdict:"flag",
-      clues:["The game shows no prize in your rewards.","Ask who made this and how you could check it."],
-      explain:"Keep your password private and tell a trusted grown-up." },
-    { id:"s28", scene:"podium", source:"Beach staff", handle:"Notice in the game",
-      title:"The beach is open again",
-      body:"The beach staff posts a new sign with the time.",
-      verdict:"trust",
-      clues:["The beach staff posts a new sign with the time.","Look for the first source and what it really says."],
-      explain:"Check the latest sign from the people who look after the beach." }
-  ]},
-  // Detective Mode used to be a standalone top-level mode (its own device
-  // button) -- it's a phone app now, same as Searcher/ChatterBox/Messages,
-  // reusing DETECTIVE_CASES/initPlay()/#playBody untouched (see the
-  // phone.app==="play" branch in renderPhone()).
-  play: { name:"Detective", icon:"\ud83c\udfae", tint:"var(--play-col)" },
-  messages: { name:"Messages", icon:"💬", tint:"#06d6a0" },
-  soulsync: { name:"ThinkSync", icon:"\ud83e\udd16", tint:"#b968e0", avatar:"ai_avatar" }
+  browser: {
+    name: "Searcher",
+    icon: "🌐",
+    tint: "#3a6ea5",
+    items: [
+      {
+        id: "b1",
+        scene: "handshake",
+        source: "Town notice",
+        handle: "Notice in the game",
+        title: "A new bike path opens on Friday",
+        body: "The town posts a map and start date.",
+        verdict: "trust",
+        clues: ["The town posts a map and start date.","Look for the first source and what it really says."],
+        explain: "The town's own map shows where the path goes."
+      },
+      {
+        id: "b2",
+        scene: "pill",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "This drink makes you run twice as fast!",
+        body: "A drink shop makes the promise. It shows no running test.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["A drink shop makes the promise. It shows no running test.","Ask who made this and how you could check it."],
+        explain: "The shop wants to sell a drink. Ask for a fair test."
+      },
+      {
+        id: "b3",
+        scene: "podium",
+        source: "Class teacher",
+        handle: "Notice in the game",
+        title: "Voting for a new class game starts Monday",
+        body: "The teacher posts the voting plan.",
+        verdict: "trust",
+        clues: ["The teacher posts the voting plan.","Look for the first source and what it really says."],
+        explain: "Check who runs the vote and where they posted the date."
+      },
+      {
+        id: "b4",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Send one game coin and get ten back!",
+        body: "A stranger wants you to send your coins first.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["A stranger wants you to send your coins first.","Ask who made this and how you could check it."],
+        explain: "Ask a trusted grown-up before sending money or game items."
+      },
+      {
+        id: "b5",
+        scene: "alert",
+        source: "Weather service",
+        handle: "Notice in the game",
+        title: "Heavy rain may come this weekend",
+        body: "The weather service shares a map and time.",
+        verdict: "trust",
+        clues: ["The weather service shares a map and time.","Look for the first source and what it really says."],
+        explain: "Look for the weather service's own update."
+      },
+      {
+        id: "b6",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "This lamp makes you fall asleep in a minute!",
+        body: "A lamp ad gives no test of the claim.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["A lamp ad gives no test of the claim.","Ask who made this and how you could check it."],
+        explain: "An ad cannot prove a promise by saying it loudly."
+      },
+      {
+        id: "b7",
+        scene: "podium",
+        source: "School office",
+        handle: "Notice in the game",
+        title: "The school shares dates for new pupils",
+        body: "The school lists when families can visit.",
+        verdict: "trust",
+        clues: ["The school lists when families can visit.","Look for the first source and what it really says."],
+        explain: "The dates come from the people who run the school."
+      },
+      {
+        id: "b8",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Send your login code to win free game time!",
+        body: "A message asks for the number your game just sent you.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["A message asks for the number your game just sent you.","Ask who made this and how you could check it."],
+        explain: "Login codes are private. Ask a trusted grown-up."
+      },
+      {
+        id: "b9",
+        scene: "chart",
+        source: "School paper",
+        handle: "Notice in the game",
+        title: "Some pupils liked quiet reading time",
+        body: "A school paper shows what the class voted on.",
+        verdict: "trust",
+        clues: ["A school paper shows what the class voted on.","Look for the first source and what it really says."],
+        explain: "Find out who got to vote before speaking for everyone."
+      },
+      {
+        id: "b10",
+        scene: "alert",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "The town is hiding a giant robot!",
+        body: "The post says to click now. It gives no source.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The post says to click now. It gives no source.","Ask who made this and how you could check it."],
+        explain: "A big surprise is a good time to pause and check."
+      },
+      {
+        id: "b11",
+        scene: "handshake",
+        source: "School book drive",
+        handle: "Notice in the game",
+        title: "The school book drive reached its goal",
+        body: "The school shows how many books it collected.",
+        verdict: "trust",
+        clues: ["The school shows how many books it collected.","Look for the first source and what it really says."],
+        explain: "The people who counted the books shared the total."
+      },
+      {
+        id: "b12",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Send your money now to help the park!",
+        body: "An unnamed page asks for money today.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["An unnamed page asks for money today.","Ask who made this and how you could check it."],
+        explain: "Ask a grown-up to help check who is collecting the money."
+      },
+      {
+        id: "b13",
+        scene: "podium",
+        source: "Town notice",
+        handle: "Notice in the game",
+        title: "The road by the park will close on Monday",
+        body: "The town shares a sign and a map.",
+        verdict: "trust",
+        clues: ["The town shares a sign and a map.","Look for the first source and what it really says."],
+        explain: "The town's map can help you plan a different route."
+      },
+      {
+        id: "b14",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "AI can guess the winning number every time!",
+        body: "An app asks you to pay for its guesses.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["An app asks you to pay for its guesses.","Ask who made this and how you could check it."],
+        explain: "A computer's guess is still a guess."
+      },
+      {
+        id: "b15",
+        scene: "pill",
+        source: "School nurse",
+        handle: "Notice in the game",
+        title: "The school nurse shares a note for families",
+        body: "The note says where to ask questions.",
+        verdict: "trust",
+        clues: ["The note says where to ask questions.","Look for the first source and what it really says."],
+        explain: "Check the school's own note and ask a grown-up if you have questions."
+      },
+      {
+        id: "b16",
+        scene: "pill",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "A secret teacher says homework is banned!",
+        body: "The post gives no name or school.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The post gives no name or school.","Ask who made this and how you could check it."],
+        explain: "Ask your teacher instead of trusting an unnamed post."
+      },
+      {
+        id: "b17",
+        scene: "alert",
+        source: "Park notice",
+        handle: "Notice in the game",
+        title: "Park paths are closed after heavy rain",
+        body: "The park's own sign tells walkers which paths to avoid.",
+        verdict: "trust",
+        clues: ["The park's own sign tells walkers which paths to avoid.","Look for the first source and what it really says."],
+        explain: "The park's signs explain which paths are open."
+      },
+      {
+        id: "b18",
+        scene: "alert",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "I can tell the exact day the park will flood!",
+        body: "The person gives no way to check the guess.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The person gives no way to check the guess.","Ask who made this and how you could check it."],
+        explain: "Check the park and weather service with a grown-up."
+      },
+      {
+        id: "b19",
+        scene: "podium",
+        source: "Game help page",
+        handle: "Notice in the game",
+        title: "A game warns about fake login messages",
+        body: "The game's own help page says not to share your password.",
+        verdict: "trust",
+        clues: ["The game's own help page says not to share your password.","Look for the first source and what it really says."],
+        explain: "Keep passwords private, even if a message seems to be from the game."
+      },
+      {
+        id: "b20",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Your game account will close! Type your password here.",
+        body: "The page looks like the game. The web address is different.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The page looks like the game. The web address is different.","Ask who made this and how you could check it."],
+        explain: "Ask a grown-up and open the game the usual way."
+      },
+      {
+        id: "b21",
+        scene: "handshake",
+        source: "Library",
+        handle: "Notice in the game",
+        title: "Our library lists where book drive gifts went",
+        body: "The people who ran the drive share what they did with each gift.",
+        verdict: "trust",
+        clues: [
+          "The people who ran the drive share what they did with each gift.",
+          "Look for the first source and what it really says."
+        ],
+        explain: "An update you can check helps people see where their gifts went."
+      },
+      {
+        id: "b22",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Pay first to join our club and get a prize!",
+        body: "The message gives no club name or meeting place.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The message gives no club name or meeting place.","Ask who made this and how you could check it."],
+        explain: "Ask a grown-up before paying a person you do not know."
+      },
+      {
+        id: "b23",
+        scene: "face",
+        source: "School office",
+        handle: "Notice in the game",
+        title: "Our school fair has a new date",
+        body: "The school posts a list of times and places.",
+        verdict: "trust",
+        clues: ["The school posts a list of times and places.","Look for the first source and what it really says."],
+        explain: "Use the school's own calendar to check your plans."
+      },
+      {
+        id: "b24",
+        scene: "landscape_ai",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "This photo shows the park under water right now!",
+        body: "The person shows no date or original copy.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The person shows no date or original copy.","Ask who made this and how you could check it."],
+        explain: "Check when and where the picture was taken."
+      },
+      {
+        id: "b25",
+        scene: "alert",
+        source: "Snack shop",
+        handle: "Notice in the game",
+        title: "The shop asks families to return one kind of snack box",
+        body: "The shop posts a box code that a grown-up can help check.",
+        verdict: "trust",
+        clues: ["The shop posts a box code that a grown-up can help check.","Look for the first source and what it really says."],
+        explain: "The shop gives a detail you can check on the box."
+      },
+      {
+        id: "b26",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "This app knows whether anyone is lying!",
+        body: "The seller shows a big number but no test.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: ["The seller shows a big number but no test.","Ask who made this and how you could check it."],
+        explain: "A number by itself cannot prove the tool works."
+      },
+      {
+        id: "b27",
+        scene: "podium",
+        source: "Town notice",
+        handle: "Notice in the game",
+        title: "The town corrects a rumor about park tickets",
+        body: "The town explains that you do not need a ticket.",
+        verdict: "trust",
+        clues: ["The town explains that you do not need a ticket.","Look for the first source and what it really says."],
+        explain: "For park rules, check the people who run the park."
+      },
+      {
+        id: "b28",
+        scene: "face_ai",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "A famous player wants you to buy game coins!",
+        body: "A short clip shows the offer. The player's own page does not show it.",
+        verdict: "flag",
+        tactic: "A claim to check",
+        clues: [
+          "A short clip shows the offer. The player's own page does not show it.",
+          "Ask who made this and how you could check it."
+        ],
+        explain: "A clip can be changed. Check the whole clip and who posted it."
+      }
+    ]
+  },
+  video: {
+    name: "ClipTok",
+    icon: "🎬",
+    tint: "#ff4470",
+    items: [
+      {
+        id: "ct1",
+        source: "Park Clips",
+        handle: "A made-up scene",
+        category: "ai",
+        title: "A park with two suns?",
+        body: "A clip says it shows our park. Look up and count the suns.",
+        verdict: "flag",
+        tactic: "A made-up scene",
+        clues: ["A clip says it shows our park. Look up and count the suns.","Check what the clip shows and who made it."],
+        explain: "Two suns are a clue that this clip was made up. Look for who made it before sharing.",
+        frames: [
+          {"scene":"landscape_ai","text":"Our park today?"},
+          {"scene":"landscape_ai","text":"Where did this picture come from?"}
+        ]
+      },
+      {
+        id: "ct2",
+        source: "Story Club",
+        handle: "Pretend story",
+        category: "viral",
+        title: "A pretend garden story",
+        body: "The title says this is a story. The garden has a new look in each picture.",
+        verdict: "trust",
+        clues: [
+          "The title says this is a story. The garden has a new look in each picture.",
+          "Check what the clip shows and who made it."
+        ],
+        explain: "Make-believe is fun when it is clear that it is a story.",
+        frames: [{"scene":"landscape","text":"A pretend garden"},{"scene":"landscape_ai","text":"What might happen next?"}]
+      },
+      {
+        id: "ct3",
+        source: "Draw With Me",
+        handle: "Art idea",
+        category: "context",
+        title: "Draw two kinds of hills",
+        body: "The maker shows two ways to draw hills and says both are drawings.",
+        verdict: "trust",
+        clues: [
+          "The maker shows two ways to draw hills and says both are drawings.",
+          "Check what the clip shows and who made it."
+        ],
+        explain: "Drawings can show an idea. The maker tells you what you are looking at.",
+        frames: [{"scene":"landscape","text":"Draw one hill"},{"scene":"landscape_ai","text":"Try drawing it a different way"}]
+      },
+      {
+        id: "ct4",
+        source: "Picture Club",
+        handle: "Changed pictures",
+        category: "ai",
+        title: "One picture, then a changed picture",
+        body: "The maker shows the first drawing and says what they added to the next one.",
+        verdict: "trust",
+        clues: [
+          "The maker shows the first drawing and says what they added to the next one.",
+          "Check what the clip shows and who made it."
+        ],
+        explain: "It helps to label a changed picture when you show it to other people.",
+        frames: [{"scene":"landscape","text":"First drawing"},{"scene":"landscape_ai","text":"Changed drawing"}]
+      },
+      {
+        id: "ct5",
+        source: "School News",
+        handle: "School notice",
+        category: "context",
+        title: "When is the school fair?",
+        body: "The first picture says the date. The next shows the school's notice as the source.",
+        verdict: "trust",
+        clues: [
+          "The first picture says the date. The next shows the school's notice as the source.",
+          "Check what the clip shows and who made it."
+        ],
+        explain: "A short clip is easier to check when it names its source.",
+        frames: [{"scene":"newspaper","text":"School fair at noon"},{"scene":"podium","text":"Source: the school notice"}]
+      },
+      {
+        id: "ct6",
+        source: "Game Art Club",
+        handle: "Made with AI",
+        category: "viral",
+        title: "Plants in a game",
+        body: "The maker shows a drawing and says a computer tool called AI helped make it.",
+        verdict: "trust",
+        clues: [
+          "The maker shows a drawing and says a computer tool called AI helped make it.",
+          "Check what the clip shows and who made it."
+        ],
+        explain: "A label tells people how the picture was made. You can still check what it says.",
+        frames: [{"scene":"landscape","text":"Game art"},{"scene":"ai_avatar","text":"Made with help from AI"}]
+      }
+    ]
+  },
+  social: {
+    name: "ChatterBox",
+    icon: "📱",
+    tint: "#7c5cc4",
+    items: [
+      {
+        id: "s1",
+        scene: "face_ai",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "You won't believe what they said! Share fast!",
+        body: "The post gives no full video or source.",
+        verdict: "flag",
+        clues: ["The post gives no full video or source.","Ask who made this and how you could check it."],
+        explain: "A rush to share can stop you from checking what was said."
+      },
+      {
+        id: "s2",
+        scene: "chart",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Look! This chart says everything is getting worse.",
+        body: "The chart shows no numbers or dates.",
+        verdict: "flag",
+        clues: ["The chart shows no numbers or dates.","Ask who made this and how you could check it."],
+        explain: "Read what a chart measures before you trust it."
+      },
+      {
+        id: "s3",
+        scene: "landscape",
+        source: "Weather service",
+        handle: "Notice in the game",
+        title: "Heavy rain may come this weekend",
+        body: "The weather service posts a map and a time.",
+        verdict: "trust",
+        clues: ["The weather service posts a map and a time.","Look for the first source and what it really says."],
+        explain: "A map and time help you check what the notice really says."
+      },
+      {
+        id: "s4",
+        scene: "landscape",
+        source: "Blanket drive team",
+        handle: "Notice in the game",
+        title: "We collected enough blankets. Thank you!",
+        body: "The group that ran the drive shows the count.",
+        verdict: "trust",
+        clues: ["The group that ran the drive shows the count.","Look for the first source and what it really says."],
+        explain: "Look for an update from the people who did the work."
+      },
+      {
+        id: "s5",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "This pill makes you stronger right away!",
+        body: "The page is selling a pill and shows no test.",
+        verdict: "flag",
+        clues: ["The page is selling a pill and shows no test.","Ask who made this and how you could check it."],
+        explain: "Ask a trusted grown-up about things that promise to change your body."
+      },
+      {
+        id: "s6",
+        scene: "landscape",
+        source: "Town notice",
+        handle: "Notice in the game",
+        title: "Some paths may flood after the rain",
+        body: "The town posts a map of the areas to watch.",
+        verdict: "trust",
+        clues: ["The town posts a map of the areas to watch.","Look for the first source and what it really says."],
+        explain: "Use the map to check which paths the notice is about."
+      },
+      {
+        id: "s7",
+        scene: "alert",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Please share this lost pet notice!",
+        body: "The post is from years ago and has no new updates.",
+        verdict: "flag",
+        clues: ["The post is from years ago and has no new updates.","Ask who made this and how you could check it."],
+        explain: "Check whether the pet was found before passing on the post."
+      },
+      {
+        id: "s8",
+        scene: "handshake",
+        source: "Help center",
+        handle: "Notice in the game",
+        title: "The town shares news about a local help center",
+        body: "The center posts its own times and address.",
+        verdict: "trust",
+        clues: ["The center posts its own times and address.","Look for the first source and what it really says."],
+        explain: "Check the center's latest notice before you go."
+      },
+      {
+        id: "s9",
+        scene: "alert",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "All games will stop working tonight!",
+        body: "No game company or source is named.",
+        verdict: "flag",
+        clues: ["No game company or source is named.","Ask who made this and how you could check it."],
+        explain: "A loud headline is not a reason to believe a post."
+      },
+      {
+        id: "s10",
+        scene: "face",
+        source: "Band page",
+        handle: "Notice in the game",
+        title: "The band shares when show tickets go on sale",
+        body: "The band posts the date on its own page.",
+        verdict: "trust",
+        clues: ["The band posts the date on its own page.","Look for the first source and what it really says."],
+        explain: "The band can tell you when its own show starts."
+      },
+      {
+        id: "s11",
+        scene: "face_ai",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "A secret clip shows what the coach said!",
+        body: "The clip stops mid-sentence and has no link to the whole talk.",
+        verdict: "flag",
+        clues: ["The clip stops mid-sentence and has no link to the whole talk.","Ask who made this and how you could check it."],
+        explain: "Look for the full clip before you decide what was said."
+      },
+      {
+        id: "s12",
+        scene: "face",
+        source: "School office",
+        handle: "Notice in the game",
+        title: "Our school shares pictures from its ceremony",
+        body: "The school says when the pictures were taken.",
+        verdict: "trust",
+        clues: ["The school says when the pictures were taken.","Look for the first source and what it really says."],
+        explain: "Check who posted the photos and which event they show."
+      },
+      {
+        id: "s13",
+        scene: "pill",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Buy this snack to think twice as fast!",
+        body: "The shop shows no fair test.",
+        verdict: "flag",
+        clues: ["The shop shows no fair test.","Ask who made this and how you could check it."],
+        explain: "A shop's promise is an ad. Look for a fair test."
+      },
+      {
+        id: "s14",
+        scene: "podium",
+        source: "Airline notice",
+        handle: "Notice in the game",
+        title: "Flights may be late because of the weather",
+        body: "The airline says where to check each flight.",
+        verdict: "trust",
+        clues: ["The airline says where to check each flight.","Look for the first source and what it really says."],
+        explain: "The airline can tell you about its own flights."
+      },
+      {
+        id: "s15",
+        scene: "alert",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "A famous player is leaving forever, someone says!",
+        body: "The post includes no name or link.",
+        verdict: "flag",
+        clues: ["The post includes no name or link.","Ask who made this and how you could check it."],
+        explain: "Check what the team or player has actually said."
+      },
+      {
+        id: "s16",
+        scene: "podium",
+        source: "School office",
+        handle: "Notice in the game",
+        title: "The school says there is no new lunch fee",
+        body: "The office shares a note with the real lunch prices.",
+        verdict: "trust",
+        clues: ["The office shares a note with the real lunch prices.","Look for the first source and what it really says."],
+        explain: "Use the school's own notice for its prices."
+      },
+      {
+        id: "s17",
+        scene: "scam",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Win a free phone! Tag five friends first!",
+        body: "The account repeats the same offer and shows no rules.",
+        verdict: "flag",
+        clues: ["The account repeats the same offer and shows no rules.","Ask who made this and how you could check it."],
+        explain: "A prize offer can try to make you share it. Ask a grown-up to check."
+      },
+      {
+        id: "s18",
+        scene: "podium",
+        source: "Town meeting",
+        handle: "Notice in the game",
+        title: "Here is the whole talk from the town meeting",
+        body: "The town posts a full video with a date.",
+        verdict: "trust",
+        clues: ["The town posts a full video with a date.","Look for the first source and what it really says."],
+        explain: "The whole video lets you check what people said."
+      },
+      {
+        id: "s19",
+        scene: "alert",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "All the town's traffic lights will turn into disco balls!",
+        body: "The account posts jokes and gives no town notice.",
+        verdict: "flag",
+        clues: ["The account posts jokes and gives no town notice.","Ask who made this and how you could check it."],
+        explain: "A funny post can be pretend. Look at who made it."
+      },
+      {
+        id: "s20",
+        scene: "landscape",
+        source: "Food drive team",
+        handle: "Notice in the game",
+        title: "The food drive shares an update",
+        body: "The people who ran the drive list where the boxes went.",
+        verdict: "trust",
+        clues: ["The people who ran the drive list where the boxes went.","Look for the first source and what it really says."],
+        explain: "A clear update helps you see what the group did."
+      },
+      {
+        id: "s21",
+        scene: "chart",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "A new game makes every kid sick!",
+        body: "The post gives no proof and asks people to hurry.",
+        verdict: "flag",
+        clues: ["The post gives no proof and asks people to hurry.","Ask who made this and how you could check it."],
+        explain: "Show a worrying post to a trusted grown-up before sharing it."
+      },
+      {
+        id: "s22",
+        scene: "alert",
+        source: "Town notice",
+        handle: "Notice in the game",
+        title: "The creek is rising near the market",
+        body: "The town shows where it checked the water level.",
+        verdict: "trust",
+        clues: ["The town shows where it checked the water level.","Look for the first source and what it really says."],
+        explain: "Check the date and place before acting on a warning."
+      },
+      {
+        id: "s23",
+        scene: "landscape_ai",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "This old photo shows a flood today!",
+        body: "The same photo appeared in a story last year.",
+        verdict: "flag",
+        clues: ["The same photo appeared in a story last year.","Ask who made this and how you could check it."],
+        explain: "Find the first copy of the photo and look at its date."
+      },
+      {
+        id: "s24",
+        scene: "face",
+        source: "Class garden club",
+        handle: "Notice in the game",
+        title: "Our class checked a claim about growing beans",
+        body: "The class shows how it planted and watered two pots.",
+        verdict: "trust",
+        clues: ["The class shows how it planted and watered two pots.","Look for the first source and what it really says."],
+        explain: "Good notes tell you what someone actually tested."
+      },
+      {
+        id: "s25",
+        scene: "chart",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "An AI says this game item will be worth ten times more soon",
+        body: "The post shows a guess and gives no source.",
+        verdict: "flag",
+        clues: ["The post shows a guess and gives no source.","Ask who made this and how you could check it."],
+        explain: "Do not pay based on an AI guess. Ask a grown-up to help check."
+      },
+      {
+        id: "s26",
+        scene: "podium",
+        source: "School office",
+        handle: "Notice in the game",
+        title: "Final quiz times are posted",
+        body: "The school posts the start time for each class.",
+        verdict: "trust",
+        clues: ["The school posts the start time for each class.","Look for the first source and what it really says."],
+        explain: "The school can tell you when its own quiz starts."
+      },
+      {
+        id: "s27",
+        scene: "face_ai",
+        source: "Shared post",
+        handle: "Who posted it first?",
+        title: "Send your password to get game coins!",
+        body: "The game shows no prize in your rewards.",
+        verdict: "flag",
+        clues: ["The game shows no prize in your rewards.","Ask who made this and how you could check it."],
+        explain: "Keep your password private and tell a trusted grown-up."
+      },
+      {
+        id: "s28",
+        scene: "podium",
+        source: "Beach staff",
+        handle: "Notice in the game",
+        title: "The beach is open again",
+        body: "The beach staff posts a new sign with the time.",
+        verdict: "trust",
+        clues: ["The beach staff posts a new sign with the time.","Look for the first source and what it really says."],
+        explain: "Check the latest sign from the people who look after the beach."
+      }
+    ]
+  },
+  play: {"name":"Detective","icon":"🎮","tint":"var(--play-col)"},
+  messages: {"name":"Messages","icon":"💬","tint":"#06d6a0"},
+  soulsync: {"name":"ThinkSync","icon":"🤖","tint":"#b968e0","avatar":"ai_avatar"}
 };
 
 // "Why am I seeing this?" used to be a pure reveal \u2014 tap it, read a static
@@ -15157,8 +15352,8 @@ var SEARCH_CASES = [
       {
         title: "Garden club test",
         source: "Garden club test",
-        domain: "health.harvard.edu",
-        date: "2023",
+        domain: "site-1.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippet: "One kind grew in the dark at first. The second kind did not.",
@@ -15167,8 +15362,8 @@ var SEARCH_CASES = [
       {
         title: "Seed shop",
         source: "Seed shop",
-        domain: "artofkava.com",
-        date: "2024",
+        domain: "site-2.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "Our packet grows well if you follow the steps. We sell just one kind.",
@@ -15177,8 +15372,8 @@ var SEARCH_CASES = [
       {
         title: "A garden comment",
         source: "A garden comment",
-        domain: "reddit.com",
-        date: "2021",
+        domain: "site-3.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "My seed grew, so they all can! There are no notes or pictures.",
@@ -15187,8 +15382,8 @@ var SEARCH_CASES = [
       {
         title: "Seed starter ad",
         source: "Seed starter ad",
-        domain: "tallboost-secrets.info",
-        date: "2025",
+        domain: "site-4.test",
+        date: "Game example",
         type: "Ad",
         credibility: "low",
         sponsored: true,
@@ -15198,8 +15393,8 @@ var SEARCH_CASES = [
       {
         title: "Class garden notebook",
         source: "Class garden notebook",
-        domain: "health.clevelandclinic.org",
-        date: "2022",
+        domain: "site-5.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippetTrap: true,
@@ -15252,8 +15447,8 @@ var SEARCH_CASES = [
       {
         title: "Class art report",
         source: "Class art report",
-        domain: "nature.com",
-        date: "1993",
+        domain: "site-1.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippet: "Some children drew more lines with music. The class did not rate their drawings.",
@@ -15262,8 +15457,8 @@ var SEARCH_CASES = [
       {
         title: "Music club notice",
         source: "Music club notice",
-        domain: "nytimes.com (1993 archive)",
-        date: "1993",
+        domain: "site-2.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippetTrap: true,
@@ -15273,8 +15468,8 @@ var SEARCH_CASES = [
       {
         title: "Video comment",
         source: "Video comment",
-        domain: "tiktok.com",
-        date: "2026",
+        domain: "site-3.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "My drawing looked great with music, so everyone should do it.",
@@ -15283,8 +15478,8 @@ var SEARCH_CASES = [
       {
         title: "Teacher's notes",
         source: "Teacher's notes",
-        domain: "skepticalinquirer.org",
-        date: "2023",
+        domain: "site-4.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippet: "Some children asked for quiet. The class did not choose a winning drawing.",
@@ -15293,8 +15488,8 @@ var SEARCH_CASES = [
       {
         title: "Headphone shop",
         source: "Headphone shop",
-        domain: "reddit.com",
-        date: "2024",
+        domain: "site-5.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "We sell headphones for drawing. We do not show a class test.",
@@ -15346,8 +15541,8 @@ var SEARCH_CASES = [
       {
         title: "Teacher's vote sheet",
         source: "Teacher's vote sheet",
-        domain: "who.int",
-        date: "2024",
+        domain: "site-1.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippetTrap: true,
@@ -15357,8 +15552,8 @@ var SEARCH_CASES = [
       {
         title: "Game club note",
         source: "Game club note",
-        domain: "(opinion section)",
-        date: "2024",
+        domain: "site-2.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "Four members want the new game. The club did not ask the whole class.",
@@ -15367,8 +15562,8 @@ var SEARCH_CASES = [
       {
         title: "Playground comment",
         source: "Playground comment",
-        domain: "tiktok.com",
-        date: "2026",
+        domain: "site-3.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "Everyone I know loves it! No other views are shown.",
@@ -15377,8 +15572,8 @@ var SEARCH_CASES = [
       {
         title: "Class register",
         source: "Class register",
-        domain: "hhs.gov",
-        date: "2023",
+        domain: "site-4.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippet: "Some children were away when the vote happened.",
@@ -15387,8 +15582,8 @@ var SEARCH_CASES = [
       {
         title: "An unsigned note",
         source: "An unsigned note",
-        domain: "panicnews24.info",
-        date: "2025",
+        domain: "site-5.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "The whole class wants it! It never says who was asked.",
@@ -15440,8 +15635,8 @@ var SEARCH_CASES = [
       {
         title: "Shared clip",
         source: "Shared clip",
-        domain: "facebook.com",
-        date: "2026",
+        domain: "site-1.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "Someone says ‘all AI is banned!’ The clip leaves out the rest of the rule.",
@@ -15450,8 +15645,8 @@ var SEARCH_CASES = [
       {
         title: "School rule page",
         source: "School rule page",
-        domain: "deped.gov.ph",
-        date: "2026",
+        domain: "site-2.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippetTrap: true,
@@ -15461,8 +15656,8 @@ var SEARCH_CASES = [
       {
         title: "Class group message",
         source: "Class group message",
-        domain: "reddit.com",
-        date: "2026",
+        domain: "site-3.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "Someone heard that AI was banned, but did not ask a teacher.",
@@ -15471,8 +15666,8 @@ var SEARCH_CASES = [
       {
         title: "Club note",
         source: "Club note",
-        domain: "(opinion section)",
-        date: "2026",
+        domain: "site-4.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "Our club has a rule about making your own pictures. It only applies to the club.",
@@ -15481,8 +15676,8 @@ var SEARCH_CASES = [
       {
         title: "Unsigned post",
         source: "Unsigned post",
-        domain: "paniceducationtoday.info",
-        date: "2026",
+        domain: "site-5.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "No computer tools at school starting tomorrow! The post has no source.",
@@ -15534,8 +15729,8 @@ var SEARCH_CASES = [
       {
         title: "Copied video",
         source: "Copied video",
-        domain: "tiktok.com",
-        date: "2026",
+        domain: "site-1.test",
+        date: "Game example",
         type: "Unclear source",
         credibility: "low",
         snippet: "The clip stops after the coach says ‘it's canceled.’ It does not show what they meant.",
@@ -15544,8 +15739,8 @@ var SEARCH_CASES = [
       {
         title: "Team calendar",
         source: "Team calendar",
-        domain: "(verified social profile)",
-        date: "checked today",
+        domain: "site-2.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippet: "The game is still listed. Practice is crossed out.",
@@ -15554,8 +15749,8 @@ var SEARCH_CASES = [
       {
         title: "Full coach video",
         source: "Full coach video",
-        domain: "unesco.org",
-        date: "2024",
+        domain: "site-3.test",
+        date: "Game example",
         type: "Source you can check",
         credibility: "high",
         snippetTrap: true,
@@ -15565,8 +15760,8 @@ var SEARCH_CASES = [
       {
         title: "Parent group note",
         source: "Parent group note",
-        domain: "tiktok.com",
-        date: "2026",
+        domain: "site-4.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "One parent thought the coach meant the game, but that parent did not hear the whole clip.",
@@ -15575,8 +15770,8 @@ var SEARCH_CASES = [
       {
         title: "Fan page",
         source: "Fan page",
-        domain: "reddit.com",
-        date: "2025",
+        domain: "site-5.test",
+        date: "Game example",
         type: "One part of the story",
         credibility: "mixed",
         snippet: "The page reposts the short clip and guesses what it means.",
@@ -15683,107 +15878,107 @@ function renderRealSearch(){
 // rel: 'reliable' | 'unreliable' | 'mixed' (mixed → best answer is "not sure")
 var SEARCH_TOPICS = {
   Sports: [
-    { url:"sports.gmanews.tv/live", fav:"#3a6ea5", scene:"podium", title:"Match time · Official notice", snippet:"The team posts its own game time.", rel:"reliable",
+    { url:"site-1.test", fav:"#3a6ea5", scene:"podium", title:"Match time · Official notice", snippet:"The team posts its own game time.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"gilas-superfan.weebly.com", fav:"#c98a2a", scene:"landscape", title:"Match time · One person's post", snippet:"A fan shares a time they heard in town.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"landscape", title:"Match time · One person's post", snippet:"A fan shares a time they heard in town.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"betnow-fixed-tips.info", fav:"#c4413a", scene:"scam", title:"Match time · Unnamed page", snippet:"An unsigned post says the game was called off.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"Match time · Unnamed page", snippet:"An unsigned post says the game was called off.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Politics: [
-    { url:"comelec.gov.ph/results", fav:"#0e7c5a", scene:"podium", title:"Class vote · Official notice", snippet:"The teacher posts the count for the class vote.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"podium", title:"Class vote · Official notice", snippet:"The teacher posts the count for the class vote.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"opinion.inquirer.net/column", fav:"#3a6ea5", scene:"face", title:"Class vote · One person's post", snippet:"A child shares who they hoped would win.", rel:"mixed",
+    { url:"site-2.test", fav:"#3a6ea5", scene:"face", title:"Class vote · One person's post", snippet:"A child shares who they hoped would win.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"pinoy-totoo-balita.blogspot.com", fav:"#c4413a", scene:"alert", title:"Class vote · Unnamed page", snippet:"An unsigned page invents a winner.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"alert", title:"Class vote · Unnamed page", snippet:"An unsigned page invents a winner.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Health: [
-    { url:"doh.gov.ph/advisories", fav:"#0e7c5a", scene:"pill", title:"A school wellness note · Official notice", snippet:"The school nurse shares a note for families.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"pill", title:"A school wellness note · Official notice", snippet:"The school nurse shares a note for families.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"reddit.com/r/pinoymed", fav:"#c98a2a", scene:"chat", title:"A school wellness note · One person's post", snippet:"A friend shares what helped them feel better.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"chat", title:"A school wellness note · One person's post", snippet:"A friend shares what helped them feel better.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"detox-miracle-secrets.info", fav:"#c4413a", scene:"pill", title:"A school wellness note · Unnamed page", snippet:"An ad says a drink can fix every problem.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"pill", title:"A school wellness note · Unnamed page", snippet:"An ad says a drink can fix every problem.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Showbiz: [
-    { url:"philstar.com/entertainment", fav:"#3a6ea5", scene:"face", title:"A concert time · Official notice", snippet:"The band posts the date on its own page.", rel:"reliable",
+    { url:"site-1.test", fav:"#3a6ea5", scene:"face", title:"A concert time · Official notice", snippet:"The band posts the date on its own page.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"artista-tsismis.wordpress.com", fav:"#c98a2a", scene:"face", title:"A concert time · One person's post", snippet:"A fan guesses when the show will be.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"face", title:"A concert time · One person's post", snippet:"A fan guesses when the show will be.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"showbiz-leaks24.info", fav:"#c4413a", scene:"alert", title:"A concert time · Unnamed page", snippet:"A post promises secret photos if you click.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"alert", title:"A concert time · Unnamed page", snippet:"A post promises secret photos if you click.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Tech: [
-    { url:"dost.gov.ph/updates", fav:"#0e7c5a", scene:"chart", title:"A game update · Official notice", snippet:"The game maker posts what is new.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"chart", title:"A game update · Official notice", snippet:"The game maker posts what is new.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"techtambayan.forum/thread", fav:"#c98a2a", scene:"chart", title:"A game update · One person's post", snippet:"A player guesses what may come next.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"chart", title:"A game update · One person's post", snippet:"A player guesses what may come next.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"free-load-generator.xyz", fav:"#c4413a", scene:"scam", title:"A game update · Unnamed page", snippet:"A page asks for your password to get the update.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"A game update · Unnamed page", snippet:"A page asks for your password to get the update.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Environment: [
-    { url:"denr.gov.ph/advisories", fav:"#0e7c5a", scene:"landscape", title:"River clean-up · Official notice", snippet:"The park posts when people can help.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"landscape", title:"River clean-up · Official notice", snippet:"The park posts when people can help.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"greenwatch-forum.net/thread", fav:"#c98a2a", scene:"landscape", title:"River clean-up · One person's post", snippet:"A neighbor says they saw some trash by the river.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"landscape", title:"River clean-up · One person's post", snippet:"A neighbor says they saw some trash by the river.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"climate-hoax-exposed.info", fav:"#c4413a", scene:"chart", title:"River clean-up · Unnamed page", snippet:"A post uses last year's photo as if it was taken today.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"chart", title:"River clean-up · Unnamed page", snippet:"A post uses last year's photo as if it was taken today.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Education: [
-    { url:"ched.gov.ph/scholarships", fav:"#0e7c5a", scene:"podium", title:"School fair · Official notice", snippet:"The principal signs a note with the date.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"podium", title:"School fair · Official notice", snippet:"The principal signs a note with the date.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"studytips.blogspot.com/review-hacks", fav:"#c98a2a", scene:"face", title:"School fair · One person's post", snippet:"A class chat mentions two possible dates.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"face", title:"School fair · One person's post", snippet:"A class chat mentions two possible dates.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"guaranteed-scholarship-fastcash.info", fav:"#c4413a", scene:"scam", title:"School fair · Unnamed page", snippet:"An unsigned post says the fair is over.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"School fair · Unnamed page", snippet:"An unsigned post says the fair is over.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Finance: [
-    { url:"bsp.gov.ph/advisories", fav:"#0e7c5a", scene:"podium", title:"Game coins · Official notice", snippet:"The game lists its prices on its own page.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"podium", title:"Game coins · Official notice", snippet:"The game lists its prices on its own page.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"investorforum.ph/thread", fav:"#c98a2a", scene:"chart", title:"Game coins · One person's post", snippet:"A player shares what they paid last year.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"chart", title:"Game coins · One person's post", snippet:"A player shares what they paid last year.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"doubleyourmoney-7days.biz", fav:"#c4413a", scene:"scam", title:"Game coins · Unnamed page", snippet:"An ad says you can double your coins by paying a stranger.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"Game coins · Unnamed page", snippet:"An ad says you can double your coins by paying a stranger.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   "Jobs Abroad": [
-    { url:"dmw.gov.ph/verify-agency", fav:"#0e7c5a", scene:"podium", title:"A summer club · Official notice", snippet:"The library posts how to join its club.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"podium", title:"A summer club · Official notice", snippet:"The library posts how to join its club.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"ofwstories.net/thread", fav:"#c98a2a", scene:"face", title:"A summer club · One person's post", snippet:"A friend heard the club might start on Monday.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"face", title:"A summer club · One person's post", snippet:"A friend heard the club might start on Monday.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"hiring-abroad-nofee.xyz", fav:"#c4413a", scene:"scam", title:"A summer club · Unnamed page", snippet:"A post asks you to pay just to learn the club's name.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"A summer club · Unnamed page", snippet:"A post asks you to pay just to learn the club's name.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   "Local Government": [
-    { url:"manila.gov.ph/advisories", fav:"#0e7c5a", scene:"podium", title:"Playground repairs · Official notice", snippet:"The town shows which swings are closed.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"podium", title:"Playground repairs · Official notice", snippet:"The town shows which swings are closed.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"neighborhood-group-chat-screenshot", fav:"#c98a2a", scene:"chart", title:"Playground repairs · One person's post", snippet:"A neighbor shares a photo of work on one swing.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"chart", title:"Playground repairs · One person's post", snippet:"A neighbor shares a photo of work on one swing.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"cityhall-fake-notice.info", fav:"#c4413a", scene:"alert", title:"Playground repairs · Unnamed page", snippet:"An unsigned post says the whole park will vanish.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"alert", title:"Playground repairs · Unnamed page", snippet:"An unsigned post says the whole park will vanish.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   "Food Safety": [
-    { url:"fda.gov.ph/advisories", fav:"#0e7c5a", scene:"pill", title:"A snack notice · Official notice", snippet:"The shop lists which boxes it wants people to bring back.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"pill", title:"A snack notice · Official notice", snippet:"The shop lists which boxes it wants people to bring back.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"homecooks.forum/thread", fav:"#c98a2a", scene:"pill", title:"A snack notice · One person's post", snippet:"A family says they saw a sign, but forgot what it said.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"pill", title:"A snack notice · One person's post", snippet:"A family says they saw a sign, but forgot what it said.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"miracle-detox-tea-cure.info", fav:"#c4413a", scene:"scam", title:"A snack notice · Unnamed page", snippet:"A post says every snack in town is unsafe.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"A snack notice · Unnamed page", snippet:"A post says every snack in town is unsafe.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Travel: [
-    { url:"dfa.gov.ph/travel-advisories", fav:"#0e7c5a", scene:"landscape", title:"Bus times · Official notice", snippet:"The bus company posts a new schedule.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"landscape", title:"Bus times · Official notice", snippet:"The bus company posts a new schedule.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"backpacker-blog.net/my-trip", fav:"#c98a2a", scene:"landscape", title:"Bus times · One person's post", snippet:"A rider guesses why the bus is late.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"landscape", title:"Bus times · One person's post", snippet:"A rider guesses why the bus is late.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"free-flight-voucher-winner.xyz", fav:"#c4413a", scene:"scam", title:"Bus times · Unnamed page", snippet:"A page says to send a code to claim a free ride.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"Bus times · Unnamed page", snippet:"A page says to send a code to claim a free ride.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ],
   Cybersecurity: [
-    { url:"ncert.gov.ph/advisories", fav:"#0e7c5a", scene:"alert", title:"Game account safety · Official notice", snippet:"The game explains how to keep your password private.", rel:"reliable",
+    { url:"site-1.test", fav:"#0e7c5a", scene:"alert", title:"Game account safety · Official notice", snippet:"The game explains how to keep your password private.", rel:"reliable",
       why:"This comes from someone in a place to know." },
-    { url:"techsupport.forum/thread", fav:"#c98a2a", scene:"chart", title:"Game account safety · One person's post", snippet:"A player tells you what worked on a different game.", rel:"mixed",
+    { url:"site-2.test", fav:"#c98a2a", scene:"chart", title:"Game account safety · One person's post", snippet:"A player tells you what worked on a different game.", rel:"mixed",
       why:"This can give you a clue. Look for the first source before deciding." },
-    { url:"yourpc-is-infected-callnow.info", fav:"#c4413a", scene:"scam", title:"Game account safety · Unnamed page", snippet:"A message asks for a password to give you a prize.", rel:"unreliable",
+    { url:"site-3.test", fav:"#c4413a", scene:"scam", title:"Game account safety · Unnamed page", snippet:"A message asks for a password to give you a prize.", rel:"unreliable",
       why:"Pause. The page gives you no good way to check the claim." }
   ]
 };
@@ -15895,7 +16090,7 @@ function renderPhone(){
           +'<div class="tt-card-bg">'+cliptokImage(it)+'</div><div class="tt-card-shade"></div>'
           +(seen?'<span class="tt-card-seen-badge">✓ reviewed</span>':'')
           +'<div class="tt-card-rail"><span>❤️<small>'+fakeEngagement(it.id)+'</small></span><span>💬<small>'+fakeEngagement(it.id+"c")+'</small></span><span>↗<small>Share</small></span></div>'
-          +'<div class="tt-card-info"><div class="tt-card-handle">'+it.source+'</div><div class="tt-card-caption">'+it.title+'</div><div class="tt-card-sound">🎵 original sound</div></div>'
+          +'<div class="tt-card-info"><div class="tt-card-handle">'+it.source+'</div><div class="tt-card-caption">'+it.title+'</div><div class="tt-card-sound">Pretend clip</div></div>'
           +'</button>';
       });
       html+='</div>';
@@ -15949,17 +16144,17 @@ function renderPhone(){
       html+='<button class="msg-trace-btn" data-whyseen="1" style="margin:8px 0 0">🔁 '+(phone.whySeen?'Hide':'Why am I seeing this?')+'</button>';
       if(phone.whySeen && phone.whySeenPicked==null){
         html+='<div class="msg-trace-panel" style="margin-top:6px">'
-          +'<p class="explain" style="margin:0 0 6px">Why do you think the algorithm is showing you this?</p>'
+          +'<p class="explain" style="margin:0 0 6px">Why do you think the app showed you this post?</p>'
           +WHY_SEEN_OPTS.map(function(o,i){ return "<button class='mod-btn' data-whyseenpick='"+i+"' style='display:block;width:100%;text-align:left;margin-bottom:6px'>"+o.label+"</button>"; }).join('')
           +'</div>';
       } else if(phone.whySeen){
         var wp=WHY_SEEN_OPTS[phone.whySeenPicked];
         html+='<div class="msg-trace-panel" style="margin-top:6px">'
-          +'<div class="verdict '+(wp.correct?'good':'bad')+'">'+(wp.correct?'✅ That\'s an engagement signal — exactly what actually drives this.':'🤔 Not quite — that\'s not something the algorithm actually checks.')+'</div>'
+          +'<div class="verdict '+(wp.correct?'good':'bad')+'">'+(wp.correct?'✅ Apps can use what people tap or watch to pick what to show next.':'🤔 Try thinking about what people tap or watch.')+'</div>'
           +'<div class="tactic-card" style="text-align:left"><span class="label">🔥 Trending</span>High engagement in the last few hours.</div>'
           +'<div class="tactic-card" style="text-align:left"><span class="label">👥 Similar viewers</span>People who watched clips like this one watched this too.</div>'
           +'<div class="tactic-card" style="text-align:left"><span class="label">🏷️ Topic match</span>'+(it.tactic||it.category||"General")+'</div>'
-          +'<p class="explain" style="margin-top:8px">🤔 Does "recommended" mean "reliable"? <strong>No</strong> — a recommendation algorithm optimizes for what keeps you watching, not for what\'s true. Truth and reliability were never part of the calculation.</p>'
+          +'<p class="explain" style="margin-top:8px">🤔 An app may show you more of what you like to watch. Check whether each post is true before you share it.</p>'
           +'</div>';
       }
     }
@@ -16273,8 +16468,8 @@ function renderBrowser(){
       var correct=b.verdictPicked===kase5.verdict, trueV=SEARCH_VERDICTS.filter(function(v){return v.key===kase5.verdict;})[0];
       h+='<div class="ph-outcome '+(correct?"good":"bad")+'">'+(correct?"✅ Matches the evidence: ":"The evidence actually points to: ")+trueV.label+'</div>';
       var calibNote = correct
-        ? (b.confidencePicked?"Right, and you were sure — that's good calibration.":"Right, but you hedged — trust yourself a bit more when the evidence is this clear.")
-        : (b.confidencePicked?"Wrong, and you were certain — that overconfidence is exactly what Verification Practice tracks.":"Wrong, but you weren't sure either — hedging when you're genuinely unsure is the right instinct.");
+        ? (b.confidencePicked?"You found the clue and chose the right picture or caption.":"Your guess was right. See what clue helped you.")
+        : (b.confidencePicked?"Take another look at the clue before you decide next time.":"It's okay to be unsure. Look for one more clue.");
       h+='<p class="explain" style="margin-top:4px;color:var(--text-muted)">'+calibNote+'</p>';
       h+='<p class="explain" style="margin-top:6px">'+kase5.primary.body+'</p>';
       h+=searchSkillsSummary(kase5.queries[b.queryPicked]&&kase5.queries[b.queryPicked].best, b.resultsOpened.length>=2, correct);
@@ -16991,52 +17186,52 @@ var TUTORIAL_STEPS = [
     text: [
       {text:"Hello, welcome to ", brand:false},
       {text:"InfoPet", cls:"intro-brand"},
-      {text:" — a companion that grows as you do.", brand:false}
+      {text:" — a little pet you can help grow.", brand:false}
     ],
     target: null, confetti: true
   },
   { // Step 2 — the pet itself
-    text: [{text:"This is your InfoPet. Feed it good, reliable information and care for it well, and it will grow into a thoughtful, careful companion.", brand:false}],
+    text: [{text:"This is your pet. Pick things for it to read, give it a bath, and explore together.", brand:false}],
     target: function(){ return document.querySelector(".screen-bezel"); }
   },
   { // Step 3 — first point at the physical button, then open it and explain the Status tab
     phases: [
       {
-        text: [{text:"See this button in the bottom-right of your device? Tap it to open your Status, Profile & Journey panel.", brand:false}],
+        text: [{text:"Tap this button to see how your pet is doing.", brand:false}],
         target: function(){ return document.getElementById("tamaMid"); },
         waitForTap: true
       },
       {
         before: function(){ showDeviceStats(); switchStatsTab("status"); },
-        text: [{text:"This is your Status tab. Above is your Verification Practice score — how well you judge what deserves trust. Below are your Development stats, which track the habits and skills that shape how your pet thinks.", brand:false}],
+        text: [{text:"Status shows the skills you practice, like asking questions and checking stories.", brand:false}],
         target: function(){ return document.getElementById("deviceStats"); },
         boxPosition: "top"
       }
     ]
   },
   { // Step 4 — Profile tab (panel already open from Step 3)
-    text: [{text:"The Profile tab is your pet's identity — its current stage, the mix of content it's been fed, and its beliefs. Swipe through the cards to see it all.", brand:false}],
+    text: [{text:"Profile shows your pet's name, how it has grown, and what it has read. Swipe to see more.", brand:false}],
     before: function(){ showDeviceStats(); switchStatsTab("profile"); },
     target: function(){ return document.getElementById("deviceStats"); },
     boxPosition: "top"
   },
   { // Step 5 — Journey tab, emphasis on the daily quest (plain green text, no highlight)
     text: [
-      {text:"The Journey tab tracks how far your pet has come: days practiced and badges earned. Most important — the ", brand:false},
+      {text:"Journey shows the badges you earned. Try the ", brand:false},
       {text:"⭐ Daily Quest", cls:"intro-green"},
-      {text:" icon in the corner: completing it is the biggest way to earn Growth Points (GP), the currency that grows your pet to its next stage. Don't skip it!", brand:false}
+      {text:" to earn Growth Points and help your pet grow.", brand:false}
     ],
     before: function(){ showDeviceStats(); switchStatsTab("journey"); },
     target: function(){ return document.getElementById("deviceStats"); },
     boxPosition: "top"
   },
   { // Step 6 — exit the Status panel, back to the main page, then the menu button
-    text: [{text:"Right beside it is the menu button. Open it any time to Feed, Sleep, and Clean while your pet grows.", brand:false}],
+    text: [{text:"Open the menu to feed, bathe, or tuck in your pet.", brand:false}],
     before: function(){ hideDeviceStats(); },
     target: function(){ return document.getElementById("tamaLeft"); }
   },
   { // Step 7 — closing
-    text: [{text:"That's everything you need to get started. Your egg is waiting for a little warmth — go tap it to give it some attention, and raise a thoughtful companion!", brand:false}],
+    text: [{text:"Tap the egg to warm it up. Soon your pet will hatch!", brand:false}],
     before: function(){ hideDeviceStats(); hideDeviceMenu(); },
     target: null, confetti: true
   }
