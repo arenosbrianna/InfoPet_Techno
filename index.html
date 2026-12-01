@@ -2391,8 +2391,13 @@ body:not(.web-mode) .journal-book .journal-close {
    same as the pixel-art SVGs they replace. */
 .sc-img-wrap{ display:block; width:100%; height:100%; position:relative; background:#0e1418; }
 .sc-real-img{ display:block; width:100%; height:100%; object-fit:cover; }
-.sc-fallback{ display:none; width:100%; height:100%; }
+.sc-fallback{ display:block; width:100%; height:100%; }
+.sc-img-wrap > [hidden]{ display:none; }
 .sc-fallback svg{ display:block; width:100%; height:100%; }
+.phone-activity-art{ width:calc(100% - 28px); max-width:360px; aspect-ratio:2/1; margin:12px auto; border-radius:14px; overflow:hidden; }
+.phone-activity-art .sc-real-img{ object-position:center 53%; }
+.br-start-home{ padding-top:18px; }
+.br-start-home .phone-activity-art{ width:100%; margin:0; flex-shrink:0; }
 /* The AI-labeled variant reuses the exact same photo as its real counterpart
    (see sceneImage()'s base/seed) — no separate fake image to source, just a
    glitch treatment standing in for generation artifacts. Kept purely visual
@@ -13545,6 +13550,7 @@ function pixelScene(name){
   else if(name==='face_ai'){ c.bg='#241b33'; rect(c,7,4,10,13,'#e8c39a'); rect(c,7,3,10,3,'#4a3a2a'); rect(c,9,8,2,2,'#1a1a1a'); rect(c,13,8,3,2,'#1a1a1a'); rect(c,10,13,5,1,'#9a6a4a'); rect(c,9,17,6,5,'#3a6ea5'); rect(c,4,10,20,1,'#ff4d6d'); rect(c,3,14,20,1,'#22d3ee'); dot(c,17,12,'#e8c39a'); dot(c,18,13,'#e8c39a'); dot(c,6,12,'#e8c39a'); }
   else if(name==='pill'){ c.bg='#123028'; rect(c,8,3,8,7,'#d9dde0'); rect(c,9,1,6,3,'#7a8790'); rect(c,9,10,6,11,'#f0d8b8'); rect(c,11,13,2,6,'#c23b3b'); rect(c,9,15,6,2,'#c23b3b'); }
   else if(name==='newspaper'){ c.bg='#425566'; rect(c,5,3,14,18,'#fff2c7'); rect(c,7,5,10,3,'#6c49a7'); rect(c,7,10,10,1,'#8e8093'); rect(c,7,13,10,1,'#8e8093'); rect(c,7,16,7,1,'#8e8093'); }
+  else if(name==='chat'){ c.bg='#233253'; rect(c,2,4,15,8,'#a2eddd'); rect(c,4,12,3,3,'#a2eddd'); rect(c,6,7,7,1,'#28635f'); rect(c,8,13,14,7,'#d6b4f5'); rect(c,17,20,3,2,'#d6b4f5'); rect(c,12,16,6,1,'#593b7a'); }
   else if(name==='class_vote'){ c.bg='#202842'; rect(c,4,20,16,1,'#a6afcf'); rect(c,6,12,4,8,'#f3b36a'); rect(c,14,9,4,11,'#7edeca'); }
   else if(name==='chart'){ c.bg='#101a24'; rect(c,3,20,18,1,'#5a6b78'); rect(c,3,3,1,18,'#5a6b78'); rect(c,5,14,3,6,'#06d6a0'); rect(c,9,9,3,11,'#ffd166'); rect(c,13,5,3,15,'#ff9f43'); rect(c,17,11,3,9,'#ff4d6d'); }
   else if(name==='alert'){ c.bg='#3a1420'; rect(c,10,3,4,11,'#ffd166'); rect(c,10,16,4,3,'#ffd166'); rect(c,4,20,16,2,'#c23b3b'); dot(c,6,6,'#ff9f43'); dot(c,18,8,'#ff9f43'); dot(c,5,12,'#ff9f43'); }
@@ -13609,13 +13615,20 @@ function bindClipPlay(screen){
   };
 }
 
-function chatterboxImage(it){
-  var fallback=sceneImage(it.scene);
-  if(!it.imagePath) return fallback;
+function phonePhoto(path, alt, scene, lazy){
   return "<span class='sc-img-wrap'>"
-    +"<img class='sc-real-img' src='"+escapeHtml(it.imagePath)+"' alt='"+escapeHtml(it.imageAlt)
-    +"' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false;\">"
-    +"<span class='sc-fallback' hidden>"+fallback+"</span></span>";
+    +"<img class='sc-real-img' src='"+escapeHtml(path)+"' alt='"+escapeHtml(alt)+"'"
+    +(lazy?" loading='lazy'":"")
+    +" decoding='async' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false;\">"
+    +"<span class='sc-fallback' hidden>"+sceneImage(scene)+"</span></span>";
+}
+function chatterboxImage(it){
+  return it.imagePath ? phonePhoto(it.imagePath, it.imageAlt, it.scene, true) : sceneImage(it.scene);
+}
+function phoneActivityArt(name, scene){
+  return "<div class='phone-activity-art' aria-hidden='true'>"
+    +phonePhoto("PhonePics/"+name+".jpg", "", scene, false)
+    +"</div>";
 }
 
 var APPS = {
@@ -15922,7 +15935,7 @@ function renderPhone(){
     var ITEMS=appItems(phone.app);
     html+='<div class="ph-appbar"><button class="ph-back" data-nav="home">‹</button><span class="ph-appttl">'+a.icon+' '+a.name+'</span></div>';
     if(phone.app==="messages"){ html+=renderMessages(); }
-    else if(phone.app==="soulsync"){ html+=renderThinkSync(); }
+    else if(phone.app==="soulsync"){ html+=phoneActivityArt("thinksync","ai_avatar")+renderThinkSync(); }
     else if(phone.app==="play"){
       html+='<div class="activity-body" id="playBody"></div>';
     }
@@ -16144,6 +16157,7 @@ function renderMessages(){
   var initial=(scn.who||"?").trim().charAt(0).toUpperCase();
   var h='<div class="msg-header"><div class="msg-header-ava" style="background:'+contactAvatarColor(scn.who)+'">'+initial+'</div>'
     +'<div class="msg-header-info"><div class="msg-header-name">'+scn.who+'</div><div class="msg-header-sub">'+scn.group+' · online</div></div></div>';
+  h+=phoneActivityArt("messages","chat");
   h+='<div class="msg-thread"><div class="msg-daydivider">Today</div>';
   scn.thread.forEach(function(m,i){
     h+='<div class="ph-msg'+(m.me?' me':'')+'">';
@@ -16390,9 +16404,10 @@ function renderBrowser(){
   } else if(b.view==="realsearch"){
     h+=renderRealSearch();
   } else { // start
-    h+='<div class="br-start">';
+    h+='<div class="br-start br-start-home">';
+    h+=phoneActivityArt("searcher","newspaper");
     h+='<div class="br-logo">🔎 <b>Searcher</b></div>';
-    h+='<p class="explain" style="text-align:center;margin-top:-6px">Find better answers, not just more results.</p>';
+    h+='<p class="explain" style="text-align:center;margin-top:-6px">Look for clues that help you check a story.</p>';
     h+='<button class="br-bar big" data-searchmode="claim"><span class="br-ph">🧩 Check a story</span></button>';
     h+='<button class="br-bar big" data-drop="1" style="margin-top:8px"><span class="br-ph">'+(b.dropOpen?"Pick a topic…":"📰 Look at game news")+'</span></button>';
     if(b.dropOpen){
