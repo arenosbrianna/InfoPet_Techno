@@ -1969,7 +1969,7 @@ body:not(.web-mode) .journal-book .journal-close {
      real phone screenshot would), so pin the shared text variables here —
      otherwise light mode flips them to dark text on this still-dark screen.
      Also pins tint/card variables — needed now that Detective Mode's card
-     styles (.opt-btn/.caption-opt/etc., originally only used on the themed
+     styles (.opt-btn/etc., originally only used on the themed
      page background) render inside the phone screen too. */
   --text:#eef0fb; --text-soft:#9a9fd0; --text-muted:#5a5f94;
   --card:#201c3d; --card-border:#35316a; --tint:rgba(255,255,255,0.05); --tint-2:rgba(255,255,255,0.07); }
@@ -2401,10 +2401,10 @@ body:not(.web-mode) .journal-book .journal-close {
 .sc-ai-fx::before, .sc-ai-fx::after{ content:""; position:absolute; left:0; right:0; height:2px; pointer-events:none; z-index:1; }
 .sc-ai-fx::before{ top:38%; background:rgba(255,77,109,0.55); }
 .sc-ai-fx::after{ top:58%; background:rgba(34,211,238,0.5); }
-.detect-tile span{ display:block; text-align:center; font-family:var(--font-px); font-size:13px; color:var(--play-col); margin-top:8px; }
-.caption-opts{ display:flex; flex-direction:column; gap:9px; margin-top:6px; }
-.caption-opt{ text-align:left; font-size:13px; color:var(--text); line-height:1.4; background:rgba(124,92,196,0.06); border:1px solid rgba(124,92,196,0.3); border-radius:12px; padding:12px 14px; cursor:pointer; transition:border-color .15s, background .15s; }
-.caption-opt:hover{ border-color:var(--play-col); }
+.detect-img.sc-img-wrap{ height:auto; }
+.detect-img .sc-real-img{ object-fit:contain; }
+.detect-choice{ display:block; text-align:center; font-family:var(--font-px); font-size:13px; color:var(--play-col); margin-top:8px; }
+.detect-reveal{ margin:0 0 12px; }
 .order-chips{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
 .order-chip{ text-align:left; background:rgba(255,159,67,0.06); border:1px solid rgba(255,159,67,0.3); border-radius:12px; padding:10px 12px; cursor:pointer; color:var(--text); font-size:12.5px; line-height:1.4; transition:border-color .15s, opacity .2s; }
 .order-chip b{ color:var(--train-col); font-family:var(--font-mono); font-size:10px; letter-spacing:.05em; text-transform:uppercase; }
@@ -8485,64 +8485,19 @@ function initClean(){
 // MODE: PLAY
 // ──────────────────────────────────────────────────────────
 var playTimer=null;
-// ── DETECTIVE_CASES: "one of these is AI-generated, tap the fake" ──
-// 6 cases total = 12 local photos, TWO per case:
-//   DetectivePics/de1.jpg    de2.jpg   ... de6.jpg    — the real photos
-//   DetectivePics/de1ai.jpg  de2ai.jpg ... de6ai.jpg  — the AI-generated
-//                                                        photo of the same
-//                                                        subject
-// Drop a DetectivePics/ folder with those 12 files next to index.html (in
-// the repo root, same level as index.html) and every case picks them up
-// automatically — detectiveImage() below builds each <img> src purely from
-// the case's own id (e.g. "de3" → DetectivePics/de3.jpg and
-// DetectivePics/de3ai.jpg), so there's no manifest or file list to edit;
-// the filenames alone are what wire a photo to its case.
-//
-// No visual effect is applied to either side: the whole point is that the
-// AI photo's own real artifacts are the tell, per each case's `tell` text.
-// Applying a filter/scanline overlay here (like sceneImage()'s .sc-ai-fx,
-// used when there's only ONE underlying photo to fake two sides from)
-// would just tell players which tile to tap without looking at either
-// photo at all — the opposite of the lesson.
-//
-// Daily draw (see initPlay()): with exactly 6 cases and 6 shown per
-// session, every day is the same 6, just reshuffled — see initPlay()'s
-// comment for why that's fine now that there's only one set.
+// Each case uses a camera photo and an AI-made image of the same subject.
+// The local files share a case ID, with "ai" appended to the AI version.
 var DETECTIVE_CASES=[
-  { id:"de1", label:"A face", tell:"The eyes and ears give you clues. Ask who made a picture too." },
-  { id:"de2", label:"Two hands shaking", tell:"The fingers give you a clue. A picture can look real even if it was made with AI." },
-  { id:"de3", type:"caption", label:"The park path", scene:"landscape",
-    context:"The park says the path is muddy after rain.",
-    captionA:"The path is muddy.", captionB:"The whole park will close forever.", misleadingIndex:1,
-    tell:"The park warned about mud. It did not say it would close forever." },
-  { id:"de4", type:"caption", label:"The school fair", scene:"newspaper",
-    context:"The school says the fair starts at noon.",
-    captionA:"The fair starts at noon.", captionB:"The fair was called off.", misleadingIndex:1,
-    tell:"Check the school's own notice for the time." },
-  { id:"de5", type:"caption", label:"A drawing of a park", scene:"landscape_ai",
-    context:"The artist says this is a pretend picture.",
-    captionA:"This is a picture of a pretend park.", captionB:"This photo shows our park today.", misleadingIndex:1,
-    tell:"Tell people when an image is pretend so no one mistakes it for a real photo." },
-  { id:"de6", type:"caption", label:"The class vote", scene:"class_vote",
-    context:"The class counted 8 votes for tag and 11 for hide-and-seek.",
-    captionA:"More children voted for hide-and-seek.", captionB:"Every child voted for tag.", misleadingIndex:1,
-    tell:"The vote count helps you check what the caption says." }
+  { id:"de1", label:"A face", tell:"Look closely at the eyes and ears. Do the shapes look alike on both sides of the face?" },
+  { id:"de2", label:"A handshake", tell:"Look where the hands meet. Can you tell where each finger starts and ends?" },
+  { id:"de3", label:"A street covered in water", tell:"Compare the buildings with the shapes you can see in the water below them." },
+  { id:"de4", label:"A person at a microphone", tell:"Look closely at the small marks and letters near the microphone." },
+  { id:"de5", label:"Small shapes in a dish", tell:"Compare the edges and shapes of the little pieces in the dish." },
+  { id:"de6", label:"Paper money", tell:"Look closely at the tiny letters and numbers on the paper money." }
 ];
 function detectiveImage(caseObj, isAi){
-  var url = "DetectivePics/"+caseObj.id+(isAi?"ai":"")+".jpg";
-  var placeholder = detectivePlaceholder(caseObj, isAi);
-  return "<span class='sc-img-wrap'>"
-    +"<img class='sc-real-img' src='"+url+"' alt='' loading='lazy' "
-    +"onerror=\"this.style.display='none';this.nextElementSibling.style.display='block';\">"
-    +"<span class='sc-fallback' style='display:none'>"+placeholder+"</span>"
-    +"</span>";
-}
-function detectivePlaceholder(caseObj, isAi){
-  var fname = caseObj.id+(isAi?"ai":"")+".jpg";
-  return "<div style='width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#141a24;border:1px dashed #445;border-radius:8px;padding:6px;text-align:center;box-sizing:border-box;'>"
-    +"<span style='font-size:22px'>📷</span>"
-    +"<span style='font-size:9.5px;color:#8a93a8;font-family:var(--font-mono,monospace);line-height:1.3;word-break:break-all;'>DetectivePics/"+fname+"</span>"
-    +"</div>";
+  var url="DetectivePics/"+caseObj.id+(isAi?"ai":"")+".jpg";
+  return "<span class='detect-img sc-img-wrap'><img class='sc-real-img' src='"+url+"' alt='"+caseObj.label+"'></span>";
 }
 function initPlay(){
   // Detective used to reach here via showMode("play"), which is where the
@@ -8554,13 +8509,9 @@ function initPlay(){
   if(S.play.done){ renderPlayDone(); return; }
   var prac=enterMode("play");
   S.play.q=0; S.play.score=0; S.play.done=false;
-  // Detective now always runs all 6 real-vs-AI cases (see DETECTIVE_CASES
-  // above) rather than drawing from the old mixed picsum/caption pool.
-  // Drawn via drawFromBag anyway (not just a plain shuffle) so the ORDER
-  // still varies day to day — with exactly 6 cases and 6 shown, every day
-  // is the same 6, just reshuffled.
+  // Play all six pairs in a shuffled order.
   if(!S.play.queue || S.play.queueDay!==S.v4.day){
-    S.play.queue = drawFromBag("play", DETECTIVE_CASES, 6);
+    S.play.queue = drawFromBag("play", DETECTIVE_CASES, DETECTIVE_CASES.length);
     S.play.queueDay = S.v4.day;
   }
   renderPlayQ(prac);
@@ -8569,37 +8520,43 @@ function renderPlayQ(prac){
   var body=document.getElementById("playBody");
   var r=S.play.queue[S.play.q];
   if(!r){ finishPlay(); return; }
-  if(r.type==="caption"){
-    var aLeft=Math.random()<0.5;
-    var leftCap = aLeft ? r.captionA : r.captionB;
-    var rightCap = aLeft ? r.captionB : r.captionA;
-    var leftIsMisleading = aLeft ? (r.misleadingIndex===0) : (r.misleadingIndex===1);
-    var rightIsMisleading = !leftIsMisleading;
-    body.innerHTML=
-      (prac?practiceBanner("play"):"")
-      +"<p class='score-display'>Case "+(S.play.q+1)+" / "+S.play.queue.length+" · "+r.label+"</p>"
-      +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ Which caption could fool somebody?</p><p class='explain'>"+r.context+"</p>"
-      +"<div class='detect-img' style='margin:0 auto 10px;max-width:180px'>"+sceneImage(r.scene)+"</div>"
-      +"<div class='caption-opts'>"
-      +"<button class='caption-opt' data-mis='"+leftIsMisleading+"'>"+leftCap+"</button>"
-      +"<button class='caption-opt' data-mis='"+rightIsMisleading+"'>"+rightCap+"</button>"
-      +"</div>";
-    body.querySelectorAll(".caption-opt").forEach(function(btn){
-      btn.onclick=function(){ renderConfidenceStep(btn.dataset.mis==="true", !!prac); };
-    });
-    return;
-  }
-  var aiLeft = Math.random()<0.5;
+  var aiLeft=Math.random()<0.5;
   body.innerHTML=
     (prac?practiceBanner("play"):"")
     +"<p class='score-display'>Case "+(S.play.q+1)+" / "+S.play.queue.length+" · "+r.label+"</p>"
-    +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ Which picture was made by a computer tool called AI?</p>"
+    +"<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:0 0 12px'>🕵️ Which picture did AI make? One was taken with a camera. A computer tool called AI made the other.</p>"
     +"<div class='detect-row'>"
-    +"<button class='detect-tile' data-ai='"+aiLeft+"'><div class='detect-img'>"+detectiveImage(r, aiLeft)+"</div><span>A</span></button>"
-    +"<button class='detect-tile' data-ai='"+(!aiLeft)+"'><div class='detect-img'>"+detectiveImage(r, !aiLeft)+"</div><span>B</span></button>"
-    +"</div>";
-  body.querySelectorAll(".detect-tile").forEach(function(btn){
-    btn.onclick=function(){ renderConfidenceStep(btn.dataset.ai==="true", !!prac); };
+    +"<button class='detect-tile' type='button' aria-label='Picture A' disabled>"+detectiveImage(r, aiLeft)+"<span class='detect-choice'>A</span></button>"
+    +"<button class='detect-tile' type='button' aria-label='Picture B' disabled>"+detectiveImage(r, !aiLeft)+"<span class='detect-choice'>B</span></button>"
+    +"</div>"
+    +"<p class='explain' role='status'>Loading pictures…</p>";
+  var status=body.querySelector("[role='status']");
+  var tiles=body.querySelectorAll(".detect-tile");
+  var images=Array.from(body.querySelectorAll(".detect-tile img"));
+  Promise.all(images.map(function(img){
+    return new Promise(function(resolve, reject){
+      if(img.complete){
+        if(img.naturalWidth) resolve();
+        else reject();
+        return;
+      }
+      img.addEventListener("load", resolve, {once:true});
+      img.addEventListener("error", reject, {once:true});
+    });
+  })).then(function(){
+    status.remove();
+    var aiIndex=aiLeft?0:1;
+    tiles.forEach(function(tile, index){
+      tile.onclick=function(){ renderConfidenceStep(index===aiIndex, aiLeft?"A":"B", !!prac); };
+      tile.disabled=false;
+    });
+  }).catch(function(){
+    status.textContent="Both pictures need to load before you can choose.";
+    var retry=document.createElement("button");
+    retry.className="btn btn-primary";
+    retry.textContent="Try again";
+    retry.onclick=function(){ if(retry.isConnected) renderPlayQ(prac); };
+    status.after(retry);
   });
 }
 // Judgment Quality isn't just "right = trust up, wrong = trust down" —
@@ -8609,7 +8566,7 @@ function renderPlayQ(prac){
 // right earns more than a lucky one. (Most other modes don't ask for a
 // confidence level, which is why the overall stat is named for the broader
 // "accuracy" it measures everywhere, not "calibration" — see calibrationPct().)
-function renderConfidenceStep(pickedFake, prac){
+function renderConfidenceStep(pickedAi, aiLetter, prac){
   var body=document.getElementById("playBody");
   body.innerHTML="<p style='text-align:center;font-size:13px;color:var(--text-soft);margin:20px 0 14px'>How sure are you?</p>"
     +"<div class='btn-row' style='flex-direction:column;gap:8px'>"
@@ -8617,26 +8574,22 @@ function renderConfidenceStep(pickedFake, prac){
     +"<button class='opt-btn' id='confUnsure'>🤔 I'm taking a guess</button>"
     +"</div>";
   var sureBtn=document.getElementById("confSure"), unsureBtn=document.getElementById("confUnsure");
-  if(sureBtn) sureBtn.onclick=function(){ resolvePlay(pickedFake, true, prac); };
-  if(unsureBtn) unsureBtn.onclick=function(){ resolvePlay(pickedFake, false, prac); };
+  if(sureBtn) sureBtn.onclick=function(){ resolvePlay(pickedAi, aiLetter, true, prac); };
+  if(unsureBtn) unsureBtn.onclick=function(){ resolvePlay(pickedAi, aiLetter, false, prac); };
 }
-function resolvePlay(pickedFake, confident, prac){
+function resolvePlay(correct, aiLetter, confident, prac){
   var r=S.play.queue[S.play.q];
-  var correct=pickedFake;
   // Right+certain is the best outcome, wrong+certain is the worst
   // (confidently wrong), right+unsure is good but not maximal (a hedged
   // correct guess), wrong+unsure costs the least (right to doubt yourself).
   var trustDelta = correct ? (confident?4:2) : (confident?-5:-2);
   if(correct){ SFX.correct(); S.play.score++; if(!prac){ delta(8); registerBooster("play", r.hard?2:1); questBump('mode'); recordJudgment(trustDelta); S.life.detectiveCorrect=(S.life.detectiveCorrect||0)+1; S.life.judgmentsCorrect=(S.life.judgmentsCorrect||0)+1; } }
   else { SFX.wrong(); if(!prac){ recordJudgment(trustDelta); } } // wrong guess costs Judgment Quality, plus a small Mood dip — see recordJudgment()
-  var wrongMsg = r.type==="caption" ? "That caption matches the clue." : "That one was a real photo.";
-  var calibNote = correct
-    ? (confident ? "You found the clue and chose the right picture or caption." : "Your guess was right. See what clue helped you.")
-    : (confident ? "Take another look at the clue before you decide next time." : "It's okay to be unsure. Look for one more clue.");
   var body=document.getElementById("playBody");
-  body.innerHTML="<div class='verdict "+(correct?"good":"bad")+"'>"+(correct?"✅ Caught it!":wrongMsg)+(prac?" <span class='prac-note'>(practice)</span>":"")+"</div>"
-    +"<p class='explain'><strong>The clue</strong> "+r.tell+"</p>"
-    +"<p class='explain' style='margin-top:6px;color:var(--text-muted)'>"+calibNote+"</p>";
+  var verdict=correct?"✅ You found the AI-made picture!":"You picked the photo taken with a camera.";
+  body.innerHTML="<div class='verdict "+(correct?"good":"bad")+"'>"+verdict+(prac?" <span class='prac-note'>(practice)</span>":"")+"</div>"
+    +"<p class='explain'><strong>AI made picture "+aiLetter+".</strong> "+r.tell+"</p>"
+    +"<div class='detect-reveal'>"+detectiveImage(r, true)+"</div>";
   S.play.q++;
   var nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style="background:var(--play-col);color:#0d0e1a;width:100%;";
   nb.textContent=S.play.q<S.play.queue.length?"Next case →":"See results →";
@@ -8646,16 +8599,14 @@ function resolvePlay(pickedFake, confident, prac){
 function finishPlay(){
   S.play.done=true;
   if(!isPracticeMode("play")){ awardCP(4); markCompletedToday("play"); }
-  addLog("🕵️","Detective session: caught "+S.play.score+"/"+S.play.queue.length+" fakes.", "AI images can look incredibly realistic — the small details always give it away.");
+  addLog("🕵️","Detective: found "+S.play.score+" of "+S.play.queue.length+" AI-made pictures.", "AI can make pictures that look real. Check who made the picture.");
   renderPlayDone();
 }
 function renderPlayDone(){
   var body=document.getElementById("playBody");
   var pct=Math.round(S.play.score/S.play.queue.length*100);
-  var villainLine = pct>=60 ? "<p class='villain-beat'>👹 The Deepfake Monster loses its disguise a little more each time.</p>" : "<p class='villain-beat'>👹 The Deepfake Monster is still fooling you — look closer next round.</p>";
-  body.innerHTML="<div class='verdict "+(pct>=60?"good":"bad")+"'>"+(pct>=60?"✅":"⚠️")+" You caught "+S.play.score+"/"+S.play.queue.length+" fakes.</div>"
-    +villainLine
-    +"<p class='explain'><strong>Why this matters:</strong> AI images keep improving, so a visual glitch is just one clue that won't always be there. The habit that actually lasts is asking <em>where this came from, when it was made, and whether the context checks out</em> — not just whether it looks real.</p>";
+  body.innerHTML="<div class='verdict "+(pct>=60?"good":"bad")+"'>You found "+S.play.score+" of "+S.play.queue.length+" AI-made pictures.</div>"
+    +"<p class='explain'>AI can make pictures that look real. Small details can give you clues. When you see a picture online, ask who made it.</p>";
   var rb=document.createElement("button"); rb.className="btn btn-primary"; rb.style="background:var(--play-col);color:#0d0e1a;width:100%;";
   rb.textContent="Play again"; rb.onclick=function(){ S.play.done=false; initPlay(); };
   body.appendChild(rb);
