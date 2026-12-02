@@ -2983,7 +2983,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
     <p class="cer-title" id="cerTitle">InfoPet grew!</p>
     <p class="cer-body" id="cerBody"></p>
     <div class="cer-name-prompt" id="cerNamePrompt" style="display:none">
-      <input type="text" id="cerNameInput" class="name-input" maxlength="14" placeholder="Make up a pet name…">
+      <input type="text" id="cerNameInput" class="name-input" maxlength="14" autocomplete="off" placeholder="Make up a pet name…">
       <p class="cer-name-error" id="cerNameError" style="display:none">Please enter a name for your InfoPet.</p>
       <button class="cer-btn" id="cerNameBtn">Let's go! ▸</button>
     </div>
@@ -3118,6 +3118,7 @@ body:not(.web-mode) #orientToggle { top:136px !important; }
 var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // ─── STATE ───────────────────────────────────────────────
+var DEFAULT_PET_NAME = "InfoPet";
 var S = {
   // A freshly hatched pet should read as happy, not "already somewhat
   // unhappy" — 100 (full thrive territory, see petState()) instead of the
@@ -3141,7 +3142,7 @@ var S = {
   // one array of leftover-pool-indices per feature key. See drawFromBag().
   bags: {},
   explore: { loc:null, i:0, score:0, visited:[], hatchDay:null, hatchLocs:[], investigate:null, trail:null, scene:null, session:null, bag:{} },
-  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: "InfoPet", language:"en", adminStageOverride:null },
+  custom: { species: "bird", petColor: "violet", shell: "midnight", shellCustomized: false, pattern: "plain", name: DEFAULT_PET_NAME, language:"en", adminStageOverride:null },
   v4: { day: 1, lastPlayed: null, asleep: false, pendingMorningReport: null, wakeMem: null },
   life: { stage: "egg", cp: 0, scale: 1, badges: [], correct: 0, stats: {curiosity:0, empathy:0}, diet:{reliable:0,learning:0,creative:0,community:0,fun:0,junk:0},
     // badge-tracking counters — each ties to one real, repeatable MIL habit, not just "played the game"
@@ -7406,7 +7407,7 @@ function isAsleep(){ return SLEEP_LOCK_ENABLED && !!(S.v4 && S.v4.asleep); }
 // deferred instead of showing immediately.
 var wokeFromSleep=false, wokeReport=null, wokeMem=null;
 
-function petName(){ return (S.custom && S.custom.name) || "InfoPet"; }
+function petName(){ return (S.custom && S.custom.name) || DEFAULT_PET_NAME; }
 function setThought(t){ var tb=document.getElementById("thoughtBar"); if(tb) tb.textContent=t; }
 // ── LED-SCREEN ART — small drawn SVGs, never raw emoji glyphs, so the
 // device screen keeps the same illustrated pixel-art identity as the pet
@@ -12795,12 +12796,12 @@ function initCustom(){
   np.innerHTML="<p class='custom-section-label'>Name</p>";
   var nameRow=document.createElement("div"); nameRow.style.cssText="display:flex;gap:8px;align-items:center;";
   var inp=document.createElement("input"); inp.className="name-input"; inp.type="text"; inp.style.width="auto"; inp.style.flex="1";
-  inp.maxLength=14; inp.value=S.custom.name; inp.placeholder="Make up a pet name…";
+  inp.maxLength=14; inp.autocomplete="off"; inp.value=S.custom.name; inp.placeholder="Make up a pet name…";
   var saveBtn=document.createElement("button"); saveBtn.className="btn"; saveBtn.style.cssText="background:var(--clean-col);color:#0d0e1a;white-space:nowrap;flex-shrink:0;";
   saveBtn.textContent="Save";
   function commitPetName(){
     var v=inp.value.trim().slice(0,14);
-    S.custom.name = v || "InfoPet";
+    S.custom.name = v || DEFAULT_PET_NAME;
     inp.value = S.custom.name;
     saveV4();
     renderGrowth();   // Profile tab's name line
@@ -12898,7 +12899,10 @@ function initCustom(){
 // custom #resetConfirmOverlay dialog below always works instead.
 function doInfoPetReset(){
   S.mood=100; S.mode=null; S.journal=[]; S.journalNotes={}; S.journalDates={}; journalUI.day=null;
+  S.custom.name=DEFAULT_PET_NAME;
   S.custom.adminStageOverride=null;
+  document.getElementById("cerNameInput").value="";
+  document.getElementById("customBody").innerHTML="";
   S.feed={doneIds:[],active:null,checks:0,tray:null,stage:null,domain:null};
   S.play={q:0,score:0,timer:null,timerLeft:0,done:false};
   S.heal={i:0,score:0,done:false};
